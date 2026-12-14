@@ -226,6 +226,7 @@ body{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text);dis
 #footer a:hover{color:var(--cyan)}
 .footer-center{display:flex;align-items:center;gap:14px}
 .footer-right a{color:var(--amber)!important}
+#auroraMap .leaflet-control-attribution{background:rgba(10,12,24,.7);color:#6070a0;font-size:9px}#auroraMap .leaflet-control-attribution a{color:#8090c0}
 </style>
 </head>
 <body>
@@ -1146,9 +1147,11 @@ function geolocate() {
 
 // MAP
 function initMaps() {
-  const tile = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
-  auroraMap = L.map('auroraMap',{zoomControl:true,attributionControl:false}).setView([70,0],1);
-  L.tileLayer(tile,{attribution:'©OSM ©CARTO',maxZoom:6,minZoom:1}).addTo(auroraMap);
+  // Esri dark gray canvas: free, no API key (CARTO tiles now return "API key required")
+  const tile = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}';
+  auroraMap = L.map('auroraMap',{zoomControl:true,attributionControl:true}).setView([70,0],1);
+  auroraMap.attributionControl.setPrefix(false);
+  L.tileLayer(tile,{attribution:'Tiles © Esri, HERE, Garmin, © OpenStreetMap contributors',maxZoom:6,minZoom:1}).addTo(auroraMap);
 }
 
 // MASTER REFRESH
