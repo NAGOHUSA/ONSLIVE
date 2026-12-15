@@ -142,6 +142,8 @@ input::placeholder{color:#8a99b8}
 .pick .th{border-color:var(--gold)}.pick .m{color:var(--gold);font-weight:600}
 
 /* meet + foot */
+.field{border-radius:26px;overflow:hidden;margin-bottom:clamp(24px,4vw,48px);box-shadow:0 20px 60px rgba(0,0,0,.45)}.field svg{display:block;width:100%;height:auto}.bio{margin:0 0 14px;max-width:62ch}.bio b{color:var(--teal)}
+@media (prefers-reduced-motion:reduce){.field *{animation:none!important}}
 .meet{display:grid;grid-template-columns:minmax(220px,380px) 1fr;gap:clamp(28px,5vw,72px);align-items:center}
 #cam{width:100%;border-radius:50%}
 .props{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
@@ -257,13 +259,17 @@ body.hat-ny .shat-ny,body.hat-val .shat-val,body.hat-pat .shat-pat,body.hat-jul4
 
 <section><div class="wrap"><blockquote id="verse"></blockquote></div></section>
 
-<section style="padding-top:0"><div class="wrap meet">
+<section style="padding-top:0" id="meet"><div class="wrap"><div class="field">__FIELD__</div></div><div class="wrap meet">
  <button class="star" id="camBtn" aria-label="Greg and Sam. Tap to see what they do">__CAM__</button>
- <div><h2>Meet Greg &amp; Sam</h2><p class="lead">Greg is a backyard astrophotographer who loves God and the sky He made. Sam is his puppy, his co-pilot, and the reason there are nose prints on the telescope. Give them something to do:</p>
+ <div><h2>Meet Greg &amp; Sam</h2><p class="lead">Greg is a backyard astrophotographer who loves God and the sky He made. Sam is his puppy, his co-pilot, and the reason there are nose prints on the telescope. </p>
+  <p class="bio"><b>Greg, Chief Stargazer.</b> He photographs galaxies, nebulas, comets and the Moon with a Seestar S50 smart telescope and his cameras. His photos have been featured by ZWO Seestar and Celestron. His favorite thing to say: keep looking up!</p>
+  <p class="bio"><b>Sam, Chief Meteor Spotter.</b> A one-year-old black-and-white spaniel with curly ears (birthday: November 15). Hobbies: zoomies, photobombing the stream and guarding the telescope.</p>
+  <p class="lead">Give them something to do:</p>
   <div class="props" id="props"></div><p class="ok" id="camK" aria-live="polite"></p></div>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap"><div class="links">
+ <a href="missions/sky-scavenger-hunt.pdf" target="_blank" rel="noopener">Sky Scavenger Hunt<span>Free printable for classrooms and families</span></a>
  <a href="https://www.youtube.com/@OurNightSkyUs" target="_blank" rel="noopener">YouTube<span>Live stream, Shorts and videos</span></a>
  <a href="https://ournightsky.us/subscribe" target="_blank" rel="noopener">Newsletter<span>Devotionals and astrophotography by email</span></a>
  <a href="https://apps.apple.com/us/app/our-night-sky-devotionals/id6751737620" target="_blank" rel="noopener">Devotionals app<span>Our Night Sky for iPhone</span></a>
