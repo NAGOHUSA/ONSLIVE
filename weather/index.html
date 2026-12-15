@@ -1104,7 +1104,7 @@ function renderEvents() {
       urgent: daysToFull <= 3
     },
     {name:'Winter Solstice', when:'Dec 21', icon:'❄️', date:'2026-12-21'},
-    {name:"Sam-ta Tracker LIVE (our Santa Tracker)", when:'Dec 24', icon:'🎅', date:'2026-12-25', urgent:true},
+    {name:"Sam-ta Tracker LIVE", when:'Dec 24', icon:'🎅', date:'2026-12-25', urgent:true},
     {name:'Spring Equinox', when:'Mar 20 2027', icon:'🌸', date:'2027-03-20'},
     {name:'Total Solar Eclipse (Spain, Egypt)', when:'Aug 2 2027', icon:'🌑', date:'2027-08-02'},
   ].filter(e => !e.date || new Date(e.date + 'T23:59:59') >= now); // past events drop off by themselves

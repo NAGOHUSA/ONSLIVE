@@ -17,6 +17,6 @@ Now and then run `python3 scripts/update_videos.py --full` (needs yt-dlp) to dro
 
 ## Rules
 - Never stretch photos. Nothing may cover the YouTube player for long: Sam's visits stay at the screen edges.
-- Keep "Santa Tracker" beside "Sam-ta Tracker" for search. Tracker shows Dec 1 to Dec 25 only.
+- It is the "Sam-ta Tracker" everywhere: Greg asked on 2026-12-15 for the word "Santa" to be replaced with "Sam-ta" on screen (noradsanta.org stays as the official tracker's address). Tracker shows Dec 1 to Dec 25 only.
 - Videos never autoplay on load; visitors press play.
 - Test: `?sam=trot|peekL|peekR|rocket|duo` (spots don't count), `?now=2026-12-25T02:30:00Z`, `?awake=1`.
