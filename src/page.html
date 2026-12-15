@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Our Night Sky Live: stargazing 24/7 with Greg &amp; Sam</title>
+<meta name="description" content="Pull up a blanket. Watch the Our Night Sky live stream, spot Sam the puppy, play sky trivia, and see every Short and video from Greg &amp; Sam's YouTube channel.">
+<meta name="theme-color" content="#070c1d">
+<link rel="canonical" href="https://live.ournightsky.us/">
+<link rel="icon" href="img/avatar.png">
+<link rel="apple-touch-icon" href="img/avatar.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Our Night Sky Live with Greg &amp; Sam">
+<meta property="og:description" content="The night sky, live 24/7, at the drive-in under the stars. Spot Sam, play along, and watch every Short and video.">
+<meta property="og:url" content="https://live.ournightsky.us/">
+<meta property="og:image" content="https://live.ournightsky.us/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;600;800&display=swap">
+<style>
+:root{--sky0:#070c1d;--sky1:#101d47;--sky2:#233a78;--ground:#0a1224;--panel:#111c3a;--line:#2a3d6f;--ink:#eef3fb;--dim:#a9b7d1;--teal:#7fe3d0;--gold:#ffd27f;--red:#e5484d;--r:20px;--pad:clamp(16px,4vw,56px)}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html{background:var(--ground);scroll-behavior:smooth;scroll-padding-top:72px}
+body{color:var(--ink);font:400 17px/1.55 Outfit,system-ui,sans-serif;overflow-x:hidden}
+img,svg,iframe{display:block;max-width:100%}
+a{color:var(--teal)}
+h1,h2{font:400 1rem/1.02 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.015em;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,58px)}
+h3{font:800 21px/1.2 Outfit,sans-serif}
+button,.btn{font:600 16px/1.2 Outfit,sans-serif;color:var(--ink);background:#1b2b58;border:2px solid var(--line);border-radius:14px;padding:13px 18px;min-height:48px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s,background .15s,border-color .15s}
+button:hover,.btn:hover{border-color:var(--teal)}
+button:active,.btn:active{transform:scale(.97)}
+button:disabled{opacity:.55;cursor:default}
+.go{background:var(--teal);border-color:var(--teal);color:#06231d;font-weight:800}.go:hover{background:#a3f0e1}
+.yt{background:var(--red);border-color:var(--red);color:#fff;font-weight:800}.yt:hover{background:#f2666a;border-color:#f2666a}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+section{padding:clamp(52px,7vw,92px) 0}
+.lead{color:var(--dim);max-width:60ch;margin-top:10px}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 28px;margin-bottom:26px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:30;background:rgba(7,12,29,.94);border-bottom:2px solid #1a2850}
+.bar .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:400 21px/1 Anton,sans-serif;text-transform:uppercase;white-space:nowrap}
+.logo img{width:40px;height:40px;border-radius:50%}
+.bar nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.bar nav a{color:var(--dim);text-decoration:none;font-weight:600;font-size:15px;padding:12px 11px;white-space:nowrap}
+.bar nav a:hover{color:var(--ink)}
+.bar .btn{padding:8px 14px;min-height:40px;font-size:15px;white-space:nowrap}
+
+/* the drive-in */
+.drive{position:relative;padding:18px 0 0;background:linear-gradient(var(--sky0),var(--sky1) 58%,var(--sky2) 86%,#3d4f8c);overflow:hidden}
+#stars{position:absolute;inset:0;width:100%;height:100%}
+.garland{position:absolute;left:0;right:0;top:0;height:34px;display:none;pointer-events:none}body.xmas .garland{display:block}body.xmas .drive{padding-top:40px}
+.garland i{position:absolute;width:9px;height:13px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;animation:tw 2.4s ease-in-out infinite}@keyframes tw{50%{opacity:.35}}
+.show{position:relative;z-index:2;display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,var(--scr)) minmax(120px,1fr);grid-template-areas:". title ." "greg screen sam" "greg mid sam";column-gap:22px;align-items:end;max-width:1460px;margin:0 auto;padding:0 var(--pad);--scr:min(900px,calc((100svh - 436px)*1.7778))}
+.ttl{grid-area:title;text-align:center;margin-bottom:14px}
+.ttl h1{font-size:clamp(40px,5.4vw,66px);text-shadow:0 4px 0 #060a18}
+.live{display:inline-flex;align-items:center;gap:9px;background:var(--teal);color:#06231d;font-weight:800;font-size:17px;line-height:1.2;border-radius:99px;padding:7px 18px;margin-top:8px}
+.live i{width:11px;height:11px;border-radius:50%;background:#d1242b;animation:tw 1.6s infinite}
+.screen{grid-area:screen;position:relative;border:8px solid #dfe6f2;border-radius:8px;background:#000;box-shadow:0 0 70px rgba(150,190,255,.34)}
+.screen iframe{width:100%;aspect-ratio:16/9;border:0}
+.posts{grid-area:mid;align-self:stretch;margin:0 12%;border:solid #8e9bb8;border-width:0 12px}
+.mid{grid-area:mid;min-height:196px;padding:16px 8px 20px;display:flex;flex-direction:column;align-items:center;gap:14px;z-index:2}
+.say{background:#fff;color:#141a2b;font-weight:600;font-size:17px;line-height:1.35;border-radius:20px;padding:12px 18px;width:min(520px,100%);min-height:94px;display:flex;flex-direction:column;justify-content:center;position:relative}
+.say small{font-weight:800;font-size:14px;color:#1b6b5e}
+.say::after{content:"";position:absolute;bottom:14px;left:-13px;border:8px solid transparent;border-right-color:#fff;border-left:0;border-width:9px 14px 9px 0}
+.say.s::after{left:auto;right:-13px;transform:scaleX(-1)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.star{background:none;border:0;padding:0;min-height:0;border-radius:24px;position:relative;z-index:3;display:block}
+.star svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 8px 14px rgba(4,8,20,.6))}
+.star:active{transform:scale(.96) rotate(-1deg)}
+#greg{grid-area:greg;justify-self:end;width:min(100%,290px);margin-bottom:-26px}
+#sam{grid-area:sam;justify-self:start;width:min(88%,220px);margin-bottom:6px}
+.chat{grid-area:chat;display:none;align-self:stretch;min-height:420px;padding-bottom:20px}.chat iframe{width:100%;height:100%;border:0;border-radius:14px;background:#0f0f0f}
+@media(min-width:1080px){.show.chatting{--scr:min(760px,calc((100svh - 436px)*1.7778));grid-template-columns:minmax(90px,1fr) minmax(0,var(--scr)) minmax(90px,1fr) 340px;grid-template-areas:". title . chat" "greg screen sam chat" "greg mid sam chat"}.show.chatting .chat{display:block}}
+.hill{position:absolute;left:0;right:0;bottom:-1px;height:150px;width:100%;max-width:none;z-index:1}
+
+/* sam-ta tracker */
+.samta{background:linear-gradient(100deg,#5c1020,#8e1a2b 60%,#5c1020);padding:0;position:relative;overflow:hidden;border-block:3px solid var(--gold)}
+.samta .wrap{display:grid;grid-template-columns:260px 1fr auto;gap:18px 36px;align-items:center;padding-block:28px}
+.samta h2{font-size:clamp(30px,3.6vw,46px)}.samta p{color:#ffe9d6;margin-top:6px;max-width:56ch}
+.count{display:flex;gap:10px;margin-top:14px}.count div{background:#3b0a15;border-radius:12px;padding:8px 6px;width:74px;text-align:center}.count b{display:block;font:400 30px/1.1 Anton,sans-serif;color:var(--gold);font-variant-numeric:tabular-nums}.count span{font-size:13px;color:#ffd9c8}
+.samta .act{display:flex;flex-direction:column;gap:10px}
+#sleigh{position:relative;width:240px;height:110px;animation:ride 3.4s ease-in-out infinite alternate}@keyframes ride{from{transform:translateY(5px) rotate(1deg)}to{transform:translateY(-7px) rotate(-1.5deg)}}
+#sleigh .rig{position:absolute;inset:14px 0 0}#sleigh svg.rb,#sleigh svg.rf{position:absolute;left:0;top:0;width:240px;height:96px;overflow:visible;max-width:none}
+#sleigh .sm{position:absolute;left:162px;top:-14px;width:50px;height:59px}#sleigh .sm svg{width:100%;height:100%}
+#sleigh .dr{animation:gal .45s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%}@keyframes gal{to{transform:translateY(-3px) rotate(-3deg)}}
+
+/* play */
+.play{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:var(--r);padding:22px;min-width:0}
+.card p{color:var(--dim)}
+.c-game{grid-column:span 7}.c-spot{grid-column:span 5}.c-map{grid-column:span 8}.c-sky{grid-column:span 4}
+.q{font-weight:800;font-size:22px;line-height:1.25;margin:10px 0 14px}.card .tim{color:var(--gold);margin-top:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.opts{display:grid;gap:10px}.opts button{justify-content:flex-start;text-align:left}.opts .on{border-color:var(--teal);background:#174339}
+.opts .on:disabled{opacity:1}
+.ok{color:var(--teal);font-weight:600;min-height:1.55em;margin-top:10px}
+.spot{display:flex;gap:16px;align-items:center}.spot svg{width:92px;height:auto;flex:none}
+ol.board{list-style:none;padding:0;margin-top:14px}ol.board li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}ol.board b{color:var(--gold);white-space:nowrap}ol.board span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.name{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:20px}.name label{font-weight:600;flex:1 1 260px;max-width:380px}
+input{font:400 17px Outfit,sans-serif;color:var(--ink);background:#0a1328;border:2px solid var(--line);border-radius:12px;padding:11px 14px;width:100%;min-height:48px;margin-top:6px}
+input::placeholder{color:#8a99b8}
+#map{width:100%;height:auto;margin:10px 0 12px}
+.mapf{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.rep{display:grid;gap:10px;margin-top:14px}.rep button{justify-content:flex-start}
+
+/* shorts */
+.shorts{background:linear-gradient(var(--ground),#0d1a3c)}
+.shelf,.strip{--edge:max(var(--pad),calc((100vw - 1280px)/2 + var(--pad)));padding:6px var(--edge) 18px;scroll-padding-inline:var(--edge)}
+.shelf{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-color:var(--line) transparent}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-self:start;min-width:0}
+.tile:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:14px}
+.tile .th{position:relative;border-radius:14px;overflow:hidden;background:#16244a;border:2px solid transparent;transition:border-color .15s}
+.tile:hover .th{border-color:var(--teal)}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile .n{font-weight:600;font-size:16px;line-height:1.3;margin-top:9px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile .m{color:var(--dim);font-size:14px;margin-top:2px}
+.tile em{position:absolute;right:8px;bottom:8px;background:rgba(4,8,20,.86);color:#fff;font:600 13px/1 Outfit;padding:5px 7px;border-radius:6px}
+.shelf .tile{flex:0 0 184px;scroll-snap-align:start}.shelf .th{aspect-ratio:9/16}
+.movies{background:#0d1a3c}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{padding:9px 15px;min-height:44px;border-radius:99px;font-size:15px}.chips [aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2b1c00}
+.find{max-width:280px}.find input{margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:26px 20px}.grid .th{aspect-ratio:16/9}
+.more{display:flex;justify-content:center;margin-top:30px}
+
+/* tonight */
+.tonight{background:linear-gradient(#0d1a3c,#15265a)}
+.sky{display:grid;grid-template-columns:minmax(260px,5fr) 7fr;gap:clamp(24px,4vw,56px);align-items:center}
+.verdict{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+#moon{width:132px;height:132px}
+.paws{font-size:25px;letter-spacing:3px;margin-top:6px}.paws i{opacity:.22;font-style:normal;filter:grayscale(1)}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:0 32px}.facts div{padding:14px 0;border-top:2px solid var(--line)}.facts dt{color:var(--dim);font-size:15px}.facts dd{margin:2px 0 0;font-weight:600;font-size:18px;line-height:1.3}
+
+/* photos */
+.photos{background:linear-gradient(#15265a,var(--ground) 60%)}
+.strip{display:flex;gap:14px;overflow-x:auto;scrollbar-color:var(--line) transparent}
+.strip .tile{flex:none}.strip .th{height:360px;border-radius:12px}.strip img{height:100%;width:auto;max-width:none}.strip .n,.strip .m{width:0;min-width:100%}
+.pick .th{border-color:var(--gold)}.pick .m{color:var(--gold);font-weight:600}
+
+/* meet + foot */
+.meet{display:grid;grid-template-columns:minmax(220px,380px) 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+#cam{width:100%;border-radius:50%}
+.props{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+blockquote{font-size:clamp(22px,2.6vw,32px);line-height:1.35;font-weight:600;max-width:26ch;margin-inline:auto;text-align:center;text-wrap:balance}blockquote cite{display:block;font-style:normal;font-size:16px;font-weight:400;color:var(--dim);margin-top:10px}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:0 32px}.links a{display:block;padding:18px 0;border-top:2px solid var(--line);color:var(--ink);text-decoration:none;font-weight:800;font-size:19px}.links a:hover{color:var(--teal)}.links span{display:block;font-weight:400;font-size:15px;color:var(--dim)}
+footer{color:var(--dim);font-size:14px;padding:8px 0 110px}
+
+/* player */
+dialog{border:0;background:none;color:var(--ink);padding:0;margin:auto;max-width:none;max-height:none}
+dialog::backdrop{background:rgba(3,6,16,.92)}
+.pl{display:flex;flex-direction:column;gap:12px;width:min(94vw,1080px,calc((100dvh - 170px)*1.7778))}.pl.tall{width:min(90vw,max(290px,calc((100dvh - 200px)*.5625)))}
+.pl .box{aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}.pl.tall .box{aspect-ratio:9/16}.pl iframe{width:100%;height:100%;border:0}
+.pl.pic{width:auto;max-width:94vw;align-items:center}.pl.pic .box{aspect-ratio:auto;background:none}.pl.pic img{max-height:calc(100dvh - 190px);width:auto}
+.pl h3{font-size:18px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pb{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pb button,.pb a{padding:9px 13px;min-height:44px;font-size:15px}.pb .x{margin-left:auto}.tall .pb{gap:6px}.tall .pb button,.tall .pb a{padding:9px 10px;font-size:14px}
+
+/* sam sneaks onto the page at the same moments as on the stream */
+#visit{position:fixed;z-index:40;width:132px;display:none;padding:0;border:0;background:none;min-height:0;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}
+#visit.on{display:block}#visit svg{width:100%;height:auto}
+#visit.peekL{left:0;bottom:90px;animation:vL var(--d) ease-in-out forwards}@keyframes vL{0%,100%{transform:translateX(-120%) rotate(25deg)}7%,93%{transform:translateX(-18%) rotate(18deg)}}
+#visit.peekR{right:0;bottom:90px;animation:vR var(--d) ease-in-out forwards}@keyframes vR{0%,100%{transform:translateX(120%) rotate(-25deg)}7%,93%{transform:translateX(18%) rotate(-18deg)}}
+#visit.trot,#visit.rocket{left:0;bottom:4px;animation:vT var(--d) linear forwards}@keyframes vT{from{transform:translateX(-140px)}to{transform:translateX(100vw)}}
+#visit.trot svg{animation:vH .32s ease-in-out infinite alternate}@keyframes vH{to{transform:translateY(-12px)}}
+#visit.rocket{bottom:120px}#visit .helm,#visit .flame{display:none}#visit.rocket .helm,#visit.rocket .flame{display:block;position:absolute}
+#visit .helm{left:12%;top:0;width:76%;aspect-ratio:1;border-radius:50%;border:4px solid rgba(220,235,255,.85);background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.45),rgba(160,200,255,.1) 50%)}
+#visit .flame{left:-50px;top:66%;width:64px;height:24px;border-radius:50%;background:radial-gradient(ellipse at 100% 50%,#fff,#ffd27f 25%,#ff7a3d 55%,transparent 72%)}
+#visit.hang,#visit.duo{left:8vw;bottom:0;animation:vU var(--d) ease-out forwards}@keyframes vU{0%,100%{transform:translateY(110%)}8%,92%{transform:translateY(8%)}}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,160%);z-index:50;background:#fff;color:#141a2b;font-weight:600;border-radius:16px;padding:13px 20px;width:max-content;max-width:min(92vw,460px);text-align:center;transition:transform .35s;visibility:hidden}#toast.on{transform:translate(-50%,0);visibility:visible}
+
+.sam-tail{transform-origin:280px 392px;animation:wag .35s ease-in-out infinite alternate}@keyframes wag{from{transform:rotate(-10deg)}to{transform:rotate(14deg)}}
+.star .sam-head,#visit .sam-head{transform-origin:200px 250px;animation:tilt 3.2s ease-in-out infinite}@keyframes tilt{0%,40%,100%{transform:rotate(0)}50%,75%{transform:rotate(-9deg)}}
+.sam-tongue{animation:pant .5s ease-in-out infinite alternate;transform-origin:200px 246px}@keyframes pant{from{transform:scaleY(.8)}to{transform:scaleY(1.15)}}
+.star .g-hand{transform-origin:372px 210px;animation:wave .5s ease-in-out infinite alternate}@keyframes wave{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+#sam.spin svg{animation:spin .8s ease-in-out}@keyframes spin{to{transform:rotate(360deg)}}
+body:not(.xmas) .xhat,.shat{display:none}
+body.hat-ny .shat-ny,body.hat-val .shat-val,body.hat-pat .shat-pat,body.hat-jul4 .shat-jul4,body.hat-fall .shat-fall,body.hat-thx .shat-thx,body.hat-easter .shat-easter,body.hat-bday .shat-bday{display:inline}
+
+@media(max-width:1100px){.bar nav a.opt{display:none}}
+@media(max-width:860px){
+ .show{--scr:100%;grid-template-columns:1fr 1fr;grid-template-areas:"title title" "screen screen" "mid mid" "greg sam";column-gap:0}
+ .screen{border-width:5px;margin-inline:calc(var(--pad)*-.5)}.posts{display:none}.mid{min-height:0;padding:16px 0 6px}
+ #greg{width:min(40vw,190px);justify-self:center;margin-bottom:-12px}#sam{width:min(30vw,146px);justify-self:center;margin-bottom:14px}
+ .say::after{left:22%;bottom:-13px;border:solid transparent;border-top-color:#fff;border-width:14px 9px 0}.say.s::after{left:auto;right:22%;transform:none}
+ .bar .wrap{gap:8px}.bar nav{flex:1}.logo span{display:none}.bar nav a{padding:12px 8px}
+ .samta .wrap{grid-template-columns:1fr;justify-items:center;text-align:center}.count{justify-content:center}.samta .act{flex-direction:row;flex-wrap:wrap;justify-content:center}
+ .c-game,.c-spot,.c-map,.c-sky{grid-column:1/-1}.sky,.meet{grid-template-columns:1fr}.meet #camBtn{max-width:280px;margin-inline:auto}
+ .shelf .tile{flex-basis:150px}.strip .th{height:280px}.find{max-width:none;width:100%}.hill{height:120px}#visit{width:104px}
+}
+@media(max-width:430px){.verdict{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr;gap:20px 12px}.tile .n{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}html{scroll-behavior:auto}#visit{animation:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+ <a class="logo" href="#top"><img src="img/avatar.png" alt="" width="40" height="40"><span>Our Night Sky</span></a>
+ <nav aria-label="Sections"><a href="#play">Play</a><a href="#shorts">Shorts</a><a href="#movies">Movies</a><a href="#tonight">Tonight</a><a class="opt" href="#photos">Photos</a><a class="opt" href="weather/">Space weather</a></nav>
+ <a class="btn yt" href="https://www.youtube.com/@OurNightSkyUs?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
+</div></header>
+
+<main id="top">
+<div class="drive">
+ <canvas id="stars" aria-hidden="true"></canvas><div class="garland" id="garland" aria-hidden="true"></div>
+ <div class="show" id="show">
+  <div class="ttl"><h1>Our Night Sky</h1><div class="live"><i></i>LIVE 24/7 with Greg &amp; Sam</div></div>
+  <button class="star" id="greg" aria-label="Greg. Tap for a joke or a space fact">__GREG__</button>
+  <div class="screen"><iframe id="liveF" title="Our Night Sky live stream on YouTube" src="https://www.youtube.com/embed/live_stream?channel=UCSkspmJPDddA9Hjt60BsWgg&amp;enablejsapi=1&amp;rel=0&amp;playsinline=1" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+  <div class="posts" aria-hidden="true"></div>
+  <div class="mid">
+   <div class="say" id="say" aria-live="off"><small id="sayW">Greg</small><span id="sayT">Welcome to the drive-in! Press play, pull up a blanket and look up with us.</span></div>
+   <div class="cta"><button id="chatB">Open live chat</button><a class="btn" href="#play">Play along</a></div>
+  </div>
+  <button class="star" id="sam" aria-label="Sam the puppy. Tap to pet him">__SAM__</button>
+  <div class="chat" id="chat"></div>
+ </div>
+ <svg class="hill" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 74 Q260 20 560 62 T1080 52 T1440 78 V150 H0Z" fill="#16244d"/><path d="M0 104 Q360 62 720 98 T1440 96 V150 H0Z" fill="#0a1224"/></svg>
+</div>
+
+<section class="samta" id="samta" hidden><div class="wrap">
+ <div id="sleigh" aria-hidden="true">__RIG__</div>
+ <div><h2>Greg &amp; Sam's Sam-ta Tracker</h2><p id="stP">It's the Santa Tracker, with Sam in the sleigh. We follow Santa around the world live on the stream, starting Christmas Eve at 6 AM Eastern.</p>
+  <div class="count" id="count"><div><b id="cD">–</b><span>days</span></div><div><b id="cH">–</b><span>hours</span></div><div><b id="cM">–</b><span>min</span></div><div><b id="cS">–</b><span>sec</span></div></div></div>
+ <div class="act"><a class="btn go" id="cal" download="sam-ta-tracker.ics">Add to my calendar</a><a class="btn" href="https://www.youtube.com/@OurNightSkyUs?sub_confirmation=1" target="_blank" rel="noopener">Subscribe so you don't miss it</a></div>
+</div></section>
+
+<section id="play"><div class="wrap">
+ <div class="head"><div><h2>Play along with the stream</h2><p class="lead">These are the same games that are on the live stream right now. Tap here and it shows up on screen in seconds.</p></div></div>
+ <div class="name"><label for="nm">Your YouTube name (optional)<input id="nm" maxlength="24" autocomplete="nickname" placeholder="Shown on screen with your stars"></label><button id="nmB">Save name</button></div>
+ <div class="play">
+  <div class="card c-game"><h3 id="gT">Live game</h3><div class="q" id="gQ">Finding the current round…</div><div class="opts" id="gO"></div><p class="tim" id="gC"></p><p class="ok" id="gK" role="status"></p></div>
+  <div class="card c-spot"><div class="spot">__SAM2__<div><h3>Spot Sam</h3><p>Sam sneaks onto the stream and onto this page at the same time. Tap him when you see him. First spotter gets 5 stars, everyone else gets 3.</p></div></div>
+   <button class="go" id="spotB" style="width:100%;margin-top:14px">I see Sam!</button><p class="ok" id="spotK" role="status"></p>
+   <h3 style="margin-top:8px">Top Sam spotters this week</h3><ol class="board" id="board"><li><span>No spotters yet this week. Be the first!</span></li></ol></div>
+  <div class="card c-map" id="mapC"><h3>Who's watching with us</h3><canvas id="map" width="1200" height="600" role="img" aria-label="World map with a light for each viewer who added one"></canvas>
+   <div class="mapf"><button class="go" id="pinB">Light up my city</button><button id="pinC">Change city</button><span class="lead" id="pinW" style="margin:0"></span></div>
+   <div id="pinF" hidden><label for="cityI" style="display:block;margin-top:14px;font-weight:600">Your city<input id="cityI" placeholder="Macon" autocomplete="off"></label><div class="opts" id="cityR" style="margin-top:10px"></div></div><p class="ok" id="pinK" role="status"></p></div>
+  <div class="card c-sky"><h3>What does your sky look like?</h3><p>Tell everyone who's watching.</p><div class="rep" id="rep"><button data-k="clear">✨ Clear and starry</button><button data-k="cloudy">☁️ Cloudy</button><button data-k="meteor">☄️ I saw a meteor!</button><button data-k="iss">🛰️ I saw the space station</button></div><p class="ok" id="repK" role="status"></p></div>
+ </div>
+</div></section>
+
+<section class="shorts" id="shorts"><div class="wrap head"><div><h2>Shorts</h2><p class="lead">Quick bites of sky. They play one after another, like a double feature that never ends.</p></div><button id="shuf">🐾 Let Sam pick one</button></div><div class="shelf" id="shelf"></div></section>
+
+<section class="movies" id="movies"><div class="wrap">
+ <div class="head"><div><h2>Movies</h2><p class="lead" id="movL">Every video from the channel.</p></div><div class="find"><label class="vh" for="find">Search videos</label><input id="find" type="search" placeholder="Search: moon, comet, Orion"></div></div>
+ <div class="chips" id="chips" style="margin-bottom:24px"></div><div class="grid" id="grid"></div><div class="more"><button id="more">Show more</button></div>
+</div></section>
+
+<section class="tonight" id="tonight"><div class="wrap sky">
+ <div class="verdict"><svg id="moon" viewBox="-50 -50 100 100" role="img" aria-label="Tonight's Moon"></svg><div><h2 id="vT">Tonight</h2><div class="paws" id="paws" aria-hidden="true"></div><p class="lead" id="vP">Sam is sniffing the air…</p></div></div>
+ <div><dl class="facts" id="facts"></dl><p style="margin-top:20px"><a href="weather/">Open Mission Control: the full space weather dashboard</a></p></div>
+</div></section>
+
+<section class="photos" id="photos"><div class="wrap head"><div><h2>Greg's telescope photos</h2><p class="lead">Real pictures from the backyard, most of them shot on a Seestar S50. Sam picks a favorite every night.</p></div></div><div class="strip" id="strip"></div></section>
+
+<section><div class="wrap"><blockquote id="verse"></blockquote></div></section>
+
+<section style="padding-top:0"><div class="wrap meet">
+ <button class="star" id="camBtn" aria-label="Greg and Sam. Tap to see what they do">__CAM__</button>
+ <div><h2>Meet Greg &amp; Sam</h2><p class="lead">Greg is a backyard astrophotographer who loves God and the sky He made. Sam is his puppy, his co-pilot, and the reason there are nose prints on the telescope. Give them something to do:</p>
+  <div class="props" id="props"></div><p class="ok" id="camK" aria-live="polite"></p></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="links">
+ <a href="https://www.youtube.com/@OurNightSkyUs" target="_blank" rel="noopener">YouTube<span>Live stream, Shorts and videos</span></a>
+ <a href="https://ournightsky.us/subscribe" target="_blank" rel="noopener">Newsletter<span>Devotionals and astrophotography by email</span></a>
+ <a href="https://apps.apple.com/us/app/our-night-sky-devotionals/id6751737620" target="_blank" rel="noopener">Devotionals app<span>Our Night Sky for iPhone</span></a>
+ <a href="https://ournightsky.printify.me" target="_blank" rel="noopener">Merch<span>Wear the night sky</span></a>
+ <a href="https://buymeacoffee.com/ournightsky" target="_blank" rel="noopener">Support the stream<span>Buy Greg a coffee (Sam says: treats)</span></a>
+ <a href="https://comets.ournightsky.us" target="_blank" rel="noopener">Comet Hunter<span>Look for comets near the Sun</span></a>
+</div></div></section>
+</main>
+<footer><div class="wrap">Our Night Sky. Keep looking up! We keep only your city, never your exact location. Scripture quotations are from the ESV Bible. Space weather from NOAA, clouds from Open-Meteo. The Sam-ta Tracker is just for fun; the official Santa tracker is at <a href="https://www.noradsanta.org">noradsanta.org</a>. Site by <a href="https://nagoh.us">Nagoh Creative</a>.</div></footer>
+
+<button id="visit" aria-label="You found Sam! Tap to spot him">__SAM3__<span class="helm"></span><span class="flame"></span></button>
+<div id="toast" role="status"></div>
+<dialog id="dlg" aria-label="Player"><div class="pl" id="pl"><div class="box" id="box"></div><h3 id="pT"></h3><div class="pb"><button id="pP">Previous</button><button id="pN">Next</button><a class="btn" id="pY" target="_blank" rel="noopener">YouTube</a><button class="x" id="pX">Close</button></div></div></dialog>
+<noscript><p style="padding:20px;text-align:center">Watch everything on <a href="https://www.youtube.com/@OurNightSkyUs">our YouTube channel</a>.</p></noscript>
+<script>/*__STREAM__*/</script>
+<script>/*__APP__*/</script>
+</body>
+</html>
