@@ -1272,7 +1272,7 @@ let nightN=0;async function tonight(){const run=++nightN,loc=here&&here.lat!=nul
  if(kp!=null&&isFinite(kp))F.push(['Northern lights',kp>=7?`Big storm (Kp ${kp.toFixed(0)})! Look north.`:kp>=5?`Storm (Kp ${kp.toFixed(0)}). Northern states, look up.`:`Quiet (Kp ${kp.toFixed(0)}). Far north only.`]);
  $('facts').textContent='';F.forEach(f=>fact(...f));
  const s=cl==null?3:cl<=15?5:cl<=35?4:cl<=60?3:cl<=85?2:1,T=[['Couch night','Clouds everywhere. Good news: the stream has all the stars, and the couch has me on it.'],['Mostly clouds','You might catch a gap. I\'ll guard the snacks while you check.'],['Worth a peek','Some clouds, some stars. Step out for five minutes and look up.'],['Good night for stars','Mostly clear! Grab a blanket. I call the warm spot.'],['Go outside!','Clear skies! This is not a drill. Leash, blanket, telescope, go go go!']];
- $('vT').textContent=cl==null?'Tonight':T[s-1][0];$('vP').textContent=cl==null?'I couldn\'t smell the clouds tonight. Stick your head out and check for me?':`Sam says: ${T[s-1][1]}`;$('paws').innerHTML=cl==null?'':'🐾'.repeat(s)+'<i>'+'🐾'.repeat(5-s)+'</i>'}
+ $('vT').textContent=cl==null?'Tonight':T[s-1][0];$('vP').textContent=cl==null?'I couldn\'t smell the clouds tonight. Stick your head out and check for me?':`Sam says: ${T[s-1][1]}`;$('paws').innerHTML=cl==null?'':'🦴'.repeat(s)+'<i>'+'🦴'.repeat(5-s)+'</i>'}
 whenSeen('tonight',()=>hello.then(tonight));
 
 /* ---------- photos, with Sam's nightly Telescope Pick (same pick as the stream) ---------- */
