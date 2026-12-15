@@ -515,8 +515,8 @@ body{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text);dis
 const API = {
   kp:     'https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json',
   kpFc:   'https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json',
-  wind:   'https://services.swpc.noaa.gov/products/solar-wind/plasma-7-day.json',
-  imf:    'https://services.swpc.noaa.gov/products/solar-wind/mag-7-day.json',
+  wind:   'https://services.swpc.noaa.gov/json/rtsw/rtsw_wind_1m.json',
+  imf:    'https://services.swpc.noaa.gov/json/rtsw/rtsw_mag_1m.json',
   aurora: 'https://services.swpc.noaa.gov/json/ovation_aurora_latest.json',
   flares: 'https://services.swpc.noaa.gov/json/goes/primary/xrays-7-day.json',
   alerts: 'https://services.swpc.noaa.gov/products/alerts.json',
@@ -662,6 +662,8 @@ function safeFloat(v, fallback=0) {
 
 // KP — NOAA observed: col[0]=time, col[1]=Kp (string, may be "null")
 //       NOAA forecast: col[0]=time, col[1]=Kp (float), col[2]=observed/estimated flag
+// NOAA now sends objects ({time_tag, Kp}); older feeds were [time, kp] arrays with a header row. Accept both.
+const kpRows = a => (a||[]).map(x => Array.isArray(x) ? x : [x.time_tag, x.Kp ?? x.kp ?? x.kp_index]).filter(x => isFinite(parseFloat(x[1])));
 async function fetchKp() {
   try {
     const [r1,r2] = await Promise.all([
@@ -669,7 +671,7 @@ async function fetchKp() {
       jFetch(API.kpFc)
     ]);
     // Skip header row; find last row with a valid numeric Kp
-    const obsRows = r1.slice(1);
+    const obsRows = kpRows(r1);
     let latest = NaN;
     for (let i = obsRows.length-1; i >= 0; i--) {
       const v = safeFloat(obsRows[i][1], NaN);
@@ -700,7 +702,8 @@ async function fetchKp() {
       latest >= 3 ? 'Aurora limited to high latitudes' : 'No significant auroral activity';
 
     // Forecast: col[0]=time, col[1]=Kp value
-    const fcRows = r2.slice(1).filter(r => isFinite(safeFloat(r[1],NaN))).slice(0,8);
+    const utc = t => Date.parse(String(t).replace(' ','T') + (/Z$/.test(t) ? '' : 'Z'));
+    const fcRows = kpRows(r2).filter(r => utc(r[0]) > Date.now() - 3*36e5).slice(0,8); // from now on, not last week
     const fcMax  = fcRows.length ? Math.max(...fcRows.map(r=>safeFloat(r[1],0))) : 0;
     $('kpFc').textContent = fcMax.toFixed(1);
     renderFcList(fcRows);
@@ -786,24 +789,19 @@ function updateHero(kp, prob, info) {
   $('heroProgBar').style.background = `linear-gradient(90deg,${info.color}88,${info.color})`;
 }
 
-// SOLAR WIND — plasma: [time, density, speed, temp]; IMF: [time, bx, by, bz, lon, lat, bt]
+// SOLAR WIND: NOAA real-time solar wind (rtsw) objects, newest first
 async function fetchWind() {
   try {
     const [r1,r2] = await Promise.all([jFetch(API.wind),jFetch(API.imf)]);
-    // Find last valid plasma row
-    let p = null;
-    for (let i = r1.length-1; i >= 1; i--) {
-      if (isFinite(safeFloat(r1[i][2],NaN))) { p = r1[i]; break; }
-    }
-    let m = null;
-    for (let i = r2.length-1; i >= 1; i--) {
-      if (isFinite(safeFloat(r2[i][3],NaN))) { m = r2[i]; break; }
-    }
-    const spd  = p ? safeFloat(p[2]) : 0;
-    const dens = p ? safeFloat(p[1]) : 0;
-    const temp = p ? safeFloat(p[3]) : 0;
-    const bz   = m ? safeFloat(m[3]) : 0;
-    const bt   = m ? safeFloat(m[6]) : 0;
+    // Newest first; prefer the spacecraft NOAA marks active
+    const p = r1.find(x=>x.active && x.proton_speed!=null) || r1.find(x=>x.proton_speed!=null);
+    const m = r2.find(x=>x.active && x.bz_gsm!=null) || r2.find(x=>x.bz_gsm!=null);
+    if (!p || !m) throw new Error('No valid solar wind rows');
+    const spd  = safeFloat(p.proton_speed);
+    const dens = safeFloat(p.proton_density);
+    const temp = safeFloat(p.proton_temperature);
+    const bz   = safeFloat(m.bz_gsm);
+    const bt   = safeFloat(m.bt);
 
     const bzCol = bz < -10 ? 'var(--red)' : bz < -5 ? 'var(--amber)' : bz < 0 ? 'var(--pink)' : 'var(--teal)';
     $('tbWind').textContent = spd.toFixed(0);
@@ -1103,13 +1101,11 @@ function renderEvents() {
       icon: daysToFull <= 1 ? '🌕' : '🌔',
       urgent: daysToFull <= 3
     },
-    {name:'Artemis II Launch', when:'Apr 2026', icon:'🚀', urgent: m===3&&yr===2026},
-    {name:'Total Solar Eclipse', when:'Aug 12 2026', icon:'🌑', urgent:false},
-    {name:'Spring Equinox', when:'Mar 20 2026', icon:'🌸', urgent:false},
-  ].filter(e=>{
-    // Hide past events
-    return true;
-  });
+    {name:'Winter Solstice', when:'Dec 21', icon:'❄️', date:'2026-12-21'},
+    {name:"Sam-ta Tracker LIVE (our Santa Tracker)", when:'Dec 24', icon:'🎅', date:'2026-12-25', urgent:true},
+    {name:'Spring Equinox', when:'Mar 20 2027', icon:'🌸', date:'2027-03-20'},
+    {name:'Total Solar Eclipse (Spain, Egypt)', when:'Aug 2 2027', icon:'🌑', date:'2027-08-02'},
+  ].filter(e => !e.date || new Date(e.date + 'T23:59:59') >= now); // past events drop off by themselves
 
   $('eventList').innerHTML = events.map(e=>`
     <div class="event-item">
