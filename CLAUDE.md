@@ -4,6 +4,7 @@ Greg & Sam's drive-in: the home page for the Our Night Sky YouTube channel.
 - `/` home page. GENERATED: edit `src/page.html` (markup, CSS) or `src/app.js`, then `python3 src/build.py`, commit, push.
 - `/play/` phone page for the stream's QR code. Built from the stream repo (see its CLAUDE.md).
 - `/classroom/` Classroom Sky Crew, the page for teachers and homeschool families (hand-written `classroom/index.html`, not generated). `classroom/classroom-data.js` is a copy of the same file in the stream repo (today's sky question): copy it again when it changes there. Class check-ins post to the `ons-play` Worker (`/api/class`, roll call `/api/classes`). Printables in `missions/` are built in the stream repo (`missions/build_classroom.py`).
+- `/satellites/` live space station and satellite tracker (hand-written `satellites/index.html` + `satellites.js`, not generated): globe or map, details, and passes over the visitor's town for 7 days. See below.
 - `/weather/` Mission Control, the space weather dashboard that used to be the home page.
 
 ## Shared with the stream
@@ -15,6 +16,12 @@ Games, Spot Sam, the viewer map and sky reports use the `ons-play` Worker, the s
 `data/videos.json` is refreshed every 30 minutes by `.github/workflows/videos.yml` from YouTube's public feeds (no API key).
 Bot commits don't redeploy Pages, so the page also reads the newest copy from raw.githubusercontent.com.
 Now and then run `python3 scripts/update_videos.py --full` (needs yt-dlp) to drop deleted videos. Categories: `kind()` in that script.
+
+## Satellite tracker
+Orbit data: `data/sats.json`, refreshed twice a day by `.github/workflows/sats.yml` (`scripts/update_sats.py`, no keys). CelesTrak blocks heavy users, so never run it more often; visitors' browsers never call CelesTrak.
+The page reads the local copy, then the newest from raw.githubusercontent.com, plus wheretheiss.at for the station. Orbits over 14 days old are refused and that satellite disappears.
+`satellites/places.js` is a copy of `sats/places.js` in the stream repo. Passes listed: 10 degrees up or more, Sun 6 degrees down, satellite in sunlight. The town stays in the visitor's browser (`ons_town`).
+Test: `?now=2026-12-20T23:00:00Z`, `?sat=hubble`.
 
 ## Rules
 - Never stretch photos. Nothing may cover the YouTube player for long: Sam's visits stay at the screen edges.

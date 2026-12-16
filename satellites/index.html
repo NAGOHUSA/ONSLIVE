@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Live space station and satellite tracker | Our Night Sky</title>
+<meta name="description" content="See where the International Space Station, Hubble and other satellites are right now on a live globe, and find out when the space station passes over your own town. Free, no sign-up.">
+<meta name="theme-color" content="#070c1d">
+<link rel="canonical" href="https://live.ournightsky.us/satellites/">
+<link rel="icon" href="../img/avatar.png">
+<link rel="apple-touch-icon" href="../img/avatar.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Live space station and satellite tracker">
+<meta property="og:description" content="Watch the space station circle Earth in real time, and find out when it passes over your town.">
+<meta property="og:url" content="https://live.ournightsky.us/satellites/">
+<meta property="og:image" content="https://live.ournightsky.us/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;600;800&display=swap">
+<style>
+:root{--sky0:#070c1d;--sky1:#101d47;--ground:#0a1224;--panel:#111c3a;--line:#2a3d6f;--ink:#eef3fb;--dim:#a9b7d1;--teal:#7fe3d0;--gold:#ffd27f;--red:#e5484d;--r:20px;--pad:clamp(16px,4vw,56px)}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html{background:var(--ground);scroll-behavior:smooth;scroll-padding-top:20px}
+body{color:var(--ink);font:400 17px/1.55 Outfit,system-ui,sans-serif;overflow-x:hidden;background:radial-gradient(ellipse 120% 60% at 50% 0,var(--sky1),var(--sky0) 60%,var(--ground)) no-repeat,var(--ground)}
+img,svg,iframe{display:block;max-width:100%}
+a{color:var(--teal)}
+h1,h2{font:400 1rem/1.04 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.015em;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,68px)}h2{font-size:clamp(30px,4.6vw,52px);margin-bottom:10px}
+h3{font:800 20px/1.25 Outfit,sans-serif;margin-bottom:6px}
+.wrap{max-width:1180px;margin:auto;padding:0 var(--pad)}
+section{padding:clamp(34px,6vw,70px) 0}
+.kick{font:800 14px/1 Outfit;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.lead{font-size:clamp(18px,2.2vw,22px);color:var(--dim);max-width:64ch;margin-top:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;font-weight:800}
+.top a{text-decoration:none;color:var(--ink)}.top span{color:var(--red);font-size:13px;margin-left:8px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-block;font:800 18px/1 Outfit;padding:17px 24px;border-radius:14px;text-decoration:none;border:2px solid var(--teal);color:var(--teal);background:none;cursor:pointer}
+.btn.go{background:var(--teal);color:#06231f}.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3vw,30px)}
+.two{display:grid;gap:20px}@media(min-width:900px){.two{grid-template-columns:1fr 1fr}}
+.msg{min-height:1.4em;margin-top:12px;font-weight:600;color:var(--teal)}.msg.bad{color:#ff9d9d}
+.know li{margin:0 0 12px 20px;color:var(--dim)}.know li b{color:var(--ink)}
+footer{padding:34px 0 50px;color:var(--dim);font-size:14px;border-top:1px solid var(--line);margin-top:30px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.small{color:var(--dim);font-size:16px}
+button{font:600 16px/1.2 Outfit,system-ui;color:var(--ink);background:#16244d;border:1px solid var(--line);border-radius:12px;padding:13px 16px;cursor:pointer;min-height:46px}
+button.on{border-color:var(--teal);background:#173a35;color:var(--teal)}button.go{background:var(--teal);border-color:var(--teal);color:#06231f;font-weight:800}
+input{width:100%;font:400 17px Outfit,system-ui;color:var(--ink);background:#0a1330;border:1px solid var(--line);border-radius:12px;padding:14px}label{display:block;font-weight:800;font-size:15px;margin-bottom:6px}
+.view{display:grid;gap:20px;margin-top:26px}@media(min-width:960px){.view{grid-template-columns:1.35fr 1fr}}.view>*{min-width:0}
+.sky{position:relative;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#050a18;aspect-ratio:1/1}@media(min-width:600px){.sky{aspect-ratio:5/4}}
+#cv{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}#cv.drag{cursor:grabbing}
+.tools{position:absolute;left:12px;right:12px;top:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}.tools div{display:flex;gap:6px}.tools button{pointer-events:auto;background:rgba(10,19,48,.9)}.tools button.on{background:#173a35}
+#hint{position:absolute;left:16px;right:16px;bottom:12px;text-align:center;color:var(--dim);font-size:14px;pointer-events:none;text-shadow:0 1px 4px #000}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.chips i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px}
+#dN{font:400 clamp(30px,4vw,42px)/1.08 Anton;text-transform:uppercase;margin:4px 0 8px}
+.over{font:800 22px/1.3 Outfit;color:var(--teal);min-height:2.6em;margin-top:14px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.nums div{background:#0c1633;border:1px solid var(--line);border-radius:14px;padding:12px 14px}.nums b{display:block;font:800 clamp(21px,2.6vw,27px)/1.2 Outfit;font-variant-numeric:tabular-nums}.nums span{color:var(--dim);font-size:14px;line-height:1.3;display:block}
+.town{display:grid;gap:20px;margin-top:22px}@media(min-width:900px){.town{grid-template-columns:1fr 1.5fr}}.town>*{min-width:0;align-self:start}
+.res{display:grid;gap:8px;margin-top:10px}.res button{text-align:left}
+.sel{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.next{font:800 clamp(22px,3vw,30px)/1.22 Outfit;text-wrap:balance}.cd{color:var(--gold)}
+.pass{display:grid;gap:18px;margin-top:14px}@media(min-width:600px){.pass{grid-template-columns:200px 1fr}}.pass svg{width:200px;height:200px;margin:auto}
+.how{padding:0;list-style:none}.how li{padding:6px 0}.how b{color:var(--gold)}
+#list{margin-top:18px;display:grid;gap:8px}#list button{display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:left;width:100%}#list span{color:var(--dim);font-weight:400;font-size:15px}#list em{font-style:normal;font-size:14px;color:var(--gold);text-align:right}
+@media(max-width:560px){#list button{grid-template-columns:1fr}#list em{text-align:left}}
+.faq{display:grid;gap:16px;margin-top:22px}@media(min-width:820px){.faq{grid-template-columns:repeat(3,1fr)}}.faq p{color:var(--dim);font-size:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="../">Our Night Sky <span>● LIVE</span></a><a href="#town" class="btn" style="padding:12px 16px;font-size:15px">Over my town</a></div>
+<main>
+<section style="padding-top:20px">
+  <p class="kick">Live satellite tracker</p>
+  <h1>Who's flying over you right now?</h1>
+  <p class="lead">Tap a satellite to see where it is this second. Then find out when you can spot the space station from your own backyard. No telescope needed.</p>
+  <div class="view">
+    <div><div class="sky"><canvas id="cv" role="img" aria-label="Live map of satellites around Earth. Use the satellite buttons below to choose one."></canvas>
+      <div class="tools"><div><button id="bG" class="on" aria-pressed="true">Globe</button><button id="bM" aria-pressed="false">Map</button></div><div><button id="bF" hidden>Follow again</button></div></div><p id="hint">Drag to spin the Earth. Tap a satellite to follow it.</p></div>
+      <div class="chips" id="chips"></div></div>
+    <div class="panel"><p class="kick" id="dK">Loading orbits</p><h2 id="dN">Space station</h2><p class="small" id="dF"></p>
+      <p class="over" id="dO">Finding it now…</p>
+      <div class="nums"><div><b id="dA">–</b><span>miles above Earth</span></div><div><b id="dS">–</b><span>miles per hour</span></div><div><b id="dL">–</b><span id="dLk">sunlight or shadow</span></div><div><b id="dR">–</b><span>for one trip around Earth</span></div></div>
+      <p class="small" id="dT" style="margin-top:14px"></p></div>
+  </div>
+</section>
+
+<section id="town">
+  <p class="kick">See it yourself</p><h2>When does it pass over my town?</h2>
+  <p class="lead">You can see the space station with just your eyes. It looks like a bright, steady star gliding across the sky.</p>
+  <div class="town">
+    <div class="panel"><label for="city">Your town</label><input id="city" autocomplete="off" placeholder="Start typing, then pick your town"><div class="res" id="res"></div>
+      <button id="geo" style="width:100%;margin-top:12px">Use my location</button><p class="small" id="gK" role="status" style="margin-top:10px"></p>
+      <p class="small" style="margin-top:14px">Your town is saved only in this browser. We never receive it.</p></div>
+    <div class="panel"><div class="sel" id="sel" style="margin:0 0 18px" hidden></div><p class="next" id="nx" role="status">Pick your town to see the next passes.</p>
+      <div class="pass" id="pass" hidden><svg id="dome" viewBox="-110 -110 220 220" role="img" aria-label="Path across the sky"></svg><div><ul class="how" id="how"></ul><p><button id="ics">Add to my calendar</button></p></div></div>
+      <div id="list"></div><p class="small" id="note" style="margin-top:14px" hidden>Only passes you can really see are listed: the sky is dark and the Sun is still shining on the satellite. Times can shift by a minute or more when the orbit changes, so check again on the day. Clouds not included.</p></div>
+  </div>
+</section>
+
+<section><p class="kick">Good to know</p><h2>Is that a plane or the space station?</h2>
+  <div class="faq"><div class="panel"><h3>Blinking means plane</h3><p>The space station shines with a steady light. It does not blink, and it makes no sound.</p></div>
+  <div class="panel"><h3>Why only at dusk and dawn?</h3><p>It has no bright lights of its own. You see sunlight bouncing off it, while the ground below is already dark.</p></div>
+  <div class="panel"><h3>Why did it vanish?</h3><p>It flew into Earth's shadow. The station can fade out in the middle of the sky in just a few seconds.</p></div></div>
+  <div class="btns"><a class="btn go" href="../#play">Tell the stream you saw it</a><a class="btn" href="https://www.youtube.com/@ournightskyus/live" target="_blank" rel="noopener">Watch the live stream</a></div>
+</section>
+</main>
+<footer>Our Night Sky. Keep looking up! Orbit data from <a href="https://celestrak.org" target="_blank" rel="noopener">CelesTrak</a>, Where the ISS at? and TLE API. Map from Natural Earth. Town search by Open-Meteo. Positions are calculated in your browser. Design and support by <a href="https://nagoh.us" target="_blank" rel="noopener">Nagoh Creative</a>.</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/dist/satellite.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="places.js"></script>
+<script src="satellites.js"></script>
+</body>
+</html>
