@@ -149,7 +149,10 @@ var CAM_FACTS=[
 '"The heavens declare the glory of God; the skies proclaim the work of his hands." Psalm 19:1',
 '"He determines the number of the stars and calls them each by name." Psalm 147:4',
 '"Can you bind the chains of the Pleiades or loose the cords of Orion?" Job 38:31',
-'The star of Bethlehem guided the wise men. Astronomers still wonder what it was.'];
+'The star of Bethlehem guided the wise men. Astronomers still wonder what it was.',
+ ['g','I made a sailing game called Driftwood. Its night sky is the real one for tonight\'s date! ⛵✨'],
+ ['s','In Greg\'s game Driftwood you steer by the stars. I would steer by the snacks. 🐾']
+];
 var CAM_JOKES=[
 ['g','Why did the cow orbit Earth? To visit the Milky Way.'],
 ['g','How do you throw a party in space? You planet.'],
@@ -201,7 +204,7 @@ var CAM_JOKES=[
 ['s','Does the sleigh have room for a co-pilot? I have experience. 🎅🐾'],
 ['g','Rudolph\'s nose is red. Mars is red. Coincidence? Probably.'],
 ['s','I\'m on the nice list. Mostly. The sock incident was an accident.']];
-var SAM_ISMS=['The Sam-ta Tracker launches Christmas Eve! It\'s a sleigh tracker with ME in the sleigh. 🛷🐾','Christmas Eve, 6 AM Eastern: Greg & Sam\'s Sam-ta Tracker! Don\'t miss it! 🎅','I get to ride in the sleigh! Sam-ta Tracker, Christmas Eve! 🦌🐾','I just turned 1 in November! First Christmas as a big dog. 🎂🐾','One year old and already an astronomer. Greg says I\'m a natural. 🔭🐶','Psst! I sneak onto the stream when nobody\'s looking. Spot me for stars! 🐾',
+var SAM_ISMS=['Teachers! Put your class on our map: live.ournightsky.us/classroom 🏫🐾','Watching from a classroom? Hi, class! I\'m Sam. I\'m the one with the ears. 🐶','A new sky question every day for classrooms. I always guess "treats". 🏫','The Sam-ta Tracker launches Christmas Eve! It\'s a sleigh tracker with ME in the sleigh. 🛷🐾','Christmas Eve, 6 AM Eastern: Greg & Sam\'s Sam-ta Tracker! Don\'t miss it! 🎅','I get to ride in the sleigh! Sam-ta Tracker, Christmas Eve! 🦌🐾','I just turned 1 in November! First Christmas as a big dog. 🎂🐾','One year old and already an astronomer. Greg says I\'m a natural. 🔭🐶','Psst! I sneak onto the stream when nobody\'s looking. Spot me for stars! 🐾',
 'Type SAM in chat the second you see me running around!','I\'m getting wiggly… I might sneak off soon. Keep watching! 👀',
 'The Top Dog on the leaderboard gets a shout-out every week! 🏆','Scan the code to spot me from your phone! 📱',
 'I hide in different places every time. Bet you can\'t find me!','First to spot me gets 5 stars! Everyone else gets 3. ⭐'];
