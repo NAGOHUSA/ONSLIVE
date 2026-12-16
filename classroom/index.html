@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Classroom Sky Crew: the live night sky for your classroom | Our Night Sky</title>
+<meta name="description" content="A free 24/7 live sky show for classrooms, homeschool families and clubs. Put your class on the world map, try today's sky question and download science printables. No sign-up, no student accounts.">
+<meta name="theme-color" content="#070c1d">
+<link rel="canonical" href="https://live.ournightsky.us/classroom/">
+<link rel="icon" href="../img/avatar.png">
+<link rel="apple-touch-icon" href="../img/avatar.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Classroom Sky Crew: the live night sky for your classroom">
+<meta property="og:description" content="Free 24/7 live sky show. Put your class on the world map, try today's sky question, download science printables.">
+<meta property="og:url" content="https://live.ournightsky.us/classroom/">
+<meta property="og:image" content="https://live.ournightsky.us/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;600;800&display=swap">
+<style>
+:root{--sky0:#070c1d;--sky1:#101d47;--ground:#0a1224;--panel:#111c3a;--line:#2a3d6f;--ink:#eef3fb;--dim:#a9b7d1;--teal:#7fe3d0;--gold:#ffd27f;--red:#e5484d;--r:20px;--pad:clamp(16px,4vw,56px)}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html{background:var(--ground);scroll-behavior:smooth;scroll-padding-top:20px}
+body{color:var(--ink);font:400 17px/1.55 Outfit,system-ui,sans-serif;overflow-x:hidden;background:radial-gradient(ellipse 120% 60% at 50% 0,var(--sky1),var(--sky0) 60%,var(--ground)) no-repeat,var(--ground)}
+img,svg,iframe{display:block;max-width:100%}
+a{color:var(--teal)}
+h1,h2{font:400 1rem/1.04 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.015em;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,68px)}h2{font-size:clamp(30px,4.6vw,52px);margin-bottom:10px}
+h3{font:800 20px/1.25 Outfit,sans-serif;margin-bottom:6px}
+.wrap{max-width:1180px;margin:auto;padding:0 var(--pad)}
+section{padding:clamp(34px,6vw,70px) 0}
+.kick{font:800 14px/1 Outfit;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.lead{font-size:clamp(18px,2.2vw,22px);color:var(--dim);max-width:64ch;margin-top:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;font-weight:800}
+.top a{text-decoration:none;color:var(--ink)}.top span{color:var(--red);font-size:13px;margin-left:8px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-block;font:800 18px/1 Outfit;padding:17px 24px;border-radius:14px;text-decoration:none;border:2px solid var(--teal);color:var(--teal);background:none;cursor:pointer}
+.btn.go{background:var(--teal);color:#06231f}.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hero{display:grid;gap:34px;align-items:center}
+@media(min-width:960px){.hero{grid-template-columns:1.05fr .95fr}}
+.screen{aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.55);background:#000}.screen iframe{width:100%;height:100%;border:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3vw,30px)}
+.steps{display:grid;gap:16px;margin-top:22px}@media(min-width:820px){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps .n{font:400 44px/1 Anton;color:var(--gold);margin-bottom:8px}
+.steps p,.cards p,.small{color:var(--dim);font-size:16px}
+.two{display:grid;gap:20px}@media(min-width:900px){.two{grid-template-columns:1fr 1fr}}
+label{display:block;font-weight:800;font-size:15px;margin:16px 0 6px}label small{font-weight:400;color:var(--dim)}
+input,select{width:100%;font:400 17px Outfit,system-ui;color:var(--ink);background:#0a1330;border:1px solid var(--line);border-radius:12px;padding:14px}
+.res{display:grid;gap:8px;margin-top:8px}.res button{font:600 16px Outfit;text-align:left;color:var(--ink);background:#16244d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.res button.on{border-color:var(--teal);background:#173a35;color:var(--teal)}
+.msg{min-height:1.4em;margin-top:12px;font-weight:600;color:var(--teal)}.msg.bad{color:#ff9d9d}
+button.btn{width:100%;margin-top:18px}button.btn:disabled{opacity:.5;cursor:default}
+.q{font:800 clamp(24px,3.4vw,36px)/1.18 Outfit;margin:8px 0 16px;text-wrap:balance}
+.ans{border-left:5px solid var(--teal);padding:4px 0 4px 18px;margin:16px 0;font-size:20px}.ans b{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.talk{color:var(--gold);font-weight:600}
+.roll{list-style:none;padding:0;margin-top:12px}.roll li{padding:10px 0;border-bottom:1px solid var(--line);font-weight:600}.roll li span{color:var(--dim);font-weight:400}
+.count{font:400 clamp(26px,3.4vw,38px)/1.1 Anton;color:var(--gold);text-transform:uppercase}
+.cards{display:grid;gap:16px;margin-top:22px}@media(min-width:700px){.cards{grid-template-columns:repeat(2,1fr)}}@media(min-width:1040px){.cards.c3{grid-template-columns:repeat(3,1fr)}}
+.tag{display:inline-block;font:800 12px/1 Outfit;letter-spacing:.1em;text-transform:uppercase;color:#06231f;background:var(--teal);border-radius:99px;padding:6px 10px;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;margin-top:18px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}td:first-child{white-space:nowrap;font-weight:800;color:var(--teal)}td span{display:block;color:var(--dim);font-size:15px}
+.dl{display:grid;gap:14px;margin-top:20px}@media(min-width:820px){.dl{grid-template-columns:repeat(3,1fr)}}
+.dl a{display:block;text-decoration:none;color:var(--ink)}.dl a:hover{border-color:var(--teal)}.dl b{display:block;color:var(--teal);margin-top:10px}
+.know li{margin:0 0 12px 20px;color:var(--dim)}.know li b{color:var(--ink)}
+footer{padding:34px 0 50px;color:var(--dim);font-size:14px;border-top:1px solid var(--line);margin-top:30px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="../">Our Night Sky <span>● LIVE</span></a><a href="#join" class="btn" style="padding:12px 16px;font-size:15px">Add our class</a></div>
+
+<section style="padding-top:20px"><div class="hero">
+  <div>
+    <p class="kick">Classroom Sky Crew · For teachers, homeschool families and clubs</p>
+    <h1>Put the live night sky on your classroom screen</h1>
+    <p class="lead">A free 24/7 live sky show with real space weather, real meteors, a new sky question every day and a world map that lights up when your class joins. No sign-up. No student accounts. Ready in five minutes.</p>
+    <div class="btns"><a class="btn go" href="#join">Put our class on the map</a><a class="btn" href="https://www.youtube.com/@ournightskyus/live" target="_blank" rel="noopener">Open the live stream</a></div>
+  </div>
+  <div class="screen"><iframe title="Our Night Sky live stream on YouTube" src="https://www.youtube.com/embed/live_stream?channel=UCSkspmJPDddA9Hjt60BsWgg&amp;rel=0&amp;playsinline=1" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+</div></section>
+
+<section>
+  <p class="kick">How it works</p><h2>Three steps. About five minutes.</h2>
+  <div class="steps">
+    <div class="panel"><div class="n">1</div><h3>Open the stream on your board</h3><p>Press play on the video above, or open it on YouTube and go full screen. It runs all day and all night, so it fits any time zone.</p></div>
+    <div class="panel"><div class="n">2</div><h3>Add your class to the map</h3><p>Fill in the short form below. Your class appears on the stream's roll call and glows on the viewer map for everyone watching.</p></div>
+    <div class="panel"><div class="n">3</div><h3>Ask today's sky question</h3><p>One question a day, on the stream and on this page. Let the class guess, then reveal the answer together.</p></div>
+  </div>
+</section>
+
+<section id="join"><div class="two">
+  <div class="panel">
+    <p class="kick">Step 2</p><h2>Put our class on the map</h2>
+    <p class="small">Filled in by the teacher or parent. Please do not use student names.</p>
+    <form id="f" novalidate>
+      <label for="grade">Grade or group</label><select id="grade"></select>
+      <label for="lab">Class nickname <small>(optional, up to 22 letters, like "Room 12" or "The Comets")</small></label><input id="lab" maxlength="22" autocomplete="off" placeholder="Room 12">
+      <label for="city">Your city or town</label><input id="city" autocomplete="off" placeholder="Start typing, then pick your town" enterkeyhint="search">
+      <div class="res" id="res" role="listbox" aria-label="Matching places"></div>
+      <button class="btn go" id="go" type="submit" disabled>Light up our classroom</button>
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+  <div class="panel">
+    <p class="kick">Roll call</p><div class="count" id="cnt">Loading the crew...</div>
+    <ul class="roll" id="roll"></ul>
+    <p class="small" style="margin-top:14px">We keep the grade, the nickname and the town. Nothing else. The stream runs about 30 seconds behind real time, so give your light a moment to appear.</p>
+  </div>
+</div></section>
+
+<section><div class="panel">
+  <p class="kick">Step 3 · Today's sky question</p>
+  <div class="q" id="tq"></div>
+  <button class="btn" id="show" type="button" style="width:auto;margin-top:0">Show the answer</button>
+  <div id="ta" hidden><div class="ans"><b>The answer</b><span id="tat"></span></div><p class="talk" id="tt"></p></div>
+  <p class="small" style="margin-top:16px">The same question plays on the live stream about every half hour, with thinking time before the answer. A new one arrives each day at midnight US Eastern time. All questions are science only.</p>
+</div></section>
+
+<section>
+  <p class="kick">Ways to use it</p><h2>Five minutes or a whole lesson</h2>
+  <div class="cards c3">
+    <div class="panel"><span class="tag">5 minutes</span><h3>Morning bell ringer</h3><p>Stream on the board as students arrive. Read today's sky question, take guesses by a show of hands, reveal the answer.</p></div>
+    <div class="panel"><span class="tag">Any time</span><h3>Calm screen</h3><p>Slow, quiet sky scenes and soft music for transitions, indoor recess, reading time or the end of the day.</p></div>
+    <div class="panel"><span class="tag">Class vote</span><h3>Play the live rounds</h3><p>Every five minutes the stream runs a vote or a trivia round. The class decides, the teacher taps the answer on one device at <a href="../play/">live.ournightsky.us/play</a>.</p></div>
+    <div class="panel"><span class="tag">Take home</span><h3>Sky Scavenger Hunt</h3><p>A one-page printable that sends students outside to look up with a grown-up. Bring the results back to share.</p></div>
+    <div class="panel"><span class="tag">Real data</span><h3>Space weather watch</h3><p>Track the Sun's activity and the aurora forecast for a week. Graph it. Did a solar storm arrive when the forecast said?</p></div>
+    <div class="panel"><span class="tag">Saturdays</span><h3>Family quiz night</h3><p>The Cosmic Quiz Show runs inside the stream on Saturdays at 8:00 PM US Eastern. Send the link home for families.</p></div>
+  </div>
+</section>
+
+<section>
+  <p class="kick">Plan ahead</p><h2>Sky dates for your 2027 calendar</h2>
+  <p class="lead">We plan special stream coverage and a classroom pack for each one.</p>
+  <div style="overflow-x:auto"><table>
+    <tr><th>When</th><th>What</th></tr>
+    <tr><td>Jan 3 to 4</td><td>Quadrantid meteor shower peak<span>The first meteor shower of the year.</span></td></tr>
+    <tr><td>Feb 6</td><td>Annular "ring of fire" solar eclipse<span>The ring crosses parts of South America and West Africa. Never look at the Sun without certified eclipse glasses.</span></td></tr>
+    <tr><td>Feb 20</td><td>Penumbral lunar eclipse<span>A faint shading on the full Moon. A good "can you even tell?" observation challenge.</span></td></tr>
+    <tr><td>Apr 5 to 11</td><td>International Dark Sky Week<span>Count the stars you can see and learn about light pollution.</span></td></tr>
+    <tr><td>Aug 2</td><td>Total solar eclipse<span>Totality crosses southern Spain, North Africa, Saudi Arabia and Yemen. One of the longest of the century.</span></td></tr>
+    <tr><td>Aug 12 to 13</td><td>Perseid meteor shower peak<span>The favorite summer shower in the northern half of the world.</span></td></tr>
+    <tr><td>Sep 10</td><td>International Observe the Moon Night<span>NASA's worldwide Moon-watching night.</span></td></tr>
+    <tr><td>Oct 4 to 10</td><td>World Space Week<span>Held on these dates every year around the globe.</span></td></tr>
+    <tr><td>Dec 13 to 14</td><td>Geminid meteor shower peak<span>Often the best shower of the year.</span></td></tr>
+  </table></div>
+</section>
+
+<section>
+  <p class="kick">Free printables</p><h2>Print and go</h2>
+  <div class="dl">
+    <a class="panel" href="../missions/classroom-quick-start.pdf"><span class="tag">Teachers</span><h3>Quick-start guide</h3><p class="small">One page: setup, the five-minute routine and discussion starters.</p><b>Download PDF</b></a>
+    <a class="panel" href="../missions/sky-crew-certificate.pdf"><span class="tag">Class</span><h3>Sky Crew certificate</h3><p class="small">Hang it by the door once your class is on the map.</p><b>Download PDF</b></a>
+    <a class="panel" href="../missions/sky-scavenger-hunt.pdf"><span class="tag">Students</span><h3>Sky Scavenger Hunt</h3><p class="small">Page 1 is science only. Page 2 is an optional Family Faith Corner for home.</p><b>Download PDF</b></a>
+  </div>
+</section>
+
+<section><div class="panel">
+  <p class="kick">Good to know before you press play</p>
+  <ul class="know">
+    <li><b>It is free.</b> No sign-up, no student accounts, nothing to install.</li>
+    <li><b>Privacy.</b> The form stores a grade, an optional class nickname and a town. No student names, no school names, no exact location.</li>
+    <li><b>Chat stays with the teacher.</b> Names and messages shown on screen are filtered to stay family-friendly. Students should not use YouTube chat themselves.</li>
+    <li><b>Who we are.</b> Our Night Sky is a Christian, family-run project by Greg, an astrophotographer, and his puppy Sam. Alongside the science, the stream shows a Bible verse on screen, welcomes prayer requests and pauses for a short evening prayer at 9:00 PM US Eastern. The sky questions and classroom printables are science only. Please preview the stream and decide what fits your school.</li>
+    <li><b>Ads.</b> YouTube may play its own ads before the stream. We do not choose them.</li>
+    <li><b>Eclipse safety.</b> Never look at the Sun without certified solar viewers.</li>
+  </ul>
+  <div class="btns"><a class="btn go" href="https://ournightsky.us/subscribe" target="_blank" rel="noopener">Get weekly sky notes by email</a><a class="btn" href="../">Explore the full site</a></div>
+</div></section>
+
+<footer>Our Night Sky. Keep looking up! We keep only your town, never your exact location. Design and support by <a href="https://nagoh.us" target="_blank" rel="noopener">Nagoh Creative</a>.</footer>
+</div>
+
+<script src="classroom-data.js"></script>
+<script>
+const API='https://ons-play.round-surf-f7de.workers.dev',$=id=>document.getElementById(id);
+// today's sky question (same clock as the stream)
+(function(){const q=classQ(Date.now());$('tq').textContent=q.q;$('tat').textContent=q.a;$('tt').textContent='Talk about it: '+q.talk;
+  $('show').onclick=()=>{$('ta').hidden=false;$('show').hidden=true}})();
+// form
+CLASS_GRADES.forEach((g,i)=>{const o=document.createElement('option');o.value=i;o.textContent=g;if(i===5)o.selected=true;$('grade').appendChild(o)});
+let loc=null,ct;const label=l=>l.city+(l.region?', '+l.region:'');
+function ready(){$('go').disabled=!loc}
+$('city').oninput=()=>{loc=null;ready();clearTimeout(ct);ct=setTimeout(async()=>{const q=$('city').value.trim();$('res').textContent='';if(q.length<2)return;
+  let r={};try{r=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=5&language=en&format=json&name='+encodeURIComponent(q)).then(r=>r.json())}catch(e){}
+  if(!(r.results||[]).length){const p=document.createElement('p');p.className='small';p.textContent='No match yet. Try just the town name.';$('res').appendChild(p);return}
+  r.results.forEach(g=>{const l={city:g.name,region:g.country_code==='US'?(g.admin1||''):(g.country||''),cc:g.country_code||'',lat:g.latitude,lon:g.longitude};
+    const b=document.createElement('button');b.type='button';b.setAttribute('role','option');b.textContent=label(l)+(g.country_code!=='US'&&g.admin1?' ('+g.admin1+')':'');
+    b.onclick=()=>{loc=l;[...$('res').children].forEach(x=>x.classList.remove('on'));b.classList.add('on');ready()};$('res').appendChild(b)})},350)};
+$('f').onsubmit=async e=>{e.preventDefault();if(!loc)return;const m=$('msg');m.className='msg';m.textContent='Sending to the stream...';$('go').disabled=true;
+  let r={};try{r=await fetch(API+'/api/class',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({grade:+$('grade').value,label:$('lab').value.trim(),...loc})}).then(r=>r.json())}catch(e){}
+  if(r.ok){m.textContent=r.dup?'Your class is already on the map today. Look for your light on the stream!':'You are on the map! Watch the stream for your welcome card, then look for your class in the roll call. Welcome to the Sky Crew!';$('go').textContent='On the map ✓';setTimeout(roll,1200)}
+  else{m.className='msg bad';m.textContent=r.error==='bad label'?'Please try a different nickname (letters and numbers only).':'That did not go through. Please try again in a minute.';$('go').disabled=false}};
+// roll call
+async function roll(){let d=null;try{d=await fetch(API+'/api/classes').then(r=>r.json())}catch(e){}
+  const ul=$('roll');ul.textContent='';
+  if(!d||!Array.isArray(d.list)){$('cnt').textContent='Roll call opens soon';return}
+  const n=d.tot.classes,p=d.tot.places;$('cnt').textContent=n?n+' class'+(n===1?'':'es')+' · '+p+' place'+(p===1?'':'s')+' · '+d.tot.countries+' countr'+(d.tot.countries===1?'y':'ies'):'Be the very first class on the map';
+  d.list.slice(0,12).forEach(x=>{const li=document.createElement('li');li.textContent=(x.label?x.grade+' · '+x.label:x.grade)+' ';const s=document.createElement('span');s.textContent=x.city+(x.region?', '+x.region:'');li.appendChild(s);ul.appendChild(li)})}
+roll();
+</script>
+</body>
+</html>
