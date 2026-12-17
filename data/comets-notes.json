@@ -1,0 +1,82 @@
+{
+ "_about": "Hand-kept list behind 'Comets you can see right now'. scripts/update_comets.py adds where each comet is (NASA/JPL) once a day. 'mags' is how bright observers expect it on those dates: [date, magnitude]. Refresh it at least once a month from published observer reports (ALPO Comet Section's monthly Comet News is the usual source) and say where it came from in 'src'. A comet drops off the pages 21 days after its last date, when it gets fainter than the limit, or when it is too close to the Sun. Facts must be checked. 'peri' (closest to the Sun, from the Minor Planet Center) is needed for comets that return, because JPL may list an older return. Pictures: NASA public-domain only, saved in comets/img/, with the credit line.",
+ "2P": {
+  "des": "2P",
+  "peri": "2027-02-10",
+  "nick": "Encke's Comet",
+  "mags": [["2026-12-01", 13.8], ["2026-12-16", 12.0], ["2026-12-31", 10.2], ["2027-01-17", 9.5]],
+  "src": "ALPO Comet Section, Comet News for December 2026",
+  "hook": "The comet that keeps coming back, every 3.3 years.",
+  "facts": [
+   "It loops around the Sun every 3.3 years, one of the quickest round trips of any known comet.",
+   "It was spotted four separate times, starting in 1786, before anyone knew it was the same comet. Johann Encke did the math that proved it.",
+   "The Taurid meteors every fall are bits of dust this comet left behind.",
+   "It is getting brighter every night on its way to its closest pass by the Sun on February 10, 2027."
+  ],
+  "img": {"file": "2P.jpg", "credit": "NASA/JPL-Caltech/Univ. of Minn.", "cap": "Comet Encke and its trail of pebbles, seen in heat light by NASA's Spitzer Space Telescope", "id": "PIA07222"}
+ },
+ "161P": {
+  "des": "161P",
+  "peri": "2026-11-27",
+  "nick": "Comet Hartley-IRAS",
+  "mags": [["2026-12-01", 11.7], ["2026-12-16", 12.1], ["2026-12-31", 12.7]],
+  "src": "ALPO Comet Section, Comet News for December 2026",
+  "hook": "A comet first caught by a spacecraft that sees heat.",
+  "facts": [
+   "Found in 1983 by astronomer Malcolm Hartley and, on its own, by the IRAS satellite, which mapped the sky in heat light.",
+   "It takes about 21 years to go around the Sun, so this is only the third time anyone has watched it come by.",
+   "Its path is tipped almost straight up and down compared with the planets' paths.",
+   "It passed closest to the Sun on November 27, 2026 and is slowly fading now."
+  ]
+ },
+ "2026A2": {
+  "des": "2026 A2",
+  "nick": "Comet Bok",
+  "mags": [["2026-12-01", 11.8], ["2026-12-16", 11.9], ["2026-12-31", 12.1]],
+  "src": "ALPO Comet Section, Comet News for December 2026 (recent reports hint it may run a little fainter)",
+  "hook": "A brand-new comet, discovered this year.",
+  "facts": [
+   "Discovered on January 15, 2026 with the Bok Telescope on Kitt Peak in Arizona. That is where its name comes from.",
+   "It is closest to the Sun on December 22, 2026, and even then it stays farther out than Mars.",
+   "Its orbit is so long that one trip around the Sun takes many thousands of years."
+  ]
+ },
+ "2024T5": {
+  "des": "2024 T5",
+  "nick": "Comet ATLAS (C/2024 T5)",
+  "mags": [["2026-12-01", 12.6], ["2026-12-16", 12.6], ["2026-12-31", 12.6]],
+  "src": "ALPO Comet Section, Comet News for December 2026 (model 12.2, November reports 13.1 to 13.5; the middle is used here)",
+  "hook": "A first-time visitor from the icy edge of the solar system.",
+  "facts": [
+   "Found on October 2, 2024 by ATLAS, a sky survey built to spot asteroids that could come near Earth.",
+   "Its path suggests this is its first trip in from the Oort Cloud, the far-off shell of icy bodies around our solar system.",
+   "It never comes close: at its nearest to the Sun, in May 2027, it is still out beyond the main asteroid belt."
+  ]
+ },
+ "29P": {
+  "des": "29P",
+  "nick": "Comet Schwassmann-Wachmann 1",
+  "mags": [["2026-12-01", 12.2], ["2026-12-16", 12.1], ["2026-12-31", 12.0]],
+  "src": "Skyhound Comet Chasing, December 2026",
+  "hook": "The comet that burps. It can flare up without warning.",
+  "facts": [
+   "It circles the Sun in a nearly round path just beyond Jupiter, taking about 15 years.",
+   "Several times a year it suddenly brightens, as if it erupts. Scientists are still working out why.",
+   "Found in 1927 by Arnold Schwassmann and Arno Wachmann in Hamburg, Germany."
+  ],
+  "img": {"file": "29P.jpg", "credit": "NASA/JPL/Caltech/Ames Research Center/University of Arizona", "cap": "Comet Schwassmann-Wachmann 1 in heat light, from NASA's Spitzer Space Telescope", "id": "PIA04943"}
+ },
+ "10P": {
+  "des": "10P",
+  "peri": "2026-08-02",
+  "nick": "Comet Tempel 2",
+  "mags": [["2026-12-01", 12.4], ["2026-12-16", 13.2], ["2026-12-31", 13.8]],
+  "src": "ALPO Comet Section, Comet News for December 2026",
+  "hook": "An old friend on its way back out.",
+  "facts": [
+   "Discovered on July 4, 1873 by Wilhelm Tempel in Milan, Italy.",
+   "It comes around every 5.4 years and was at its best this August.",
+   "It is fading fast now, so this is the last chance to catch it until 2031."
+  ]
+ }
+}

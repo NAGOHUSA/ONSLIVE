@@ -28,3 +28,12 @@ Test: `?now=2026-12-20T23:00:00Z`, `?sat=hubble`.
 - It is the "Sam-ta Tracker" everywhere: Greg asked on 2026-12-15 for the word "Santa" to be replaced with "Sam-ta" on screen (noradsanta.org stays as the official tracker's address). Tracker shows Dec 1 to Dec 25 only.
 - Videos never autoplay on load; visitors press play.
 - Test: `?sam=trot|peekL|peekR|rocket|duo` (spots don't count), `?now=2026-12-25T02:30:00Z`, `?awake=1`.
+
+## Comets you can see right now
+- `/comets/` (hand-written `comets/index.html` + `comets.js`, not generated): one card per comet with a finder chart, brightness, distance, when and where to look (US and southern skies), kid-level facts and a NASA picture when one exists.
+- `data/comets-now.json` is rebuilt every day by `.github/workflows/comets.yml` (`scripts/update_comets.py`, no keys), and also whenever the notes file changes. Positions, distances and the 3-week path: NASA/JPL Horizons. Which comets and how bright: `data/comets-notes.json`, kept by hand from published observer reports (ALPO Comet News each month). JPL's own brightness predictions were 2 to 4 magnitudes off for faint comets and the COBS database is non-commercial only, so neither is used. A comet JPL predicts brighter than magnitude 9 is added by itself, marked `predicted`.
+- **Refresh `data/comets-notes.json` at least once a month.** A comet drops off 21 days after its last brightness date, when it is fainter than 13.5, or within 28 degrees of the Sun. Every fact in it must be checked; say where the brightness came from in `src`.
+- `comets/skychart.js` (the chart), `comets/stars.js` (stars to magnitude 6.5 and constellation lines from d3-celestial, BSD) and `comets/img/` are shared: the stream repo keeps copies in its own `comets/` folder (copy them over after a change), and comets.ournightsky.us loads the two scripts from this site.
+- Pictures: NASA public-domain only, saved in `comets/img/`, shown with the credit line and the words "not tonight's view". No astrophotographers' pictures.
+- The old `data/comets.json` (2024 names, from the retired `scripts/update-data.js`) is not used by anything.
+- Test: `?now=2026-12-25T00:00:00Z` moves the comets along their paths.

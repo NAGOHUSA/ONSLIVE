@@ -1,0 +1,19 @@
+name: Refresh comets
+on:
+  schedule: [{cron: '41 9 * * *'}]
+  workflow_dispatch:
+  push: {paths: [data/comets-notes.json, scripts/update_comets.py]}
+permissions: {contents: write}
+concurrency: {group: comets, cancel-in-progress: true}
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update_comets.py
+      - run: |
+          git diff --quiet data/comets-now.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Refresh comets" data/comets-now.json
+          git pull -q --rebase && git push -q

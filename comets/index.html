@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Comets you can see right now | Our Night Sky</title>
+<meta name="description" content="Which comets are in the sky tonight? See every comet in reach right now with a sky map, how bright it is, when and where to look, and fun facts for kids. Updated every day. Free, no sign-up.">
+<meta name="theme-color" content="#070c1d">
+<link rel="canonical" href="https://live.ournightsky.us/comets/">
+<link rel="icon" href="../img/avatar.png">
+<link rel="apple-touch-icon" href="../img/avatar.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Comets you can see right now">
+<meta property="og:description" content="Every comet in reach tonight, with a sky map, when and where to look, and facts for kids. Updated every day.">
+<meta property="og:url" content="https://live.ournightsky.us/comets/">
+<meta property="og:image" content="https://live.ournightsky.us/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;600;800&display=swap">
+<style>
+:root{--sky0:#070c1d;--sky1:#101d47;--ground:#0a1224;--panel:#111c3a;--line:#2a3d6f;--ink:#eef3fb;--dim:#a9b7d1;--teal:#7fe3d0;--gold:#ffd27f;--red:#e5484d;--r:20px;--pad:clamp(16px,4vw,56px)}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html{background:var(--ground);scroll-behavior:smooth;scroll-padding-top:20px}
+body{color:var(--ink);font:400 17px/1.55 Outfit,system-ui,sans-serif;overflow-x:hidden;background:radial-gradient(ellipse 120% 60% at 50% 0,var(--sky1),var(--sky0) 60%,var(--ground)) no-repeat,var(--ground)}
+img,svg,iframe{display:block;max-width:100%}
+a{color:var(--teal)}
+h1,h2{font:400 1rem/1.04 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.015em;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,68px)}h2{font-size:clamp(30px,4.6vw,52px);margin-bottom:10px}
+h3{font:800 20px/1.25 Outfit,sans-serif;margin-bottom:6px}
+.wrap{max-width:1180px;margin:auto;padding:0 var(--pad)}
+section{padding:clamp(34px,6vw,70px) 0}
+.kick{font:800 14px/1 Outfit;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.lead{font-size:clamp(18px,2.2vw,22px);color:var(--dim);max-width:64ch;margin-top:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;font-weight:800}
+.top a{text-decoration:none;color:var(--ink)}.top span{color:var(--red);font-size:13px;margin-left:8px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-block;font:800 18px/1 Outfit;padding:17px 24px;border-radius:14px;text-decoration:none;border:2px solid var(--teal);color:var(--teal);background:none;cursor:pointer}
+.btn.go{background:var(--teal);color:#06231f}.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3vw,30px)}
+.two{display:grid;gap:20px}@media(min-width:900px){.two{grid-template-columns:1fr 1fr}}
+.msg{min-height:1.4em;margin-top:12px;font-weight:600;color:var(--teal)}.msg.bad{color:#ff9d9d}
+.know li{margin:0 0 12px 20px;color:var(--dim)}.know li b{color:var(--ink)}
+footer{padding:34px 0 50px;color:var(--dim);font-size:14px;border-top:1px solid var(--line);margin-top:30px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.small{color:var(--dim);font-size:16px}
+#sum{margin-top:22px;font:800 clamp(19px,2.4vw,24px)/1.35 Outfit;color:var(--teal);max-width:60ch;text-wrap:balance}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.jump a{font:600 15px/1.2 Outfit;color:var(--ink);background:#16244d;border:1px solid var(--line);border-radius:999px;padding:11px 16px;text-decoration:none}.jump a b{color:var(--gold);margin-left:6px}
+.comet{display:grid;gap:22px;margin-top:26px;scroll-margin-top:20px}@media(min-width:960px){.comet{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}}.comet>*{min-width:0}@media(max-width:959px){.comet>.panel{order:-1}}
+.chart{position:relative;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#050a18;aspect-ratio:1/1}.chart canvas{position:absolute;inset:0;width:100%;height:100%}
+.zoom{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}.zoom span{color:var(--dim);font-size:14px}
+button{font:600 15px/1.2 Outfit,system-ui;color:var(--ink);background:#16244d;border:1px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer;min-height:44px}
+button.on{border-color:var(--teal);background:#173a35;color:var(--teal)}
+.nm{font:400 clamp(30px,4vw,44px)/1.06 Anton;text-transform:uppercase;margin:4px 0 6px}.of{color:var(--dim);font-size:15px}
+.hook{font:800 clamp(18px,2.2vw,22px)/1.35 Outfit;color:var(--gold);margin:12px 0 4px;text-wrap:balance}
+.tag{display:inline-block;font:800 13px/1 Outfit;letter-spacing:.08em;text-transform:uppercase;padding:7px 11px;border-radius:999px;border:1px solid var(--line);color:var(--teal);margin:0 6px 6px 0}.tag.up{color:#06231f;background:var(--teal);border-color:var(--teal)}.tag.dn{color:var(--dim)}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.nums div{background:#0c1633;border:1px solid var(--line);border-radius:14px;padding:12px 14px}.nums b{display:block;font:800 clamp(19px,2.4vw,24px)/1.2 Outfit;font-variant-numeric:tabular-nums}.nums span{color:var(--dim);font-size:14px;line-height:1.3;display:block}
+.look{margin-top:14px;padding:0;list-style:none}.look li{padding:7px 0;border-top:1px solid var(--line)}.look li:first-child{border:0}.look b{color:var(--gold)}
+.facts{margin:14px 0 0 20px;color:var(--dim)}.facts li{margin-bottom:8px}
+figure{margin-top:16px}figure img{border-radius:14px;border:1px solid var(--line);width:100%;max-width:420px;height:auto}figcaption{color:var(--dim);font-size:14px;margin-top:8px;max-width:420px}
+.scale{display:grid;gap:10px;margin-top:22px}@media(min-width:820px){.scale{grid-template-columns:repeat(4,1fr)}}.scale div{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}.scale b{display:block;font:400 34px/1 Anton;color:var(--gold);margin-bottom:8px}.scale p{color:var(--dim);font-size:16px}.scale .now{border-color:var(--teal);box-shadow:0 0 0 2px rgba(127,227,208,.25)}
+.faq{display:grid;gap:16px;margin-top:22px}@media(min-width:820px){.faq{grid-template-columns:repeat(2,1fr)}}.faq p{color:var(--dim);font-size:16px}
+details{margin-top:10px}summary{cursor:pointer;font-weight:800;color:var(--teal);padding:8px 0}
+blockquote{font:600 clamp(19px,2.4vw,24px)/1.45 Outfit;margin:10px 0 8px;text-wrap:balance}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="../">Our Night Sky <span>● LIVE</span></a><a href="#scale" class="btn" style="padding:12px 16px;font-size:15px">How bright is that?</a></div>
+<main>
+<section style="padding-top:20px">
+  <p class="kick">Updated every day</p>
+  <h1>Comets you can see right now</h1>
+  <p class="lead">Comets are giant dirty snowballs that swing in close to the Sun, then head back out into the dark. Here is every one in reach of a backyard telescope tonight, and where to find it.</p>
+  <p id="sum" role="status">Checking the sky…</p>
+  <div class="jump" id="jump"></div>
+</section>
+
+<section id="list" style="padding-top:0" aria-live="polite"></section>
+
+<section id="scale"><p class="kick">Good to know</p><h2>How bright is a comet?</h2>
+  <p class="lead">Astronomers measure brightness with a number called magnitude. It works backwards: the <b style="color:var(--ink)">smaller</b> the number, the <b style="color:var(--ink)">brighter</b> the comet.</p>
+  <div class="scale" id="sc">
+    <div data-k="eye"><b>6 or less</b><h3>Your own eyes</h3><p>From a dark place, away from city lights. Comets this bright are rare treats.</p></div>
+    <div data-k="bino"><b>6 to 8.5</b><h3>Binoculars</h3><p>A small fuzzy patch. You need to know right where to aim.</p></div>
+    <div data-k="scope"><b>8.5 to 11</b><h3>Backyard telescope</h3><p>A soft gray smudge, sometimes with a short tail.</p></div>
+    <div data-k="smart"><b>11 to 13.5</b><h3>Smart telescope or camera</h3><p>Too faint for most eyes at the eyepiece. A camera adds up many pictures until the comet appears.</p></div>
+  </div>
+  <div class="faq">
+    <div class="panel"><h3>Have a Seestar or another smart telescope?</h3><p>Search for the comet by its name or number in the telescope's app, then let it stack pictures for 10 minutes or more. Faint comets look like a small fuzzy star that is not on the star map. Take a second picture an hour later: if the fuzzy spot moved, you caught it.</p></div>
+    <div class="panel"><h3>Why do the numbers change?</h3><p>Comets are famous for surprises. One can flare up overnight or fizzle out. The brightness here comes from what observers around the world are reporting, and the positions come from NASA's Jet Propulsion Laboratory.</p></div>
+  </div>
+</section>
+
+<section><p class="kick">Try this</p><h2>Comet challenge</h2>
+  <div class="faq">
+    <div class="panel"><h3>Classroom question</h3><p>Look at the tail on any map above. It never trails behind the comet like smoke from a train. Which way does it point, and what do you think is pushing it?</p>
+      <details><summary>Show the answer</summary><p>A comet's tail always points away from the Sun. Sunlight and a stream of particles from the Sun, called the solar wind, push the comet's gas and dust outward. So when a comet is heading away from the Sun, its tail goes first!</p></details></div>
+    <div class="panel"><h3>At home: make a comet tail</h3><p>Tape a few ribbons to a ball. Set a fan on a table. The fan is the Sun and the ball is your comet. Walk the ball in a big loop around the fan. Which way do the ribbons point every time?</p></div>
+  </div>
+</section>
+
+<section><div class="panel"><p class="kick">Faith Moment · for families</p>
+  <blockquote>“He determines the number of the stars; he gives to all of them their names.”</blockquote><p class="small">Psalm 147:4 (ESV)</p>
+  <p class="small" style="margin-top:12px">Some of these comets were only found a year or two ago. None of them was ever lost to the One who made them.</p></div>
+  <div class="btns"><a class="btn go" href="https://www.youtube.com/@ournightskyus/live" target="_blank" rel="noopener">Watch the live stream</a><a class="btn" href="https://comets.ournightsky.us" target="_blank" rel="noopener">Help hunt for new comets</a><a class="btn" href="../satellites/">Satellite tracker</a></div>
+</section>
+</main>
+<footer>Our Night Sky. Keep looking up! Positions and distances from <a href="https://ssd.jpl.nasa.gov/horizons/" target="_blank" rel="noopener">NASA/JPL Horizons</a>. Brightness from published observer reports, named under each comet. Star map data from d3-celestial by Olaf Frohn. Pictures marked NASA are NASA's; the sky maps are drawn in your browser. Design and support by <a href="https://nagoh.us" target="_blank" rel="noopener">Nagoh Creative</a>.</footer>
+</div>
+<script>window.ONS_COMETS_LOCAL=['../data/comets-now.json']</script>
+<script src="stars.js"></script>
+<script src="skychart.js"></script>
+<script src="comets.js"></script>
+</body>
+</html>
