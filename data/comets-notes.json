@@ -4,8 +4,8 @@
   "des": "2P",
   "peri": "2027-02-10",
   "nick": "Encke's Comet",
-  "mags": [["2026-12-01", 13.8], ["2026-12-16", 12.0], ["2026-12-31", 10.2], ["2027-01-17", 9.5]],
-  "src": "ALPO Comet Section, Comet News for December 2026",
+  "mags": [["2026-12-01", 13.8], ["2026-12-16", 12.0], ["2026-12-26", 10.5], ["2026-12-31", 10.2], ["2027-01-05", 9.8], ["2027-01-10", 9.4], ["2027-01-20", 8.2]],
+  "src": "ALPO Comet Section, Comet News for December 2026 (checked Dec 17; Skyhound Comet Chasing expects it about 2 magnitudes fainter)",
   "hook": "The comet that keeps coming back, every 3.3 years.",
   "facts": [
    "It loops around the Sun every 3.3 years, one of the quickest round trips of any known comet.",
@@ -19,8 +19,8 @@
   "des": "161P",
   "peri": "2026-11-27",
   "nick": "Comet Hartley-IRAS",
-  "mags": [["2026-12-01", 11.7], ["2026-12-16", 12.1], ["2026-12-31", 12.7]],
-  "src": "ALPO Comet Section, Comet News for December 2026",
+  "mags": [["2026-12-01", 11.7], ["2026-12-16", 12.1], ["2026-12-31", 12.7], ["2027-01-05", 12.8]],
+  "src": "ALPO Comet Section, Comet News for December 2026 (checked Dec 17; Skyhound Comet Chasing agrees)",
   "hook": "A comet first caught by a spacecraft that sees heat.",
   "facts": [
    "Found in 1983 by astronomer Malcolm Hartley and, on its own, by the IRAS satellite, which mapped the sky in heat light.",
@@ -32,8 +32,8 @@
  "2026A2": {
   "des": "2026 A2",
   "nick": "Comet Bok",
-  "mags": [["2026-12-01", 11.8], ["2026-12-16", 11.9], ["2026-12-31", 12.1]],
-  "src": "ALPO Comet Section, Comet News for December 2026 (recent reports hint it may run a little fainter)",
+  "mags": [["2026-12-01", 12.2], ["2026-12-16", 12.3], ["2026-12-31", 12.5], ["2027-01-05", 12.6]],
+  "src": "ALPO Comet Section, Comet News for December 2026 (model 11.9, November reports 12.4 to 12.7) and Skyhound Comet Chasing (12.6); the middle is used here",
   "hook": "A brand-new comet, discovered this year.",
   "facts": [
    "Discovered on January 15, 2026 with the Bok Telescope on Kitt Peak in Arizona. That is where its name comes from.",
@@ -44,8 +44,8 @@
  "2024T5": {
   "des": "2024 T5",
   "nick": "Comet ATLAS (C/2024 T5)",
-  "mags": [["2026-12-01", 12.6], ["2026-12-16", 12.6], ["2026-12-31", 12.6]],
-  "src": "ALPO Comet Section, Comet News for December 2026 (model 12.2, November reports 13.1 to 13.5; the middle is used here)",
+  "mags": [["2026-12-01", 12.6], ["2026-12-16", 12.6], ["2026-12-31", 12.6], ["2027-01-05", 12.6]],
+  "src": "ALPO Comet Section, Comet News for December 2026 (model 12.2, November reports 13.1 to 13.5) and Skyhound Comet Chasing (12.9); the middle is used here",
   "hook": "A first-time visitor from the icy edge of the solar system.",
   "facts": [
    "Found on October 2, 2024 by ATLAS, a sky survey built to spot asteroids that could come near Earth.",
@@ -70,7 +70,7 @@
   "des": "10P",
   "peri": "2026-08-02",
   "nick": "Comet Tempel 2",
-  "mags": [["2026-12-01", 12.4], ["2026-12-16", 13.2], ["2026-12-31", 13.8]],
+  "mags": [["2026-12-01", 12.4], ["2026-12-16", 13.2], ["2026-12-26", 13.6], ["2026-12-31", 13.8], ["2027-01-05", 14.1]],
   "src": "ALPO Comet Section, Comet News for December 2026",
   "hook": "An old friend on its way back out.",
   "facts": [
