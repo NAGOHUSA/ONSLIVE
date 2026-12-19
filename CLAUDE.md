@@ -4,6 +4,7 @@ Greg & Sam's drive-in: the home page for the Our Night Sky YouTube channel.
 - `/` home page. GENERATED: edit `src/page.html` (markup, CSS) or `src/app.js`, then `python3 src/build.py`, commit, push.
 - `/play/` phone page for the stream's QR code. Built from the stream repo (see its CLAUDE.md).
 - `/classroom/` Classroom Sky Crew, the page for teachers and homeschool families (hand-written `classroom/index.html`, not generated). `classroom/classroom-data.js` is a copy of the same file in the stream repo (today's sky question): copy it again when it changes there. Class check-ins post to the `ons-play` Worker (`/api/class`, roll call `/api/classes`). Printables in `missions/` are built in the stream repo (`missions/build_classroom.py`).
+- `/stickers/` Spot Sam sticker drawing: how to enter, winners, official rules (hand-written; Greg approved the rules 2026-12-19). Do not change the rules for a month that has started. Put each month's three winners in the Winners box.
 - `/satellites/` live space station and satellite tracker (hand-written `satellites/index.html` + `satellites.js`, not generated): globe or map, details, and passes over the visitor's town for 7 days. See below.
 - `/weather/` Mission Control, the space weather dashboard that used to be the home page.
 
