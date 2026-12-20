@@ -11,7 +11,7 @@ Greg & Sam's drive-in: the home page for the Our Night Sky YouTube channel.
 ## Shared with the stream
 `src/stream/` holds copies from OurNightSky_IMAGES, branch `live-stream`: characters, lines and `games-data.js` (Sam's visit clock).
 When those change there, run `python3 src/build.py --sync <path to that checkout>`. If `games-data.js` is out of date, Sam shows up here at the wrong time.
-Games, Spot Sam, the viewer map and sky reports use the `ons-play` Worker, the same API as `/play/`. Photos load from that branch through jsDelivr.
+The viewer map shows phone lights (last 24 h, `/api/feed`) plus the stream's own lights from live chat (last 14 days, `/api/spins`, sent by the stream page), one light per place. Games, Spot Sam, the viewer map and sky reports use the `ons-play` Worker, the same API as `/play/`. Photos load from that branch through jsDelivr.
 
 ## Video library
 `data/videos.json` is refreshed every 30 minutes by `.github/workflows/videos.yml` from YouTube's public feeds (no API key).
