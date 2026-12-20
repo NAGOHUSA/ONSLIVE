@@ -1,0 +1,147 @@
+{
+ "repeating": [
+  {
+   "id": "joke",
+   "emoji": "😂",
+   "title": "Joke of the Day",
+   "detail": "A new Greg & Sam Short, every afternoon.",
+   "time": "15:00"
+  },
+  {
+   "id": "scope",
+   "emoji": "🔭",
+   "title": "Live through Greg's telescope",
+   "detail": "Clear evenings around 7:30 PM Eastern, weather permitting.",
+   "time": "19:30"
+  },
+  {
+   "id": "mystery",
+   "emoji": "🔍",
+   "title": "Mystery Object: the answer",
+   "detail": "One of Greg's photos zooms out all day. Did you guess it?",
+   "time": "20:45",
+   "alert": "mystery",
+   "alertTitle": "🔍 Mystery Object: answer time",
+   "alertBody": "Last chance to guess before Sam gives it away on the live stream."
+  },
+  {
+   "id": "prayer",
+   "emoji": "🙏",
+   "title": "Evening prayer",
+   "detail": "A quiet moment on the live stream, with the prayer requests of the day.",
+   "time": "21:00",
+   "alert": "prayer",
+   "alertTitle": "🙏 Evening prayer in 10 minutes",
+   "alertBody": "Join us on the live stream at 9 PM Eastern."
+  },
+  {
+   "id": "week",
+   "emoji": "🎬",
+   "title": "This Week's Sky",
+   "detail": "Highlights of the last seven nights.",
+   "time": "16:30",
+   "weekday": 1
+  }
+ ],
+ "dated": [
+  {
+   "id": "samta",
+   "emoji": "🛷",
+   "title": "Sam-ta Tracker takes off",
+   "detail": "Ride along with Sam and the sleigh. Just for fun! The official tracker is noradsanta.org.",
+   "start": "2026-12-24T11:00:00Z",
+   "end": "2026-12-25T12:00:00Z",
+   "alert": "events",
+   "alertTitle": "🛷 The Sam-ta Tracker is taking off",
+   "alertBody": "Follow Sam and the sleigh around the world on the live stream. Just for fun!"
+  },
+  {
+   "id": "ursids-2026",
+   "emoji": "☄️",
+   "title": "Ursids meteor shower, peak night",
+   "detail": "Up to 10 an hour under dark skies. Look toward the Little Dipper, low in the north.",
+   "start": "2026-12-22T02:00:00Z",
+   "end": "2026-12-22T11:00:00Z",
+   "alert": "events",
+   "alertTitle": "☄️ Ursids peak tonight",
+   "alertBody": "Up to 10 an hour under dark skies. Look toward the Little Dipper, low in the north."
+  },
+  {
+   "id": "quadrantids-2027",
+   "emoji": "☄️",
+   "title": "Quadrantids meteor shower, peak night",
+   "detail": "Up to 80 an hour under dark skies. Look toward the northeast before dawn.",
+   "start": "2027-01-04T02:00:00Z",
+   "end": "2027-01-04T11:00:00Z",
+   "alert": "events",
+   "alertTitle": "☄️ Quadrantids peak tonight",
+   "alertBody": "Up to 80 an hour under dark skies. Look toward the northeast before dawn."
+  },
+  {
+   "id": "lyrids-2027",
+   "emoji": "☄️",
+   "title": "Lyrids meteor shower, peak night",
+   "detail": "Up to 18 an hour under dark skies. Look toward Lyra, rising in the east after 10 PM.",
+   "start": "2027-04-23T01:00:00Z",
+   "end": "2027-04-23T10:00:00Z",
+   "alert": "events",
+   "alertTitle": "☄️ Lyrids peak tonight",
+   "alertBody": "Up to 18 an hour under dark skies. Look toward Lyra, rising in the east after 10 PM."
+  },
+  {
+   "id": "eta-aquariids-2027",
+   "emoji": "☄️",
+   "title": "Eta Aquariids meteor shower, peak night",
+   "detail": "Up to 50 an hour under dark skies. Look toward the east-southeast before dawn.",
+   "start": "2027-05-06T01:00:00Z",
+   "end": "2027-05-06T10:00:00Z",
+   "alert": "events",
+   "alertTitle": "☄️ Eta Aquariids peak tonight",
+   "alertBody": "Up to 50 an hour under dark skies. Look toward the east-southeast before dawn."
+  },
+  {
+   "id": "perseids-2027",
+   "emoji": "☄️",
+   "title": "Perseids meteor shower, peak night",
+   "detail": "Up to 100 an hour under dark skies. Look toward Perseus, in the northeast after midnight.",
+   "start": "2027-08-13T01:00:00Z",
+   "end": "2027-08-13T10:00:00Z",
+   "alert": "events",
+   "alertTitle": "☄️ Perseids peak tonight",
+   "alertBody": "Up to 100 an hour under dark skies. Look toward Perseus, in the northeast after midnight."
+  },
+  {
+   "id": "orionids-2027",
+   "emoji": "☄️",
+   "title": "Orionids meteor shower, peak night",
+   "detail": "Up to 20 an hour under dark skies. Look toward Orion, rising in the east after midnight.",
+   "start": "2027-10-22T01:00:00Z",
+   "end": "2027-10-22T10:00:00Z",
+   "alert": "events",
+   "alertTitle": "☄️ Orionids peak tonight",
+   "alertBody": "Up to 20 an hour under dark skies. Look toward Orion, rising in the east after midnight."
+  },
+  {
+   "id": "leonids-2027",
+   "emoji": "☄️",
+   "title": "Leonids meteor shower, peak night",
+   "detail": "Up to 15 an hour under dark skies. Look toward Leo, in the east before dawn.",
+   "start": "2027-11-18T02:00:00Z",
+   "end": "2027-11-18T11:00:00Z",
+   "alert": "events",
+   "alertTitle": "☄️ Leonids peak tonight",
+   "alertBody": "Up to 15 an hour under dark skies. Look toward Leo, in the east before dawn."
+  },
+  {
+   "id": "geminids-2027",
+   "emoji": "☄️",
+   "title": "Geminids meteor shower, peak night",
+   "detail": "Up to 120 an hour under dark skies. Look toward Gemini, high in the east by 10 PM.",
+   "start": "2027-12-14T02:00:00Z",
+   "end": "2027-12-14T11:00:00Z",
+   "alert": "events",
+   "alertTitle": "☄️ Geminids peak tonight",
+   "alertBody": "Up to 120 an hour under dark skies. Look toward Gemini, high in the east by 10 PM."
+  }
+ ]
+}

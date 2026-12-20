@@ -38,3 +38,6 @@ Test: `?now=2026-12-20T23:00:00Z`, `?sat=hubble`.
 - Pictures: NASA public-domain only, saved in `comets/img/`, shown with the credit line and the words "not tonight's view". No astrophotographers' pictures.
 - The old `data/comets.json` (2024 names, from the retired `scripts/update-data.js`) is not used by anything.
 - Test: `?now=2026-12-25T00:00:00Z` moves the comets along their paths.
+
+## App schedule (2026-12-20)
+`data/channel-schedule.json` is the schedule in the iPhone app (repo OurNightSky, `Packages/OurNightSkyChannel`). Times are Eastern, `weekday` 1 = Sunday. Edit and push; the app picks it up without an update. Quiz nights are not in it: the app reads those from games-data.js.
