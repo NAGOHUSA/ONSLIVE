@@ -184,3 +184,8 @@ const VERSES=[['The heavens declare the glory of God, and the sky above proclaim
 const ACTS=[['coffee','☕ Cocoa'],['bone','🦴 Treat'],['scope','🔭 Telescope'],['shades','😎 Shades'],['map','🗺️ Star map'],['spin','🌀 Spin'],['meteor','☄️ Meteor'],['boop','👃 Boop'],['love','💕 Love']];let camT;
 function act(k){cam.classList.remove('sleep',...ACTS.map(a=>a[0]),'wave');void cam.getBoundingClientRect();cam.classList.add(k);const g=CAM_GAGS.filter(x=>x[0]===k),l=g.length?deal('g'+k,g):null;$('camK').textContent=l?`${l[1]==='s'?'Sam':'Greg'}: ${l[2].replace(/ Say hi in chat and t/,' T')}`:'';clearTimeout(camT);camT=setTimeout(()=>{cam.classList.remove(k);cam.classList.toggle('sleep',asleep())},5200)}
 ACTS.forEach(([k,n])=>{const b=el('button','',n);b.onclick=()=>act(k);$('props').append(b)});$('camBtn').onclick=()=>act(deal('cam',ACTS)[0]);
+
+// The app section waits for data/apps.json: the "Check for the Android app" Action switches it on once Google Play shows the app.
+function appsOn(d){if(!d||d.android!==true)return;$('getapp').hidden=false;const l=$('appLink');if(l){l.href='app/';l.removeAttribute('target');l.innerHTML='Our Night Sky app<span>Free on iPhone and Android</span>'}}
+get('https://raw.githubusercontent.com/NAGOHUSA/ONSLIVE/main/data/apps.json?t='+Math.floor(Date.now()/3e5)).then(appsOn).catch(()=>get('data/apps.json').then(appsOn).catch(()=>{}));
+if(qs.has('appson'))appsOn({android:true});

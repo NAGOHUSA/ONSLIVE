@@ -38,3 +38,9 @@ Test: `?now=2026-12-20T23:00:00Z`, `?sat=hubble`.
 - Pictures: NASA public-domain only, saved in `comets/img/`, shown with the credit line and the words "not tonight's view". No astrophotographers' pictures.
 - The old `data/comets.json` (2024 names, from the retired `scripts/update-data.js`) is not used by anything.
 - Test: `?now=2026-12-25T00:00:00Z` moves the comets along their paths.
+
+## The Our Night Sky app on both stores (2026-12-20)
+- `data/apps.json` `android` flag: `.github/workflows/apps.yml` (every 2 h, `scripts/check_apps.py`) switches it on once Google Play shows com.nagohcreative.ournightsky. It only ever switches on; set it back by hand if the app is pulled.
+- Everything waits for it, read from raw.githubusercontent.com (bot commits do not redeploy Pages): the home page section `#getapp` and the link-list item (`src/app.js`), the Android button and QR on `/app/` (hand-written `app/index.html`, how it works + screenshots), and the stream's `apps` scene.
+- `/app/?s=qr` (the stream's rotating QR card) sends iPhones to the App Store and Android phones to Google Play.
+- Screenshots: `img/app/` (from the Play listing art). Test: `?appson=1` on the home page.

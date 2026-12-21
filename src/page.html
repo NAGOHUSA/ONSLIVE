@@ -194,6 +194,9 @@ body.hat-ny .shat-ny,body.hat-val .shat-val,body.hat-pat .shat-pat,body.hat-jul4
 }
 @media(max-width:430px){.verdict{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr;gap:20px 12px}.tile .n{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}html{scroll-behavior:auto}#visit{animation:none!important;transform:none!important}}
+.appx .wrap{display:grid;gap:30px;align-items:center}@media(min-width:900px){.appx .wrap{grid-template-columns:1fr 1.1fr}}
+.apS{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.apS img{width:100%;height:auto;border-radius:16px;border:1px solid rgba(255,255,255,.12);box-shadow:0 14px 40px rgba(0,0,0,.45)}.apS img:nth-child(2){transform:translateY(-14px)}
+.appx .new{font:800 14px/1 Outfit;letter-spacing:.14em;text-transform:uppercase;color:#7fe3d0;margin-bottom:12px}.appx .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 </style>
 </head>
 <body>
@@ -268,6 +271,13 @@ body.hat-ny .shat-ny,body.hat-val .shat-val,body.hat-pat .shat-pat,body.hat-jul4
   <div class="props" id="props"></div><p class="ok" id="camK" aria-live="polite"></p></div>
 </div></section>
 
+<section class="appx" id="getapp" hidden><div class="wrap">
+ <div class="apS" aria-hidden="true"><img src="img/app/1-live.jpg" width="540" height="960" alt="" loading="lazy"><img src="img/app/2-catch-sam.jpg" width="540" height="960" alt="" loading="lazy"><img src="img/app/4-rewards.jpg" width="540" height="960" alt="" loading="lazy"></div>
+ <div><div class="new">New · free on iPhone and Android</div><h2>Greg &amp; Sam in your pocket</h2>
+  <p class="lead">The Our Night Sky app opens right on the live stream. Tap when you spot Sam, vote and play trivia, read the daily devotional (every day you finish adds one of Greg's sky photos to your album) and get an alert before Sam's visits, quiz night and the 9 PM prayer.</p>
+  <div class="cta"><a class="btn go" href="https://apps.apple.com/us/app/our-night-sky-devotionals/id6751737620" target="_blank" rel="noopener">Get it for iPhone</a><a class="btn go" href="https://play.google.com/store/apps/details?id=com.nagohcreative.ournightsky" target="_blank" rel="noopener">Get it for Android</a><a class="btn" href="app/">How the app works</a></div></div>
+</div></section>
+
 <section style="padding-top:0"><div class="wrap"><div class="links">
  <a href="classroom/">Classroom Sky Crew<span>Teachers: put your class on the map</span></a>
  <a href="satellites/">Satellite tracker<span>See the space station live and over your town</span></a>
@@ -275,7 +285,7 @@ body.hat-ny .shat-ny,body.hat-val .shat-val,body.hat-pat .shat-pat,body.hat-jul4
  <a href="missions/sky-scavenger-hunt.pdf" target="_blank" rel="noopener">Sky Scavenger Hunt<span>Free printable for classrooms and families</span></a>
  <a href="https://www.youtube.com/@OurNightSkyUs" target="_blank" rel="noopener">YouTube<span>Live stream, Shorts and videos</span></a>
  <a href="https://ournightsky.us/subscribe" target="_blank" rel="noopener">Newsletter<span>Devotionals and astrophotography by email</span></a>
- <a href="https://apps.apple.com/us/app/our-night-sky-devotionals/id6751737620" target="_blank" rel="noopener">Devotionals app<span>Our Night Sky for iPhone</span></a>
+ <a id="appLink" href="https://apps.apple.com/us/app/our-night-sky-devotionals/id6751737620" target="_blank" rel="noopener">Devotionals app<span>Our Night Sky for iPhone</span></a>
  <a href="https://ournightsky.printify.me" target="_blank" rel="noopener">Merch<span>Wear the night sky</span></a>
  <a href="https://buymeacoffee.com/ournightsky" target="_blank" rel="noopener">Support the stream<span>Buy Greg a coffee (Sam says: treats)</span></a>
  <a href="https://comets.ournightsky.us" target="_blank" rel="noopener">Comet Hunter<span>Look for comets near the Sun</span></a>
