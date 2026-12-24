@@ -88,7 +88,7 @@ setInterval(async()=>{if(document.hidden)return;const t=Date.now()+skew;if(round
 
 const board=()=>get(API+'/api/samboard').then(d=>{if(!d.week||!d.week.length)return;$('board').textContent='';d.week.slice(0,6).forEach((x,i)=>{const li=el('li');li.append(el('span','',`${['🏆','🥈','🥉'][i]||i+1+'.'} ${x.name}`),el('b','',`${x.pts} ⭐`));$('board').append(li)})}).catch(()=>{});
 let spotWait=0;async function spot(){if(Date.now()<spotWait)return;spotWait=Date.now()+5000;const B=$('spotB');B.disabled=true;let t;
- if(qs.get('sam')){t='Test mode: that one doesn\'t count.'}else try{const r=await post('/api/sam',{voter});if(r.hit){t=r.rank===1?'You got him FIRST! +5 stars. Watch for your name on the stream!':`You spotted Sam! You were number ${r.rank}. +3 stars`;spotWait=Date.now()+30000;setTimeout(board,1500)}else{t=r.wait?'Too many guesses! Take a breather and watch for him.':'Not yet! Sam is hiding. Keep watching.';spotWait=Date.now()+(r.wait?60000:15000)}}catch(e){t='Could not reach the stream. Try again.'}
+ if(qs.get('sam')){t='Test mode: that one doesn\'t count.'}else try{const r=await post('/api/sam',{voter});if(r.hit){t=r.rank===1?'You got him FIRST! +'+5*(r.x||1)+' stars'+(r.x>1?' (sleigh, DOUBLE!)':'')+'. Watch for your name on the stream!':`You spotted Sam! You were number ${r.rank}. +${3*(r.x||1)} stars`;spotWait=Date.now()+30000;setTimeout(board,1500)}else{t=r.wait?'Too many guesses! Take a breather and watch for him.':'Not yet! Sam is hiding. Keep watching.';spotWait=Date.now()+(r.wait?60000:15000)}}catch(e){t='Could not reach the stream. Try again.'}
  $('spotK').textContent=t;toast(t);setTimeout(()=>B.disabled=false,Math.max(0,spotWait-Date.now()))}
 $('spotB').onclick=spot;
 
