@@ -26,7 +26,7 @@ Test: `?now=2026-12-20T23:00:00Z`, `?sat=hubble`.
 
 ## Rules
 - Never stretch photos. Nothing may cover the YouTube player for long: Sam's visits stay at the screen edges.
-- It is the "Sam-ta Tracker" everywhere: Greg asked on 2026-12-15 for the word "Santa" to be replaced with "Sam-ta" on screen (noradsanta.org stays as the official tracker's address). Tracker shows Dec 1 to Dec 25 only.
+- It is the "Sam-ta Tracker" everywhere: Greg asked on 2026-12-15 for the word "Santa" to be replaced with "Sam-ta" on screen (noradsanta.org stays as the official tracker's address). Tracker shows Dec 1 to Dec 25 only, and its footer line (`#samtaF`) with it (Greg had it taken off 2026-12-25). It comes back by itself next December unless he says otherwise.
 - Videos never autoplay on load; visitors press play.
 - Test: `?sam=trot|peekL|peekR|rocket|duo` (spots don't count), `?now=2026-12-25T02:30:00Z`, `?awake=1`.
 
