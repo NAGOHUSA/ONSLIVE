@@ -15,14 +15,14 @@ const script=u=>new Promise((ok,no)=>{const s=document.createElement('script');s
 
 /* ---------- season: same hats and hours as the stream ---------- */
 function samHat(d){const y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate(),md=`${String(m).padStart(2,'0')}-${String(dd).padStart(2,'0')}`;
-  if(SAM_BDAY===md)return 'bday';if(md==='12-31'||md==='01-01')return 'ny';if(m===2&&dd>=10&&dd<=14)return 'val';if(m===3&&dd>=14&&dd<=17)return 'pat';
+  if(SAM_BDAY===md)return 'bday';if((m===12&&dd>25)||md==='01-01')return 'ny';if(m===2&&dd>=10&&dd<=14)return 'val';if(m===3&&dd>=14&&dd<=17)return 'pat';
   const a=y%19,b=Math.floor(y/100),c=y%100,e=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,f=(32+2*(b%4)+2*Math.floor(c/4)-e-c%4)%7,mm=Math.floor((a+11*e+22*f)/451);
   const east=new Date(y,Math.floor((e+f-7*mm+114)/31)-1,(e+f-7*mm+114)%31+1),dE=Math.round((east-new Date(y,m-1,dd))/864e5);if(dE>=0&&dE<=6)return 'easter';
   if(m===7&&dd<=4)return 'jul4';if(m===10&&dd>=20)return 'fall';
   if(m===11){const t=new Date(y,10,1),th=1+((4-t.getDay()+7)%7)+21,dT=dd-th;if(dT>=-3&&dT<=1)return 'thx'}return ''}
-const hat=samHat(etNow()),xmas=(()=>{const d=etNow(),m=d.getMonth();return(m===11||(m===0&&d.getDate()<=6))&&hat!=='ny'&&hat!=='bday'})();
+const hat=samHat(etNow()),xmas=(()=>{const d=etNow(),m=d.getMonth();return m===11&&d.getDate()<=25&&hat!=='bday'})();
 const asleep=()=>{const d=etNow(),h=d.getHours()+d.getMinutes()/60;return !qs.get('awake')&&(h>=23.5||h<5)};
-if(hat)document.body.classList.add('hat-'+hat);document.body.classList.toggle('xmas',xmas);
+if(hat)document.body.classList.add('hat-'+hat);if(hat==='ny')$('nyLink').hidden=false;document.body.classList.toggle('xmas',xmas);
 const cam=document.querySelector('#camBtn svg');if(hat)cam.classList.add('hat-'+hat);cam.classList.toggle('xmas',xmas);cam.classList.toggle('sleep',asleep());
 if(xmas){const C=['#ff5d5d','#ffd27f','#7fe3d0','#8ab8ff'],n=Math.ceil(innerWidth/46);for(let i=0;i<=n;i++){const b=el('i');const x=i/n;b.style.cssText=`left:${x*100}%;top:${5+14*Math.abs(Math.sin(x*n*Math.PI/6))}px;background:${C[i%4]};animation-delay:${i%5*.4}s`;$('garland').append(b)}}
 
@@ -37,7 +37,7 @@ if(xmas){const C=['#ff5d5d','#ffd27f','#7fe3d0','#8ab8ff'],n=Math.ceil(innerWidt
  const loop=t=>{if(on&&t-last>45){last=t;if(!met&&Math.random()<.004)met={t,x:Math.random()*W*.7,y:Math.random()*H*.3,l:240+Math.random()*200};draw(t)}requestAnimationFrame(loop)};requestAnimationFrame(loop)})();
 
 /* ---------- Greg and Sam talk ---------- */
-const CLEAN=l=>!/chat|scan the code|type |leaderboard|stream!|sneak off/i.test(l),ISMS=SAM_ISMS.filter(l=>xmas||!/Sam-ta|Santa|Christmas/.test(l)),JOKES=CAM_JOKES.filter(j=>xmas||!/Sam-ta|Santa|Rudolph|nice list/.test(j[1]));
+const CLEAN=l=>!/chat|scan the code|type |leaderboard|stream!|sneak off/i.test(l),ISMS=SAM_ISMS.filter(l=>xmas||!/Sam-ta|Santa|Christmas/.test(l)),JOKES=CAM_JOKES.filter(j=>xmas||!/Sam-ta|Santa|sleigh|Rudolph|nice list|Christmas/.test(j[1]));
 function say(w,t){$('sayW').textContent=w==='s'?'Sam':'Greg';$('sayT').textContent=t;$('say').classList.toggle('s',w==='s')}
 let talkT;const again=()=>{clearTimeout(talkT);talkT=setTimeout(idle,15000)};
 function idle(){if(document.hidden||!visible('say')){again();return}
