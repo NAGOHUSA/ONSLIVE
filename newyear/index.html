@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>New Year's Eve around the world: 38 midnights, live | Our Night Sky</title>
+<meta name="description" content="Count down to 2027 with Greg and Sam. See which clock on Earth reaches midnight next, set off fireworks for each one, and watch the Times Square ball drop.">
+<meta name="theme-color" content="#070c1d">
+<link rel="canonical" href="https://live.ournightsky.us/newyear/">
+<link rel="icon" href="../img/avatar.png"><link rel="apple-touch-icon" href="../img/avatar.png">
+<meta property="og:type" content="website"><meta property="og:title" content="New Year's Eve around the world: 38 midnights">
+<meta property="og:description" content="Which clock on Earth reaches 2027 next? Count down with Greg and Sam."><meta property="og:url" content="https://live.ournightsky.us/newyear/"><meta property="og:image" content="https://live.ournightsky.us/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;600;800&display=swap">
+<style>
+:root{--sky0:#070c1d;--sky1:#101d47;--ground:#0a1224;--panel:#111c3a;--line:#2a3d6f;--ink:#eef3fb;--dim:#a9b7d1;--teal:#7fe3d0;--gold:#ffd27f;--red:#e5484d;--r:20px;--pad:clamp(16px,4vw,56px)}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html{background:var(--ground);scroll-behavior:smooth;scroll-padding-top:20px}
+body{color:var(--ink);font:400 17px/1.55 Outfit,system-ui,sans-serif;overflow-x:hidden;background:radial-gradient(ellipse 120% 60% at 50% 0,var(--sky1),var(--sky0) 60%,var(--ground)) no-repeat,var(--ground)}
+img,svg,iframe{display:block;max-width:100%}
+a{color:var(--teal)}
+h1,h2{font:400 1rem/1.04 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.015em;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,68px)}h2{font-size:clamp(30px,4.6vw,52px);margin-bottom:10px}
+h3{font:800 20px/1.25 Outfit,sans-serif;margin-bottom:6px}
+.wrap{max-width:1180px;margin:auto;padding:0 var(--pad)}
+section{padding:clamp(34px,6vw,70px) 0}
+.kick{font:800 14px/1 Outfit;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.lead{font-size:clamp(18px,2.2vw,22px);color:var(--dim);max-width:64ch;margin-top:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;font-weight:800}
+.top a{text-decoration:none;color:var(--ink)}.top span{color:var(--red);font-size:13px;margin-left:8px}
+
+.hero{display:grid;gap:30px;align-items:center}@media(min-width:820px){.hero{grid-template-columns:1.2fr .8fr}}.hero img{width:min(100%,360px);height:auto;margin:auto}
+.btn{display:inline-block;font:800 18px/1 Outfit;padding:17px 24px;border-radius:14px;text-decoration:none;background:var(--teal);color:#06231f;margin-top:26px}a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.win{background:#111c3a;border:1px solid var(--line);border-radius:var(--r);padding:22px 26px}.win h2,.rules h2{font:800 22px/1.25 Outfit,sans-serif;text-transform:none;letter-spacing:0;margin:30px 0 8px}.win h2{margin-top:0}
+.rules{max-width:72ch}.rules>h1{font-size:clamp(30px,4.6vw,48px)}.rules p,.rules li{margin-bottom:8px}.rules ul,.rules ol{padding-left:24px}section{padding:clamp(24px,4vw,48px) 0}
+footer{color:var(--dim);border-top:1px solid var(--line);padding:26px 0 40px;font-size:15px}
+
+#fw{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:560px;margin-top:22px}.cd div{background:var(--panel);border:1px solid var(--line);border-radius:16px;text-align:center;padding:14px 4px;color:var(--dim);font-size:15px}.cd b{display:block;font:400 clamp(34px,8vw,60px)/1.05 Anton;color:var(--gold);font-variant-numeric:tabular-nums}
+.next{margin-top:18px;font-size:clamp(18px,2.4vw,22px)}.next b{color:var(--teal)}button.btn{border:0;cursor:pointer}
+.vid{position:relative;aspect-ratio:16/9;background:#050918;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:18px;display:grid;place-items:center;text-align:center;padding:20px}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vid p{max-width:44ch}
+.zs{list-style:none;padding:0;margin-top:18px;display:grid;gap:0 34px}@media(min-width:820px){.zs{grid-template-columns:1fr 1fr}}.zs li{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:11px 0}.zs small{display:block;color:var(--dim);font-size:14px}.zs time{white-space:nowrap;color:var(--dim)}.zs .on b{color:var(--gold)}.zs .on time{color:var(--gold)}.zs .nx b,.zs .nx time{color:var(--teal);font-weight:800}
+</style>
+</head>
+<body>
+<canvas id="fw" aria-hidden="true"></canvas>
+<div class="wrap">
+<div class="top"><a href="../">Our Night Sky <span>● LIVE 24/7</span></a></div>
+<main>
+<section><h1 id="h">2027 arrives 38 times</h1><p class="lead">Every clock on Earth gets its own midnight. Greg &amp; Sam light fireworks for all of them on the live stream, from the first island to the last.</p>
+<div class="cd" id="cd" role="timer"></div><p class="next" id="next" aria-live="polite"></p>
+<button class="btn" id="boom">Light a firework</button> <a class="btn" href="https://www.youtube.com/@ournightskyus/live">Watch with Greg &amp; Sam</a></section>
+<section><h2>Times Square, live</h2><p>The official New York webcast, with the ball drop at midnight Eastern.</p><div class="vid" id="vid"><p id="vp"></p></div><p style="margin-top:10px;color:var(--dim);font-size:15px">Webcast: One Times Square and the Times Square Alliance.</p></section>
+<section><h2>All 38 midnights</h2><p>Times are shown on your own clock.</p><ol class="zs" id="zs"></ol></section>
+<section><p>Loud fireworks scare pets. Keep them inside, with a cozy spot to hide. Sam thanks you.</p></section>
+</main>
+<footer>“Behold, I am making all things new.” Revelation 21:5 (ESV)<br>Site by <a href="https://nagoh.us">Nagoh Creative</a></footer>
+</div>
+<script>
+// Same list as fun/ny.js in the stream repo: minutes from UTC on Jan 1, place, also there, longitude, latitude, greeting
+const Z=[[840,'Kiritimati, Kiribati','',-157.4,1.9,''],[825,'the Chatham Islands','New Zealand',-176.5,-44,''],[780,'Auckland, New Zealand','Samoa · Tonga',174.8,-36.8,'Ngā mihi o te tau hou!'],[720,'Suva, Fiji','Marshall Islands · Tuvalu',178.4,-18.1,''],[660,'Sydney, Australia','Melbourne · Solomon Islands',151.2,-33.9,'Happy New Year, mates!'],[630,'Adelaide, Australia','',138.6,-34.9,''],[600,'Brisbane, Australia','Guam · Papua New Guinea',153,-27.5,''],[570,'Darwin, Australia','',130.8,-12.5,''],[540,'Tokyo, Japan','Seoul, South Korea',139.7,35.7,'Akemashite omedetō!'],[525,'Eucla, Australia','a tiny place with its own time',128.9,-31.7,''],[480,'Singapore','Manila · Beijing · Perth',103.8,1.35,'Xīnnián kuàilè!'],[420,'Bangkok, Thailand','Jakarta · Hanoi',100.5,13.8,'Sawasdee pee mai!'],[390,'Yangon, Myanmar','',96.2,16.9,''],[360,'Dhaka, Bangladesh','Bhutan',90.4,23.8,''],[345,'Kathmandu, Nepal','',85.3,27.7,''],[330,'New Delhi, India','Sri Lanka',77.2,28.6,''],[300,'Karachi, Pakistan','Uzbekistan · Kazakhstan',67,24.9,''],[270,'Kabul, Afghanistan','',69.2,34.5,''],[240,'Dubai, UAE','Georgia · Armenia · Mauritius',55.3,25.2,''],[210,'Tehran, Iran','',51.4,35.7,''],[180,'Nairobi, Kenya','Istanbul, Türkiye · Ethiopia',36.8,-1.3,'Heri ya Mwaka Mpya!'],[120,'Cairo, Egypt','Bethlehem · Athens · Cape Town',31.2,30,''],[60,'Paris, France','Rome · Berlin · Madrid · Lagos',2.35,48.9,'Bonne année!'],[0,'London, England','Dublin · Lisbon · Accra',-.13,51.5,'Happy New Year!'],[-60,'the Azores, Portugal','Cape Verde',-25.7,37.7,'Feliz Ano Novo!'],[-120,'Nuuk, Greenland','',-51.7,64.2,''],[-180,'Rio de Janeiro, Brazil','Buenos Aires · Santiago',-43.2,-22.9,'Feliz Ano Novo!'],[-210,"St. John's, Newfoundland",'',-52.7,47.6,''],[-240,'San Juan, Puerto Rico','Halifax, Canada',-66.1,18.5,'¡Feliz Año Nuevo!'],[-300,'New York and the East Coast','Atlanta · Miami · Toronto',-74,40.7,'Happy New Year, Eastern time!'],[-360,'Chicago and Central time','Dallas · New Orleans · Mexico City',-87.6,41.9,'Happy New Year, Central time!'],[-420,'Denver and Mountain time','Phoenix · Salt Lake City',-105,39.7,'Happy New Year, Mountain time!'],[-480,'Los Angeles and Pacific time','Seattle · Las Vegas',-118.2,34,'Happy New Year, Pacific time!'],[-540,'Anchorage, Alaska','',-149.9,61.2,'Happy New Year, Alaska!'],[-570,'the Marquesas Islands','French Polynesia',-140.1,-8.9,'Bonne année!'],[-600,'Honolulu, Hawaii','Tahiti',-157.9,21.3,'Hauʻoli Makahiki Hou!'],[-660,'Pago Pago, American Samoa','',-170.7,-14.3,''],[-720,'Baker Island','nobody lives here: the last midnight on Earth',-176.5,.2,'']];
+const Y=2027,qs=new URLSearchParams(location.search),off=qs.get('now')?Date.parse(qs.get('now'))-Date.now():0,now=()=>Date.now()+off,$=i=>document.getElementById(i),at=z=>Date.UTC(Y,0,1)-z[0]*6e4,cap=s=>s[0].toUpperCase()+s.slice(1);
+const when=ms=>new Date(ms).toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'}),mine=new Date(Y,0,1).getTime();
+Z.forEach(z=>{const l=document.createElement('li'),d=document.createElement('div'),b=document.createElement('b'),t=document.createElement('time');b.textContent=cap(z[1]);d.append(b);if(z[2]){const s=document.createElement('small');s.textContent=z[2];d.append(s)}t.textContent=when(at(z));l.append(d,t);$('zs').append(l)});
+let last=-1,vs='';function tick(){const t=now(),n=Z.filter(z=>at(z)<=t).length,ms=Math.max(0,mine-t),s=Math.floor(ms/1000);
+ $('cd').innerHTML=[[Math.floor(s/86400),'days'],[Math.floor(s%86400/3600),'hours'],[Math.floor(s%3600/60),'minutes'],[s%60,'seconds']].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('');$('h').textContent=ms?'2027 arrives 38 times':'Happy New Year!';
+ if(n!==last){[...$('zs').children].forEach((l,i)=>l.className=i<n?'on':i===n?'nx':'');const x=Z[n];$('next').innerHTML=x?`Next midnight: <b></b>, ${when(at(x))} your time.`:'All 38 midnights are done. Happy New Year, world!';if(x)$('next').querySelector('b').textContent=cap(x[1]);if(last>=0||(n&&t-at(Z[n-1])<12e4))show(14);last=n}
+ const a=Date.UTC(Y-1,11,31,23),e=Date.UTC(Y,0,1,5,20),k=t<a?'soon':t<e?'live':'done';if(k!==vs){vs=k;if(k==='live'){const b=document.createElement('button');b.className='btn';b.textContent='Play the webcast';b.onclick=()=>{const f=document.createElement('iframe');f.src='https://balldropshere.com/embed/balldropshere?only=live-video';f.title="Times Square New Year's Eve webcast";f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;$('vid').replaceChildren(f)};$('vid').replaceChildren(b)}else{const p=document.createElement('p');p.textContent=k==='soon'?'Starts '+when(a)+' your time.':'The webcast is over. Happy New Year!';$('vid').replaceChildren(p)}}}
+const c=$('fw'),g=c.getContext('2d'),C=['#ffd27f','#ff6b6b','#7fe3d0','#8ab8ff','#ff9af0','#fff'],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let P=[],q=0,run=0;
+function burst(){const x=c.width*(.12+Math.random()*.76),y=c.height*(.1+Math.random()*.35),a=C[Math.random()*6|0],b=C[Math.random()*6|0],r=Math.random()<.35;for(let i=0;i<70;i++){const w=i/70*6.283,v=4.4*(r?1:Math.sqrt(Math.random()));P.push([x,y,Math.cos(w)*v,Math.sin(w)*v,1,i%3?a:b])}}
+function show(n){if(calm)return;q+=n;if(!run){run=1;c.width=innerWidth;c.height=innerHeight;requestAnimationFrame(draw)}}
+function draw(){if(q>0&&Math.random()<.07){q--;burst()}g.globalCompositeOperation='destination-out';g.fillStyle='rgba(0,0,0,.14)';g.fillRect(0,0,c.width,c.height);g.globalCompositeOperation='lighter';P=P.filter(p=>{p[0]+=p[2];p[1]+=p[3];p[2]*=.97;p[3]=p[3]*.97+.05;p[4]-=.012;if(p[4]<=0)return false;g.globalAlpha=p[4];g.fillStyle=p[5];g.fillRect(p[0],p[1],3,3);return true});g.globalAlpha=1;if(q>0||P.length)requestAnimationFrame(draw);else{run=0;g.clearRect(0,0,c.width,c.height)}}
+$('boom').onclick=()=>{show(1);if(!calm)burst()};tick();setInterval(tick,1000);
+</script>
+</body>
+</html>

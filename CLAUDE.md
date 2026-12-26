@@ -44,3 +44,7 @@ Test: `?now=2026-12-20T23:00:00Z`, `?sat=hubble`.
 - Everything waits for it, read from raw.githubusercontent.com (bot commits do not redeploy Pages): the home page section `#getapp` and the link-list item (`src/app.js`), the Android button and QR on `/app/` (hand-written `app/index.html`, how it works + screenshots), and the stream's `apps` scene.
 - `/app/?s=qr` (the stream's rotating QR card) sends iPhones to the App Store and Android phones to Google Play.
 - Screenshots: `img/app/` (from the Play listing art). Test: `?appson=1` on the home page.
+
+## New Year page (2026-12-25)
+- `/newyear/` (hand-written): countdown on the visitor's clock, the 38 midnights (same list as `NZ` in `fun/ny.js` of the stream repo), tap for fireworks, and the official Times Square webcast, which its organizers invite websites to embed (credit line stays). It loads only when the visitor presses play. The home page links to it Dec 26 to Jan 1 (`#nyLink`). Test: `?now=2027-01-01T04:59:40Z`. For next year change `Y`, the texts and check the offsets.
+- Christmas (garland, Santa hats, Christmas lines) now ends on Dec 25; party hats Dec 26 to Jan 1, same as the stream.
