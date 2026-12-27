@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="img/avatar.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Our Night Sky Live with Greg &amp; Sam">
-<meta property="og:description" content="The night sky, live 24/7, at the drive-in under the stars. Spot Sam, play along, and watch every Short and video.">
+<meta property="og:description" content="Real meteors and telescope views by night, earthquakes, storms and volcanoes by day. Live 24/7: see what's on, spot Sam and play along.">
 <meta property="og:url" content="https://live.ournightsky.us/">
 <meta property="og:image" content="https://live.ournightsky.us/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -197,12 +197,17 @@ body.hat-ny .shat-ny,body.hat-val .shat-val,body.hat-pat .shat-pat,body.hat-jul4
 .appx .wrap{display:grid;gap:30px;align-items:center}@media(min-width:900px){.appx .wrap{grid-template-columns:1fr 1.1fr}}
 .apS{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.apS img{width:100%;height:auto;border-radius:16px;border:1px solid rgba(255,255,255,.12);box-shadow:0 14px 40px rgba(0,0,0,.45)}.apS img:nth-child(2){transform:translateY(-14px)}
 .appx .new{font:800 14px/1 Outfit;letter-spacing:.14em;text-transform:uppercase;color:#7fe3d0;margin-bottom:12px}.appx .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.sched{display:grid;gap:32px}@media(min-width:900px){.sched{grid-template-columns:1.25fr 1fr;gap:48px}}
+.sched h3{margin-bottom:14px}.day{list-style:none;margin:0;padding:0}.day li{display:grid;grid-template-columns:minmax(118px,190px) 1fr;gap:4px 18px;padding:13px 0;border-top:2px solid var(--line)}.day time,.soon time{font-weight:600;color:var(--gold)}.day b,.soon b{display:block;font-weight:800;font-size:18px;line-height:1.3}.day small,.soon small{display:block;font-size:15px;color:var(--dim)}
+@media(max-width:560px){.day li{grid-template-columns:1fr}}
+.day li.past{opacity:.55}.day i{font:800 13px/1 Outfit;color:#06121f;background:var(--teal);border-radius:999px;padding:5px 10px;margin-left:8px;white-space:nowrap;display:inline-block;vertical-align:2px}
+.soon{list-style:none;margin:0;padding:0;display:grid;gap:12px}.soon li{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px 18px}
 </style>
 </head>
 <body>
 <header class="bar"><div class="wrap">
  <a class="logo" href="#top"><img src="img/avatar.png" alt="" width="40" height="40"><span>Our Night Sky</span></a>
- <nav aria-label="Sections"><a href="#play">Play</a><a href="#shorts">Shorts</a><a href="#movies">Movies</a><a href="#tonight">Tonight</a><a class="opt" href="#photos">Photos</a><a class="opt" href="satellites/">Satellites</a><a class="opt" href="comets/">Comets</a><a class="opt" href="weather/">Space weather</a></nav>
+ <nav aria-label="Sections"><a href="#schedule">Schedule</a><a href="#play">Play</a><a href="#shorts">Shorts</a><a href="#movies">Movies</a><a href="#tonight">Tonight</a><a class="opt" href="#photos">Photos</a><a class="opt" href="satellites/">Satellites</a><a class="opt" href="comets/">Comets</a><a class="opt" href="weather/">Space weather</a></nav>
  <a class="btn yt" href="https://www.youtube.com/@OurNightSkyUs?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
 </div></header>
 
@@ -229,6 +234,11 @@ body.hat-ny .shat-ny,body.hat-val .shat-val,body.hat-pat .shat-pat,body.hat-jul4
  <div><h2>Greg &amp; Sam's Sam-ta Tracker</h2><p id="stP">It's the Sam-ta Tracker, with Sam in the sleigh. We follow the sleigh around the world live on the stream, starting Christmas Eve at 6 AM Eastern.</p>
   <div class="count" id="count"><div><b id="cD">–</b><span>days</span></div><div><b id="cH">–</b><span>hours</span></div><div><b id="cM">–</b><span>min</span></div><div><b id="cS">–</b><span>sec</span></div></div></div>
  <div class="act"><a class="btn go" id="cal" download="sam-ta-tracker.ics">Add to my calendar</a><a class="btn" href="https://www.youtube.com/@OurNightSkyUs?sub_confirmation=1" target="_blank" rel="noopener">Subscribe so you don't miss it</a></div>
+</div></section>
+
+<section id="schedule"><div class="wrap">
+ <div class="head"><div><h2>What's on</h2><p class="lead">Greg &amp; Sam's live stream never stops. All times are Eastern.</p></div></div>
+ <div class="sched"><div><h3 id="sdH">On the stream today</h3><ul class="day" id="sdL"></ul></div><div><h3>Mark your calendar</h3><ul class="soon" id="sdS"></ul></div></div>
 </div></section>
 
 <section id="play"><div class="wrap">

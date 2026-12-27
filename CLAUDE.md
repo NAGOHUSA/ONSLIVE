@@ -48,3 +48,7 @@ Test: `?now=2026-12-20T23:00:00Z`, `?sat=hubble`.
 ## New Year page (2026-12-25)
 - `/newyear/` (hand-written): countdown on the visitor's clock, the 38 midnights (same list as `NZ` in `fun/ny.js` of the stream repo), tap for fireworks, and the official Times Square webcast, which its organizers invite websites to embed (credit line stays). It loads only when the visitor presses play. The home page links to it Dec 26 to Jan 1 (`#nyLink`). Test: `?now=2027-01-01T04:59:40Z`. For next year change `Y`, the texts and check the offsets.
 - Christmas (garland, Santa hats, Christmas lines) now ends on Dec 25; party hats Dec 26 to Jan 1, same as the stream.
+
+## What's on (2026-12-27)
+- Home page section `#schedule`: `src/stream/sched-data.js`, the same schedule as the stream's `sched` screen (edit it in the stream repo, then `python3 src/build.py --sync`). Quiz nights show only when `games-data.js` has questions for that date.
+- `data/channel-schedule.json` is the iPhone app's copy: change it together with `sched-data.js`.

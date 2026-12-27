@@ -36,6 +36,14 @@ if(xmas){const C=['#ff5d5d','#ffd27f','#7fe3d0','#8ab8ff'],n=Math.ceil(innerWidt
  new IntersectionObserver(e=>{on=e[0].isIntersecting}).observe(c);if(still)return;let last=0;
  const loop=t=>{if(on&&t-last>45){last=t;if(!met&&Math.random()<.004)met={t,x:Math.random()*W*.7,y:Math.random()*H*.3,l:240+Math.random()*200};draw(t)}requestAnimationFrame(loop)};requestAnimationFrame(loop)})();
 
+/* ---------- what's on (src/stream/sched-data.js, the same schedule as the stream) ---------- */
+function schedDraw(){const t=+NOW(),et=o=>new Date(o.at).toLocaleString('en-US',{timeZone:'America/New_York',weekday:'long',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).replace(':00','').replace(/, [^,]*$/,m=>/meteors: peak/.test(o.t)?', all night':m);
+  $('sdH').textContent='On the stream today, '+new Date(t).toLocaleDateString('en-US',{timeZone:'America/New_York',weekday:'long',month:'long',day:'numeric'});
+  $('sdL').replaceChildren(...schedDay(t).map(x=>{const li=el('li',x.on?'on':x.past?'past':''),d=el('div'),b=el('b',null,x.i+' '+x.t);if(x.on)b.append(el('i',null,'On now'));d.append(b,el('small',null,x.s));li.append(el('time',null,x.when),d);return li}));
+  $('sdS').replaceChildren(...schedSoon(t,14).slice(0,5).map(x=>{const li=el('li');li.append(el('time',null,x.on?'On now':et(x)),el('b',null,x.i+' '+x.t),el('small',null,x.s));return li}));
+  if(!$('sdS').children.length){const li=el('li');li.append(el('b',null,'☄️ Meteor Watch every night'),el('small',null,'From dark until 5 AM Eastern'));$('sdS').append(li)}}
+schedDraw();setInterval(schedDraw,60000);
+
 /* ---------- Greg and Sam talk ---------- */
 const CLEAN=l=>!/chat|scan the code|type |leaderboard|stream!|sneak off/i.test(l),ISMS=SAM_ISMS.filter(l=>xmas||!/Sam-ta|Santa|Christmas/.test(l)),JOKES=CAM_JOKES.filter(j=>xmas||!/Sam-ta|Santa|sleigh|Rudolph|nice list|Christmas/.test(j[1]));
 function say(w,t){$('sayW').textContent=w==='s'?'Sam':'Greg';$('sayT').textContent=t;$('say').classList.toggle('s',w==='s')}

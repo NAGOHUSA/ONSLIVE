@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="img/avatar.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Our Night Sky Live with Greg &amp; Sam">
-<meta property="og:description" content="The night sky, live 24/7, at the drive-in under the stars. Spot Sam, play along, and watch every Short and video.">
+<meta property="og:description" content="Real meteors and telescope views by night, earthquakes, storms and volcanoes by day. Live 24/7: see what's on, spot Sam and play along.">
 <meta property="og:url" content="https://live.ournightsky.us/">
 <meta property="og:image" content="https://live.ournightsky.us/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -197,12 +197,17 @@ body.hat-ny .shat-ny,body.hat-val .shat-val,body.hat-pat .shat-pat,body.hat-jul4
 .appx .wrap{display:grid;gap:30px;align-items:center}@media(min-width:900px){.appx .wrap{grid-template-columns:1fr 1.1fr}}
 .apS{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.apS img{width:100%;height:auto;border-radius:16px;border:1px solid rgba(255,255,255,.12);box-shadow:0 14px 40px rgba(0,0,0,.45)}.apS img:nth-child(2){transform:translateY(-14px)}
 .appx .new{font:800 14px/1 Outfit;letter-spacing:.14em;text-transform:uppercase;color:#7fe3d0;margin-bottom:12px}.appx .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.sched{display:grid;gap:32px}@media(min-width:900px){.sched{grid-template-columns:1.25fr 1fr;gap:48px}}
+.sched h3{margin-bottom:14px}.day{list-style:none;margin:0;padding:0}.day li{display:grid;grid-template-columns:minmax(118px,190px) 1fr;gap:4px 18px;padding:13px 0;border-top:2px solid var(--line)}.day time,.soon time{font-weight:600;color:var(--gold)}.day b,.soon b{display:block;font-weight:800;font-size:18px;line-height:1.3}.day small,.soon small{display:block;font-size:15px;color:var(--dim)}
+@media(max-width:560px){.day li{grid-template-columns:1fr}}
+.day li.past{opacity:.55}.day i{font:800 13px/1 Outfit;color:#06121f;background:var(--teal);border-radius:999px;padding:5px 10px;margin-left:8px;white-space:nowrap;display:inline-block;vertical-align:2px}
+.soon{list-style:none;margin:0;padding:0;display:grid;gap:12px}.soon li{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px 18px}
 </style>
 </head>
 <body>
 <header class="bar"><div class="wrap">
  <a class="logo" href="#top"><img src="img/avatar.png" alt="" width="40" height="40"><span>Our Night Sky</span></a>
- <nav aria-label="Sections"><a href="#play">Play</a><a href="#shorts">Shorts</a><a href="#movies">Movies</a><a href="#tonight">Tonight</a><a class="opt" href="#photos">Photos</a><a class="opt" href="satellites/">Satellites</a><a class="opt" href="comets/">Comets</a><a class="opt" href="weather/">Space weather</a></nav>
+ <nav aria-label="Sections"><a href="#schedule">Schedule</a><a href="#play">Play</a><a href="#shorts">Shorts</a><a href="#movies">Movies</a><a href="#tonight">Tonight</a><a class="opt" href="#photos">Photos</a><a class="opt" href="satellites/">Satellites</a><a class="opt" href="comets/">Comets</a><a class="opt" href="weather/">Space weather</a></nav>
  <a class="btn yt" href="https://www.youtube.com/@OurNightSkyUs?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
 </div></header>
 
@@ -430,6 +435,11 @@ body.hat-ny .shat-ny,body.hat-val .shat-val,body.hat-pat .shat-pat,body.hat-jul4
  <div><h2>Greg &amp; Sam's Sam-ta Tracker</h2><p id="stP">It's the Sam-ta Tracker, with Sam in the sleigh. We follow the sleigh around the world live on the stream, starting Christmas Eve at 6 AM Eastern.</p>
   <div class="count" id="count"><div><b id="cD">–</b><span>days</span></div><div><b id="cH">–</b><span>hours</span></div><div><b id="cM">–</b><span>min</span></div><div><b id="cS">–</b><span>sec</span></div></div></div>
  <div class="act"><a class="btn go" id="cal" download="sam-ta-tracker.ics">Add to my calendar</a><a class="btn" href="https://www.youtube.com/@OurNightSkyUs?sub_confirmation=1" target="_blank" rel="noopener">Subscribe so you don't miss it</a></div>
+</div></section>
+
+<section id="schedule"><div class="wrap">
+ <div class="head"><div><h2>What's on</h2><p class="lead">Greg &amp; Sam's live stream never stops. All times are Eastern.</p></div></div>
+ <div class="sched"><div><h3 id="sdH">On the stream today</h3><ul class="day" id="sdL"></ul></div><div><h3>Mark your calendar</h3><ul class="soon" id="sdS"></ul></div></div>
 </div></section>
 
 <section id="play"><div class="wrap">
@@ -1152,7 +1162,29 @@ var SHOW_SETS={'2026-12-19':{title:'Christmas Sky Edition',
  ['Mystery Object','Mystery object: I am a giant red star on Orion\'s shoulder. What am I?',['Rigel','Betelgeuse','Aldebaran'],1,'Betelgeuse is a red supergiant roughly 550 light-years away.',['I am so big that I would swallow the orbit of Mars.','My name sounds like "beetle juice."']]],
  sky:['Find Orion in the southeast and the three stars of his belt.','Follow the belt down and to the left to Sirius, the brightest star in the night sky.','Saturn is the steady light in the southwest.','The Moon rises in the east later this evening, three nights past full.','Come back and type SAW IT to tell us what you found!'],
  close:['Next Saturday: New Year, New Sky, one night before the first meteor shower of 2027.',
-  '"Lift up your eyes on high and see: who created these?" Isaiah 40:26']}};
+  '"Lift up your eyes on high and see: who created these?" Isaiah 40:26']},
+'2027-01-02':{title:'New Year, New Sky',
+ qs:[
+ ['Kids Round','How long does Earth take to go all the way around the Sun?',['One day','One month','One year'],2,'Happy New Year! You just finished another lap, about 584 million miles.'],
+ ['Kids Round','How many planets are in our solar system?',['8','9','12'],0,'Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune.'],
+ ['Kids Round','What makes the Moon shine?',['It is on fire','Sunlight bouncing off it','Tiny lamps'],1,'The Moon makes no light of its own. It is a big, dusty mirror.'],
+ ['Kids Round','Which planet is closest to the Sun?',['Mercury','Earth','Neptune'],0,'Mercury zips around the Sun in only 88 days.'],
+ ['Kids Round','What do we call a picture made by connecting the stars?',['A crater','A constellation','A comet'],1,'There are 88 official ones. Orion is up in the southeast right now.'],
+ ['Myth vs. Fact','Myth or fact? Earth is closest to the Sun tonight.',['Myth','Fact'],1,'It happens shortly after 9 PM Eastern, at about 91.4 million miles. Winter comes from our tilt, not distance.'],
+ ['Myth vs. Fact','Myth or fact? Stars twinkle because they blink on and off.',['Myth','Fact'],0,'Their light is steady. Our moving air makes it wiggle on the way down.'],
+ ['Myth vs. Fact','Myth or fact? The tallest volcano we know of is on Mars.',['Myth','Fact'],1,'Olympus Mons is more than twice as tall as Mount Everest.'],
+ ['Myth vs. Fact','Myth or fact? You can see the Great Wall of China from the Moon.',['Myth','Fact'],0,'It is far too thin. From the Moon, all of Earth looks like a blue and white marble.'],
+ ['Myth vs. Fact','Myth or fact? Footprints on the Moon can last for millions of years.',['Myth','Fact'],1,'There is no wind or rain to wipe them away.'],
+ ['Family Bonus','January is named after Janus, from old Roman stories. What was special about him?',['He had two faces','He rode a comet','He carried the Moon'],0,'One face looked back at the old year and one looked ahead to the new one.'],
+ ['Family Bonus','Tomorrow night\'s Quadrantid meteors come from an object called 2003 EH1. What might it be?',['A lost moon','A burned-out comet','A piece of Mars'],1,'It looks like an asteroid, but it may be a comet that ran out of ice.'],
+ ['Family Bonus','Mars reaches "opposition" on February 19. What does that mean?',['Earth is right between Mars and the Sun','Mars is hiding behind the Sun','Mars spins backward'],0,'That is when Mars is big, bright and up all night long.'],
+ ['Family Bonus','A total solar eclipse on August 2 will last over six minutes. Where is the best view?',['Brazil','Japan','Egypt'],2,'Near the city of Luxor, day will turn to night over the ancient temples.'],
+ ['Mystery Object','Mystery object: I am a glowing band across the whole sky. What am I?',['The Milky Way','A rainbow','The northern lights'],0,'It is our own galaxy, seen from the inside. You need a dark place to see it.',['I am made of billions of stars.','You live inside me.']],
+ ['Mystery Object','Mystery object: people call me a dirty snowball. What am I?',['An asteroid','A comet','A star'],1,'Ice and dust, left over from the beginning of the solar system.',['I grow a tail when I get close to the Sun.','My tail always points away from the Sun.']],
+ ['Mystery Object','Mystery object: I am the bright "morning star" this week. What am I?',['Jupiter','Sirius','Venus'],2,'Look southeast before sunrise. Venus is near the thin Moon these mornings.',['I am wrapped in thick clouds.','I am the hottest planet of all.']]],
+ sky:['Find Saturn, the steady light in the southwest.','Look southeast for Orion and the three stars of his belt.','Follow the belt down and to the left to Sirius, the brightest star.','Bright Jupiter rises in the east later tonight. The Moon waits until just before dawn.','Come back and type SAW IT to tell us what you found!'],
+ close:['Tomorrow night: the Quadrantid meteors, the first shower of 2027. Watch with us on the live sky camera.',
+  '"He determines the number of the stars; he gives to all of them their names." Psalm 147:4']}};
 function showEt(ms){try{SHOW_FMT=SHOW_FMT||new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
   const o={};SHOW_FMT.formatToParts(new Date(ms)).forEach(p=>o[p.type]=p.value);return{day:o.year+'-'+o.month+'-'+o.day,sec:(+o.hour%24)*3600+(+o.minute)*60+(+o.second)+(ms%1000)/1000}}catch(e){return null}}
 // the show round at time ms, or null. Question rounds look like trivia rounds, so chat and phones answer them the same way.
@@ -1165,6 +1197,46 @@ function showAt(ms){if(typeof SHOW_SETS!=='object'||!SHOW_SETS)return null;let d
   return r}
 // the next show start (ms) within the coming 2 hours, for the "starting soon" card; 0 if none
 function showSoon(ms){const e=showEt(ms);if(!e||!SHOW_SETS[e.day])return 0;const d=SHOW_START-e.sec;return d>0&&d<=7200?ms+d*1000:0}
+
+// What's on: ONE schedule for the stream (scene `sched`) and live.ournightsky.us (copied by its src/build.py --sync). All times Eastern.
+// The iPhone app reads the same facts from data/channel-schedule.json in ONSLIVE: change both together.
+// Quiz nights come from SHOW_SETS (games-data.js), so a Saturday without questions is never promised.
+var SCHED_LAT=32.46,SCHED_LON=-83.73;
+// one-time events: [start (UTC), end (UTC), emoji, title, line]. Past ones drop off by themselves.
+var SCHED_SPECIAL=[
+ ['2026-12-30T21:00:00Z','2026-12-30T22:00:00Z','🎬','New video: the Quadrantid meteors','The one night to watch, with Greg & Sam'],
+ ['2026-12-31T10:00:00Z','2027-01-01T12:00:00Z','🎆','New Year around the world','Fireworks at all 38 midnights on Earth'],
+ ['2027-01-04T01:00:00Z','2027-01-04T10:00:00Z','☄️','Quadrantid meteors: peak night','Watch for them live on the sky camera'],
+ ['2027-04-23T01:00:00Z','2027-04-23T10:00:00Z','☄️','Lyrid meteors: peak night','Watch for them live on the sky camera'],
+ ['2027-05-06T01:00:00Z','2027-05-06T10:00:00Z','☄️','Eta Aquariid meteors: peak night','Watch for them live on the sky camera'],
+ ['2027-08-13T01:00:00Z','2027-08-13T10:00:00Z','☄️','Perseid meteors: peak night','Watch for them live on the sky camera'],
+ ['2027-12-14T02:00:00Z','2027-12-14T11:00:00Z','☄️','Geminid meteors: peak night','Watch for them live on the sky camera']];
+var SCHED_FMT=null;
+function schedEt(ms){SCHED_FMT=SCHED_FMT||new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',weekday:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+  var o={};SCHED_FMT.formatToParts(new Date(ms)).forEach(function(p){o[p.type]=p.value});return {day:o.year+'-'+o.month+'-'+o.day,wd:o.weekday,m:(+o.hour%24)*60+(+o.minute)}}
+// minutes after midnight Eastern when the Sun is 8 degrees down in the evening (dark enough for the sky camera), to the nearest 5
+function schedDark(ms){var r=Math.PI/180,e=schedEt(ms),t=Date.parse(e.day+'T12:00:00Z'),n=(t-Date.UTC(+e.day.slice(0,4),0,0))/864e5,g=2*Math.PI/365*(n-1),
+  q=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g)),
+  d=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g),
+  h=Math.acos((Math.sin(-8*r)-Math.sin(SCHED_LAT*r)*Math.sin(d))/(Math.cos(SCHED_LAT*r)*Math.cos(d)))/r,utc=720-4*SCHED_LON-q+4*h,off=Math.round((t-Date.parse(e.day+'T'+String(Math.floor(schedEt(t).m/60)).padStart(2,'0')+':00:00Z'))/6e4);
+  return Math.round((utc-off)/5)*5}
+function schedClock(m){m=(m+1440)%1440;var h=Math.floor(m/60),x=m%60;return (h%12||12)+(x?':'+String(x).padStart(2,'0'):'')+(h<12?' AM':' PM')}
+// today's programs: {id,i,t,s,from,to,when,on}. from/to are minutes after midnight Eastern; to may run past 1440.
+function schedDay(ms){var e=schedEt(ms),dk=schedDark(ms),quiz=typeof SHOW_SETS==='object'&&SHOW_SETS&&SHOW_SETS[e.day],L=[
+  {id:'earth',i:'🌎',t:'Earth Watch',s:'Quakes, storms, volcanoes and oceans, live',from:300,to:dk,when:'5 AM to dark'},
+  {id:'myst',i:'🔍',t:'Mystery Object of the Day',s:'It zooms out every hour. Type !guess in chat',from:540,to:1200,when:'9 AM to 8 PM'},
+  {id:'joke',i:'😂',t:'Joke of the Day',s:'A new Greg & Sam Short on YouTube',from:900,to:915,when:'3 PM'},
+  {id:'meteor',i:'☄️',t:'Meteor Watch',s:"Greg's sky camera, all night long",from:dk,to:1740,when:'Dark ('+schedClock(dk)+') to 5 AM'},
+  {id:'scope',i:'🔭',t:"Live through Greg's telescope",s:'Clear evenings only, weather permitting',from:Math.max(1110,dk),to:0,when:'About '+schedClock(Math.max(1110,Math.ceil(dk/30)*30))},
+  {id:'answer',i:'💡',t:'Mystery Object: the answer',s:'Did you guess it?',from:quiz?1251:1245,to:quiz?1254:1250,when:quiz?'8:51 PM':'8:45 PM'},
+  {id:'prayer',i:'🙏',t:'Evening prayer',s:"With today's prayer requests from chat",from:1260,to:1265,when:'9 PM'}];
+  if(quiz)L.push({id:'quiz',i:'✨',t:'Cosmic Quiz Show',s:quiz.title+': family trivia, live',from:1200,to:1250,when:'8 PM'});
+  if(e.wd==='Sun')L.push({id:'week',i:'🎬',t:"This Week's Night Sky",s:'The best of the last seven nights',from:990,to:1005,when:'4:30 PM'});
+  L.sort(function(a,b){return a.from-b.from});L.forEach(function(x){x.on=x.to>x.from&&(e.m>=x.from&&e.m<x.to||x.to>1440&&e.m<x.to-1440);x.past=!x.on&&e.m>=Math.max(x.from+5,x.to)&&x.to<=1440&&!(x.id==='scope')});return L}
+// what is special in the next `days` days, quiz nights included: {i,t,s,at (ms),on}
+function schedSoon(ms,days){var L=[],end=ms+(days||9)*864e5;SCHED_SPECIAL.forEach(function(x){var a=Date.parse(x[0]),b=Date.parse(x[1]);if(b>ms&&a<end)L.push({i:x[2],t:x[3],s:x[4],at:a,on:a<=ms})});
+  if(typeof SHOW_SETS==='object'&&SHOW_SETS)for(var k in SHOW_SETS){var a=Date.parse(k+'T20:00:00-05:00');a+=(1200-schedEt(a).m)*6e4;if(a+3e6>ms&&a<end)L.push({i:'✨',t:'Cosmic Quiz Show',s:SHOW_SETS[k].title+': family trivia night',at:a,on:a<=ms})}
+  return L.sort(function(a,b){return a.at-b.at})}
 
 // What Greg and Sam say from the cam bubble. Facts are Greg's; jokes and Sam-isms are shared. Add freely: the stream shuffles these.
 var CAM_FACTS=[
@@ -1439,6 +1511,14 @@ if(xmas){const C=['#ff5d5d','#ffd27f','#7fe3d0','#8ab8ff'],n=Math.ceil(innerWidt
  size();let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;size()}});
  new IntersectionObserver(e=>{on=e[0].isIntersecting}).observe(c);if(still)return;let last=0;
  const loop=t=>{if(on&&t-last>45){last=t;if(!met&&Math.random()<.004)met={t,x:Math.random()*W*.7,y:Math.random()*H*.3,l:240+Math.random()*200};draw(t)}requestAnimationFrame(loop)};requestAnimationFrame(loop)})();
+
+/* ---------- what's on (src/stream/sched-data.js, the same schedule as the stream) ---------- */
+function schedDraw(){const t=+NOW(),et=o=>new Date(o.at).toLocaleString('en-US',{timeZone:'America/New_York',weekday:'long',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).replace(':00','').replace(/, [^,]*$/,m=>/meteors: peak/.test(o.t)?', all night':m);
+  $('sdH').textContent='On the stream today, '+new Date(t).toLocaleDateString('en-US',{timeZone:'America/New_York',weekday:'long',month:'long',day:'numeric'});
+  $('sdL').replaceChildren(...schedDay(t).map(x=>{const li=el('li',x.on?'on':x.past?'past':''),d=el('div'),b=el('b',null,x.i+' '+x.t);if(x.on)b.append(el('i',null,'On now'));d.append(b,el('small',null,x.s));li.append(el('time',null,x.when),d);return li}));
+  $('sdS').replaceChildren(...schedSoon(t,14).slice(0,5).map(x=>{const li=el('li');li.append(el('time',null,x.on?'On now':et(x)),el('b',null,x.i+' '+x.t),el('small',null,x.s));return li}));
+  if(!$('sdS').children.length){const li=el('li');li.append(el('b',null,'☄️ Meteor Watch every night'),el('small',null,'From dark until 5 AM Eastern'));$('sdS').append(li)}}
+schedDraw();setInterval(schedDraw,60000);
 
 /* ---------- Greg and Sam talk ---------- */
 const CLEAN=l=>!/chat|scan the code|type |leaderboard|stream!|sneak off/i.test(l),ISMS=SAM_ISMS.filter(l=>xmas||!/Sam-ta|Santa|Christmas/.test(l)),JOKES=CAM_JOKES.filter(j=>xmas||!/Sam-ta|Santa|sleigh|Rudolph|nice list|Christmas/.test(j[1]));
