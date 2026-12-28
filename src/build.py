@@ -28,3 +28,18 @@ h = h.replace('/*__APP__*/', (S / 'app.js').read_text())
 assert '__' not in re.sub(r'<script>.*?</script>', '', h, flags=re.S), 'a placeholder was not filled'
 (S.parent / 'index.html').write_text(h)
 print('index.html', len(h) // 1024, 'KB')
+
+# Pages that carry the home page's menu bar: its markup and CSS are copied in from page.html, so the menu is changed in one place.
+src = (S / 'page.html').read_text()
+bar = src[src.index('<header class="bar">'):src.index('</header>') + 9]
+css = src[src.index('/* top bar */'):src.index('/* the drive-in */')].strip()
+for page in ('weather',):
+    f = S.parent / page / 'index.html'
+    b = bar.replace('href="#top"', 'href="../"').replace('href="#', 'href="../#').replace('src="img/', 'src="../img/')
+    b = re.sub(r'href="([a-z]+/)"', r'href="../\1"', b)
+    b, n = re.subn(rf'(?: class="opt")? href="\.\./{page}/"', ' href="./" aria-current="page"', b)
+    assert n == 1, f'{page} is not in the menu'
+    t = f.read_text()
+    t = re.sub(r'<!--BAR-->.*?<!--/BAR-->', lambda m: f'<!--BAR-->{b}<!--/BAR-->', t, flags=re.S)
+    t = re.sub(r'/\*BAR\*/.*?/\*/BAR\*/', lambda m: f'/*BAR*/{css}/*/BAR*/', t, flags=re.S)
+    f.write_text(t)
