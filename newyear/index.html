@@ -40,13 +40,14 @@ footer{color:var(--dim);border-top:1px solid var(--line);padding:26px 0 40px;fon
 .zs{list-style:none;padding:0;margin-top:18px;display:grid;gap:0 34px}@media(min-width:820px){.zs{grid-template-columns:1fr 1fr}}.zs li{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:11px 0}.zs small{display:block;color:var(--dim);font-size:14px}.zs time{white-space:nowrap;color:var(--dim)}.zs .on b{color:var(--gold)}.zs .on time{color:var(--gold)}.zs .nx b,.zs .nx time{color:var(--teal);font-weight:800}
 /*BAR*//* top bar */
 .bar{position:sticky;top:0;z-index:30;background:rgba(7,12,29,.94);border-bottom:2px solid #1a2850}
-.bar .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.bar .wrap{display:flex;align-items:center;gap:12px;height:60px}
 .logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:400 21px/1 Anton,sans-serif;text-transform:uppercase;white-space:nowrap;flex:none}
 .logo img{width:40px;height:40px;border-radius:50%}
-.bar nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
-.bar nav a{color:var(--dim);text-decoration:none;font-weight:600;font-size:15px;padding:12px 11px;white-space:nowrap}
+.bar nav{display:flex;gap:0;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.bar nav a{color:var(--dim);text-decoration:none;font-weight:600;font-size:15px;padding:12px 7px;white-space:nowrap}
 .bar nav a:hover{color:var(--ink)}
 .bar .btn{padding:8px 14px;min-height:40px;font-size:15px;white-space:nowrap}
+@media(max-width:1340px){.logo span{display:none}}@media(max-width:1180px){.bar nav a{padding:12px 5px}}
 .bar .wrap{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
 .bar .btn{display:inline-flex;flex-direction:row;align-items:center;justify-content:center;margin:0;font:800 15px/1.2 Outfit,sans-serif;border:2px solid var(--red);border-radius:14px;background:var(--red);color:#fff;text-decoration:none}.bar .btn:hover{background:#f2666a;border-color:#f2666a}
 .bar nav a[aria-current]{color:var(--ink);box-shadow:inset 0 -3px var(--teal)}
@@ -57,7 +58,7 @@ footer{color:var(--dim);border-top:1px solid var(--line);padding:26px 0 40px;fon
 <body>
 <!--BAR--><header class="bar"><div class="wrap">
  <a class="logo" href="../"><img src="../img/avatar.png" alt="" width="40" height="40"><span>Our Night Sky</span></a>
- <nav aria-label="Sections"><a href="../#schedule">Schedule</a><a href="../#play">Play</a><a href="../#shorts">Shorts</a><a href="../#movies">Movies</a><a href="../#tonight">Tonight</a><a href="../hunt/">Sky Hunt</a><a href="../#photos">Photos</a><a href="../satellites/">Satellites</a><a href="../comets/">Comets tonight</a><a href="../weather/">Space weather</a></nav>
+ <nav aria-label="Sections"><a href="../#schedule">Schedule</a><a href="../#play">Play</a><a href="../#shorts">Shorts</a><a href="../#movies">Movies</a><a href="../#tonight">Tonight</a><a href="../hunt/">Sky Hunt</a><a href="../satellites/">Satellites</a><a href="../comets/">Comets tonight</a><a href="../weather/">Space weather</a><a href="https://www.ournightsky.us/">Devotionals</a><a href="https://www.ournightsky.us/podcast">Podcast</a></nav>
  <a class="btn yt" href="https://www.youtube.com/@OurNightSkyUs?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
 </div></header><script>(()=>{const n=document.querySelector('.bar nav'),c=n.querySelector('[aria-current]');if(c)n.scrollLeft=c.offsetLeft-n.offsetLeft-40})()</script><!--/BAR-->
 <canvas id="fw" aria-hidden="true"></canvas>

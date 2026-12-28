@@ -11,6 +11,10 @@ Greg & Sam's drive-in: the home page for the Our Night Sky YouTube channel.
 ## One menu on every page
 Weather, satellites, comets, hunt, classroom, stickers, newyear and app carry the home page's menu bar. `src/build.py` copies it from `src/page.html` between the BAR markers in each page, so change the menu only in `src/page.html` and rebuild. New page: add both pairs of markers and its name to the list in `build.py`. `/play/` has none on purpose (phone page for the stream's QR code).
 
+## Two sites, one brand (Greg, 2026-12-28)
+- **www.ournightsky.us (Substack) = devotionals, posts and the podcast. live.ournightsky.us = the stream, games, Shorts and sky tools.** Each menu links to the other: here "Devotionals" and "Podcast" (end of the bar); there "Watch Live" and "Tonight's Sky" (`#tonight`), and the home page cards lead to `/` and `/#shorts`. Never rename those two anchors. Substack's background is this site's `--ground` (0a1224), accent `--teal`: change them together.
+- "Photos" left the menu to make room; the section is still on the home page.
+
 ## Shared with the stream
 `src/stream/` holds copies from OurNightSky_IMAGES, branch `live-stream`: characters, lines and `games-data.js` (Sam's visit clock).
 When those change there, run `python3 src/build.py --sync <path to that checkout>`. If `games-data.js` is out of date, Sam shows up here at the wrong time.
