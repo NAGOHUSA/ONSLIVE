@@ -52,3 +52,8 @@ Test: `?now=2026-12-20T23:00:00Z`, `?sat=hubble`.
 ## What's on (2026-12-27)
 - Home page section `#schedule`: `src/stream/sched-data.js`, the same schedule as the stream's `sched` screen (edit it in the stream repo, then `python3 src/build.py --sync`). Quiz nights show only when `games-data.js` has questions for that date.
 - `data/channel-schedule.json` is the iPhone app's copy: change it together with `sched-data.js`.
+
+## Sky Hunt dashboard (2026-12-28)
+- `/hunt/` (hand-written `hunt/index.html` + `hunt.js`, not generated): the public front page for comets.ournightsky.us. What to check next, every detection sorted, the three searches with live pictures, reports filed, and links to the rest of Our Night Sky.
+- Nothing is stored here. It reads `data/public/stream.json` and `data/public/planets.json` from comets.ournightsky.us, written on every scan by `scripts/public_summary.py` and `scripts/next_steps.py` in ONS_SOHOHUNTER. Wording of the work list is edited there; hand-found work is in its `config/open_items.json`.
+- An unconfirmed lead never shows its time, position or id here. Details are behind the free sign-in.
