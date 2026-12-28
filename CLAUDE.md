@@ -64,3 +64,7 @@ Test: `?now=2026-12-20T23:00:00Z`, `?sat=hubble`.
 - When Greg's Dec 15 comet is confirmed or rejected, update the wording in `hunt/index.html` and `#hunt` in `src/page.html`.
 - Google blocks sign-in inside app web views, so `hunt.js` shows a "open in Safari or Chrome" line there.
 - Never remove or rename a page address or a `data/` file: the iPhone and Android apps, the stream's QR codes and old video descriptions use them.
+
+## Refresh timer (2026-12-28)
+- `.github/workflows/timer.yml` keeps the data on time, because GitHub's own scheduler ran hours late: videos every 30 minutes, app check every 2 hours, comets daily, satellites at most twice a day (CelesTrak). It restarts itself; its cron line revives the chain if it breaks.
+- ONS_SOHOHUNTER's timer checks the age of `videos.json`, `comets-now.json`, `sats.json` and the comet brightness notes every hour (`scripts/freshness.py` there) and sends Greg a phone alert when one is stale.
