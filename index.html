@@ -46,6 +46,7 @@ section{padding:clamp(52px,7vw,92px) 0}
 .bar .wrap{display:flex;align-items:center;gap:12px;height:60px}
 .logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:400 21px/1 Anton,sans-serif;text-transform:uppercase;white-space:nowrap;flex:none}
 .logo img{width:40px;height:40px;border-radius:50%}
+.logo span img{width:auto;height:27px;border-radius:0}
 .bar nav{display:flex;gap:0;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 .bar nav a{color:var(--dim);text-decoration:none;font-weight:600;font-size:15px;padding:12px 7px;white-space:nowrap}
 .bar nav a:hover{color:var(--ink)}
@@ -59,7 +60,7 @@ section{padding:clamp(52px,7vw,92px) 0}
 .garland i{position:absolute;width:9px;height:13px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;animation:tw 2.4s ease-in-out infinite}@keyframes tw{50%{opacity:.35}}
 .show{position:relative;z-index:2;display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,var(--scr)) minmax(120px,1fr);grid-template-areas:". title ." "greg screen sam" "greg mid sam";column-gap:22px;align-items:end;max-width:1460px;margin:0 auto;padding:0 var(--pad);--scr:min(900px,max(440px,calc((100svh - 436px)*1.7778)))}
 .ttl{grid-area:title;text-align:center;margin-bottom:14px}
-.ttl h1{font-size:clamp(40px,5.4vw,66px);text-shadow:0 4px 0 #060a18}
+.ttl h1 img{width:clamp(250px,30vw,370px);height:auto;margin:0 auto 10px;filter:drop-shadow(0 3px 0 #060a18)}
 .live{display:inline-flex;align-items:center;gap:9px;background:var(--teal);color:#06231d;font-weight:800;font-size:17px;line-height:1.2;border-radius:99px;padding:7px 18px;margin-top:8px}
 .live i{width:11px;height:11px;border-radius:50%;background:#d1242b;animation:tw 1.6s infinite}
 .screen{grid-area:screen;position:relative;border:8px solid #dfe6f2;border-radius:8px;background:#000;box-shadow:0 0 70px rgba(150,190,255,.34)}
@@ -207,7 +208,7 @@ body.hat-ny .shat-ny,body.hat-val .shat-val,body.hat-pat .shat-pat,body.hat-jul4
 </head>
 <body>
 <header class="bar"><div class="wrap">
- <a class="logo" href="#top"><img src="img/avatar.png" alt="" width="40" height="40"><span>Our Night Sky</span></a>
+ <a class="logo" href="#top" aria-label="Our Night Sky"><img src="img/avatar.png" alt="" width="40" height="40"><span><img src="img/name.png" alt="Our Night Sky" width="800" height="161"></span></a>
  <nav aria-label="Sections"><a href="#schedule">Schedule</a><a href="#play">Play</a><a href="#shorts">Shorts</a><a href="#movies">Movies</a><a href="#tonight">Tonight</a><a href="hunt/">Sky Hunt</a><a href="satellites/">Satellites</a><a href="comets/">Comets tonight</a><a href="weather/">Space weather</a><a href="https://www.ournightsky.us/">Devotionals</a><a href="https://www.ournightsky.us/podcast">Podcast</a></nav>
  <a class="btn yt" href="https://www.youtube.com/@OurNightSkyUs?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
 </div></header>
@@ -216,7 +217,7 @@ body.hat-ny .shat-ny,body.hat-val .shat-val,body.hat-pat .shat-pat,body.hat-jul4
 <div class="drive">
  <canvas id="stars" aria-hidden="true"></canvas><div class="garland" id="garland" aria-hidden="true"></div>
  <div class="show" id="show">
-  <div class="ttl"><h1>Our Night Sky</h1><div class="live"><i></i>LIVE 24/7 with Greg &amp; Sam</div></div>
+  <div class="ttl"><h1><img src="img/name.png" alt="Our Night Sky" width="800" height="161"></h1><div class="live"><i></i>LIVE 24/7 with Greg &amp; Sam</div></div>
   <button class="star" id="greg" aria-label="Greg. Tap for a joke or a space fact"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 540" width="440" height="540">
 <defs>
  <linearGradient id="g_sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d2b4"/><stop offset="1" stop-color="#eab995"/></linearGradient>

@@ -39,6 +39,7 @@ footer{color:var(--dim);border-top:1px solid var(--line);padding:26px 0 40px;fon
 .bar .wrap{display:flex;align-items:center;gap:12px;height:60px}
 .logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:400 21px/1 Anton,sans-serif;text-transform:uppercase;white-space:nowrap;flex:none}
 .logo img{width:40px;height:40px;border-radius:50%}
+.logo span img{width:auto;height:27px;border-radius:0}
 .bar nav{display:flex;gap:0;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 .bar nav a{color:var(--dim);text-decoration:none;font-weight:600;font-size:15px;padding:12px 7px;white-space:nowrap}
 .bar nav a:hover{color:var(--ink)}
@@ -53,7 +54,7 @@ footer{color:var(--dim);border-top:1px solid var(--line);padding:26px 0 40px;fon
 </head>
 <body>
 <!--BAR--><header class="bar"><div class="wrap">
- <a class="logo" href="../"><img src="../img/avatar.png" alt="" width="40" height="40"><span>Our Night Sky</span></a>
+ <a class="logo" href="../" aria-label="Our Night Sky"><img src="../img/avatar.png" alt="" width="40" height="40"><span><img src="../img/name.png" alt="Our Night Sky" width="800" height="161"></span></a>
  <nav aria-label="Sections"><a href="../#schedule">Schedule</a><a href="../#play">Play</a><a href="../#shorts">Shorts</a><a href="../#movies">Movies</a><a href="../#tonight">Tonight</a><a href="../hunt/">Sky Hunt</a><a href="../satellites/">Satellites</a><a href="../comets/">Comets tonight</a><a href="../weather/">Space weather</a><a href="https://www.ournightsky.us/">Devotionals</a><a href="https://www.ournightsky.us/podcast">Podcast</a></nav>
  <a class="btn yt" href="https://www.youtube.com/@OurNightSkyUs?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
 </div></header><script>(()=>{const n=document.querySelector('.bar nav'),c=n.querySelector('[aria-current]');if(c)n.scrollLeft=c.offsetLeft-n.offsetLeft-40})()</script><!--/BAR-->

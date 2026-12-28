@@ -13,6 +13,7 @@ Weather, satellites, comets, hunt, classroom, stickers, newyear and app carry th
 
 ## Two sites, one brand (Greg, 2026-12-28)
 - **www.ournightsky.us (Substack) = devotionals, posts and the podcast. live.ournightsky.us = the stream, games, Shorts and sky tools.** Each menu links to the other: here "Devotionals" and "Podcast" (end of the bar); there "Watch Live" and "Tonight's Sky" (`#tonight`), and the home page cards lead to `/` and `/#shorts`. Never rename those two anchors. Substack's background is this site's `--ground` (0a1224), accent `--teal`: change them together.
+- **The name is a picture** (`img/name.png`, white with teal SKY, Greg 2026-12-28): Avallon Caps lettering made in Canva (design DAHfCLs9n5w). Use the picture in the bar, the big title and share pictures; never add the font file here (paid font). Headlines stay in Anton.
 - "Photos" left the menu to make room; the section is still on the home page.
 
 ## Shared with the stream
