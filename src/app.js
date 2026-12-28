@@ -41,7 +41,7 @@ function schedDraw(){const t=+NOW(),et=o=>new Date(o.at).toLocaleString('en-US',
   $('sdH').textContent='On the stream today, '+new Date(t).toLocaleDateString('en-US',{timeZone:'America/New_York',weekday:'long',month:'long',day:'numeric'});
   $('sdL').replaceChildren(...schedDay(t).map(x=>{const li=el('li',x.on?'on':x.past?'past':''),d=el('div'),b=el('b',null,x.i+' '+x.t);if(x.on)b.append(el('i',null,'On now'));d.append(b,el('small',null,x.s));li.append(el('time',null,x.when),d);return li}));
   $('sdS').replaceChildren(...schedSoon(t,14).slice(0,5).map(x=>{const li=el('li');li.append(el('time',null,x.on?'On now':et(x)),el('b',null,x.i+' '+x.t),el('small',null,x.s));return li}));
-  if(!$('sdS').children.length){const li=el('li');li.append(el('b',null,'☄️ Meteor Watch every night'),el('small',null,'From dark until 5 AM Eastern'));$('sdS').append(li)}}
+  if(!$('sdS').children.length){const li=el('li');li.append(el('b',null,'☄️ Meteor Watch on clear nights'),el('small',null,'From dark until 5 AM Eastern'));$('sdS').append(li)}}
 schedDraw();setInterval(schedDraw,60000);
 
 /* ---------- Greg and Sam talk ---------- */
