@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sky Hunt dashboard | Our Night Sky</title>
-<meta name="description" content="Every detection from Our Night Sky's search for new comets, asteroids and planets on one page: what was found, what was ruled out, and what needs checking next. Free, no sign-up.">
+<title>Comet &amp; Planet Hunt | Our Night Sky</title>
+<meta name="description" content="Help look for comets, asteroids and planets nobody has reported yet. See how the hunt works, real examples and today's possible finds. Free with a Google sign-in.">
 <meta name="theme-color" content="#070c1d">
 <link rel="canonical" href="https://live.ournightsky.us/hunt/">
 <link rel="icon" href="../img/avatar.png">
 <link rel="apple-touch-icon" href="../img/avatar.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Sky Hunt: comets, asteroids and planets">
-<meta property="og:description" content="What our search found, what it ruled out, and what needs checking next. Updated around the clock.">
+<meta property="og:title" content="The Comet &amp; Planet Hunt">
+<meta property="og:description" content="How the hunt works, real examples and today's possible finds from Our Night Sky.">
 <meta property="og:url" content="https://live.ournightsky.us/hunt/">
 <meta property="og:image" content="https://live.ournightsky.us/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,94 +22,80 @@
 :root{--sky0:#070c1d;--sky1:#101d47;--ground:#0a1224;--panel:#111c3a;--line:#2a3d6f;--ink:#eef3fb;--dim:#a9b7d1;--teal:#7fe3d0;--gold:#ffd27f;--red:#e5484d;--r:20px;--pad:clamp(16px,4vw,56px)}
 *{box-sizing:border-box;margin:0}[hidden]{display:none!important}
 html{background:var(--ground);scroll-behavior:smooth}
-body{color:var(--ink);font:400 17px/1.5 Outfit,system-ui,sans-serif;overflow-x:hidden;background:radial-gradient(ellipse 120% 900px at 50% 0,var(--sky1),var(--sky0) 60%,var(--ground)) no-repeat,var(--ground)}
-img,svg,canvas{display:block;max-width:100%}
-a{color:var(--teal)}
+body{color:var(--ink);font:400 17px/1.55 Outfit,system-ui,sans-serif;overflow-x:hidden;background:radial-gradient(ellipse 120% 900px at 50% 0,var(--sky1),var(--sky0) 60%,var(--ground)) no-repeat,var(--ground)}
+img,svg,canvas{display:block;max-width:100%}a{color:var(--teal)}
 h1,h2{font:400 1rem/1.04 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.015em;text-wrap:balance}
-h1{font-size:clamp(40px,6vw,64px)}h2{font-size:clamp(28px,3.8vw,42px);margin-bottom:8px}
-h3{font:800 20px/1.25 Outfit,sans-serif}
-.wrap{max-width:1180px;margin:auto;padding:0 var(--pad)}
-section{padding:clamp(26px,4vw,46px) 0}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;font-weight:800}
-.top a{text-decoration:none;color:var(--ink)}.top span{color:var(--red);font-size:13px;margin-left:8px}
-.btn{display:inline-block;font:800 16px/1.1 Outfit;padding:14px 20px;border-radius:14px;text-decoration:none;border:2px solid var(--teal);color:var(--teal);background:none;cursor:pointer}
-.top .btn{padding:12px 16px;font-size:15px;color:var(--teal);white-space:nowrap}
-.btn:hover{background:#173a35}:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
-.lead{font-size:clamp(17px,2vw,20px);color:var(--dim);max-width:64ch;margin-top:12px}
-#sum{margin-top:18px;font:800 clamp(19px,2.4vw,24px)/1.35 Outfit;color:var(--teal);max-width:56ch;text-wrap:balance}
-.age{color:var(--dim);font-size:15px;margin-top:8px}.late{color:var(--gold);font-weight:600}
-
-.lanes{display:grid;gap:18px;margin-top:20px}@media(min-width:900px){.lanes{grid-template-columns:1.15fr 1fr 1fr}}
-.lane{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;min-width:0}
-.lane.you{border-color:var(--gold)}
-.lane h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.lane h3 b{font:400 34px/1 Anton;font-variant-numeric:tabular-nums}.lane.you h3 b{color:var(--gold)}
-.step{padding:14px 0;border-top:1px solid var(--line);margin-top:12px}.step+.step{margin-top:0}
-.step small{color:var(--dim);font-size:14px}.step h4{font:800 17px/1.3 Outfit}.step p{font-size:16px;margin-top:4px}.step .why{color:var(--dim)}
-
-.tw{margin-top:18px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th{font:600 15px/1.25 Outfit;color:var(--dim);text-align:right;padding:10px 12px;vertical-align:bottom}td{text-align:right;padding:14px 12px;border-top:1px solid var(--line);font-size:19px}
-th:first-child,td:first-child{text-align:left;padding-left:0}td:first-child b{display:block;font-weight:800;font-size:18px}td:first-child small{color:var(--dim);font-size:14px;line-height:1.3;display:block}
-td.z{color:#7f8fb0}td.hot{color:var(--gold);font-weight:800}
-@media(max-width:700px){thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}table,tbody{display:block}tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;border-top:1px solid var(--line);padding:14px 0}td{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border:0;padding:3px 0}td:first-child{display:block;grid-column:1/-1;padding-bottom:6px}td[data-l]::before{content:attr(data-l);font-size:14px;color:var(--dim);font-weight:400;text-align:left}}
-
-.prog{display:grid;gap:20px;margin-top:20px}@media(min-width:900px){.prog{grid-template-columns:repeat(3,1fr)}}
-.p{display:flex;flex-direction:column;gap:12px;min-width:0}.p>p{color:var(--dim);font-size:16px}
-.pic{aspect-ratio:1/1;background:#050a18;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;position:relative;display:grid;place-items:center}
-@media(max-width:899px){.pic{max-width:460px;width:100%}}
-.pic canvas{width:100%;height:100%;object-fit:contain}.pic svg{width:100%;height:100%}
-.cap{font-size:14px!important;min-height:1.4em}
-.rows{list-style:none;padding:0;font-size:16px}.rows li{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-top:1px solid var(--line)}.rows span:last-child{color:var(--dim);text-align:right}
-.p .btn{align-self:flex-start;margin-top:auto}
-
-.rep{display:grid;gap:20px;margin-top:18px;align-items:center}@media(min-width:640px){.rep{grid-template-columns:190px 1fr}}
-.rep img{width:190px;height:190px;border-radius:14px;border:1px solid var(--line)}.rep p{color:var(--dim);margin-top:6px}
-.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:0 32px;margin-top:14px}.links a{display:block;padding:15px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:800;font-size:18px}.links a:hover{color:var(--teal)}.links span{display:block;font-weight:400;font-size:15px;color:var(--dim)}
-footer{padding:30px 0 50px;color:var(--dim);font-size:14px;border-top:1px solid var(--line);margin-top:20px}
+h1{font-size:clamp(44px,6.4vw,76px)}h2{font-size:clamp(30px,4vw,46px)}h3{font:800 20px/1.25 Outfit,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:0 var(--pad)}section{padding:clamp(34px,5vw,62px) 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:400 21px/1 Anton,sans-serif;text-transform:uppercase}.logo img{width:40px;height:40px;border-radius:50%}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:800 16px/1.2 Outfit;padding:13px 20px;min-height:48px;border-radius:14px;text-decoration:none;border:2px solid var(--line);color:var(--ink);background:#1b2b58}
+.btn:hover{border-color:var(--teal)}.go{background:var(--teal);border-color:var(--teal);color:#06231d}.go:hover{background:#a3f0e1}:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--dim);max-width:62ch;margin-top:12px}.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.note{color:var(--dim);font-size:15px;margin-top:12px;max-width:56ch}
+.warn{color:var(--gold);font-weight:600}
+.pic{aspect-ratio:1/1;background:#050a18;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;position:relative}.pic>*{width:100%;height:100%;object-fit:contain}
+.cap{font-size:14px;color:var(--dim);margin-top:10px}
+.hero{display:grid;gap:28px clamp(28px,5vw,64px);align-items:center}@media(min-width:860px){.hero{grid-template-columns:1.25fr 1fr}}
+.how{display:grid;gap:22px 36px;margin-top:22px;padding:0;list-style:none}.how p,.ex p{color:var(--dim);margin-top:6px}.how li{border-top:2px solid var(--line);padding-top:16px}
+.ex{display:grid;gap:30px 24px;margin-top:22px}.ex .pic{margin-bottom:14px}
+@media(min-width:860px){.how,.ex{grid-template-columns:repeat(3,1fr)}}@media(max-width:859px){.ex .pic,.hero .pic{max-width:460px}}
+.finds{display:grid;gap:18px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr))}
+.find:only-child{max-width:560px}.find{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;grid-template-columns:148px 1fr;gap:18px;align-items:start}.find .pic{border-radius:12px}.find p{color:var(--dim);font-size:16px;margin-top:6px}.find .cap{font-size:13px;margin-top:6px;min-height:2.9em}.find b{color:var(--gold)}
+@media(max-width:440px){.find{grid-template-columns:104px 1fr;gap:14px;padding:14px}}
+.tools{margin-top:18px}.tools a{display:grid;gap:2px 24px;padding:18px 0;border-top:2px solid var(--line);color:var(--ink);text-decoration:none}.tools b{font-size:19px}.tools a:hover b{color:var(--teal)}.tools span{color:var(--dim)}@media(min-width:760px){.tools a{grid-template-columns:280px 1fr}}
+footer{padding:26px 0 50px;color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div class="top"><a href="../">Our Night Sky <span>● LIVE</span></a><a class="btn" href="https://comets.ournightsky.us/detections">Open Comet Hunter</a></div>
+<header class="top"><a class="logo" href="../"><img src="../img/avatar.png" alt="" width="40" height="40">Our Night Sky</a><a class="btn" href="../">Live stream</a></header>
 <main>
-<section style="padding-top:14px">
-  <h1>Sky Hunt dashboard</h1>
-  <p class="lead">Greg's software searches NASA, NOAA and sky-survey data for comets, asteroids and planets nobody has reported. This is everything it found and what happens next.</p>
-  <p id="sum" role="status">Loading the latest results…</p>
-  <p class="age" id="age"></p>
+<section class="hero" style="padding-top:14px">
+  <div><h1>The Comet &amp; Planet Hunt</h1>
+   <p class="lead">New comets show up in spacecraft pictures all the time, and ordinary people find most of the ones near the Sun. Our software searches those pictures day and night. You can help check what it finds.</p>
+   <div class="cta"><a class="btn go" href="https://comets.ournightsky.us/">Sign in free with Google</a><a class="btn" href="#examples">See examples</a></div>
+   <p class="note warn" id="inapp" hidden>Google doesn't allow sign-in inside other apps. Open live.ournightsky.us/hunt in Safari or Chrome to sign in.</p>
+   <p class="note">Already signed in? The same button takes you straight in. We keep your name, email and Google account ID, never your password. <a href="https://comets.ournightsky.us/privacy">Privacy</a></p></div>
+  <div><div class="pic" id="hero"><img src="img/soho.webp" width="720" height="720" alt="A picture from the SOHO spacecraft. A disk blocks the Sun, and small blue circles mark the path of a possible comet"></div><p class="cap" id="heroC">The Sun's surroundings, from the SOHO spacecraft. The disk in the middle blocks the Sun.</p></div>
 </section>
 
-<section id="next" style="padding-top:0"><h2>What to check next</h2><div class="lanes" id="lanes"></div></section>
-
-<section id="all"><h2>Every detection, sorted</h2>
-  <p class="lead">Most things that look like a discovery are noise, or something already known.</p>
-  <div class="tw"><table><thead><tr><th>Search</th><th>Detections</th><th>Ruled out</th><th>Already known</th><th>Waiting for proof</th><th>Needs a person</th></tr></thead><tbody id="tb"></tbody></table></div>
+<section id="how"><h2>How it works</h2>
+ <ol class="how">
+  <li><h3>The software searches</h3><p>It goes through new pictures from four Sun-watching cameras, old sky-survey pictures, and the light of thousands of stars.</p></li>
+  <li><h3>People check</h3><p>Most of what it flags is noise or something already known. A person flips through the pictures to see if the dot is really there.</p></li>
+  <li><h3>Experts decide</h3><p>Good comet finds go to the Sungrazer Project, which confirms new comets. Until then, a find is only a possible find.</p></li>
+ </ol>
 </section>
 
-<section id="searches"><h2>The three searches</h2>
-  <div class="prog">
-    <div class="p" id="pC"><h3>Comets near the Sun</h3><div class="pic"><canvas id="cv1" role="img" aria-label="The newest pictures from a Sun-watching camera, played in a loop"></canvas></div><p class="cap" id="cap1"></p><ul class="rows" id="cams"></ul><p id="why"></p><a class="btn" href="https://comets.ournightsky.us/detections">See every comet detection</a></div>
-    <div class="p" id="pD"><h3>Moving objects in deep sky</h3><div class="pic"><canvas id="cv2" role="img" aria-label="A known asteroid moving between survey pictures"></canvas></div><p class="cap" id="cap2"></p><ul class="rows" id="deep"></ul><a class="btn" href="https://comets.ournightsky.us/deepsky">Open the Deep Sky Hunter</a></div>
-    <div class="p" id="pP"><h3>Planets around other stars</h3><div class="pic" id="curve"></div><p class="cap" id="cap3"></p><ul class="rows" id="plan"></ul><a class="btn" href="https://comets.ournightsky.us/planets">Open the Planet Hunter</a></div>
-  </div>
-  <p class="age" style="margin-top:18px">Exact times and positions are on comets.ournightsky.us. It's free with a Google sign-in.</p>
+<section id="examples"><h2>What a find looks like</h2>
+ <div class="ex">
+  <div><div class="pic"><img src="img/comet-path.webp" width="560" height="560" loading="lazy" alt="Part of a SOHO picture with nine small circles in a line, the path of a possible comet"></div><h3>A comet near the Sun</h3><p>A faint dot that moves in a line, picture after picture. Greg spotted this one on December 15, 2026, and it's waiting for confirmation.</p></div>
+  <div><div class="pic"><canvas id="ast" width="121" height="121" role="img" aria-label="An asteroid moving between five pictures, marked with a circle"></canvas></div><h3>An asteroid far from the Sun</h3><p>The stars stay put and one dot moves. This is a known asteroid, 157159 (2004 PU30), that our software found again without help.</p></div>
+  <div><div class="pic"><svg viewBox="0 0 360 360" role="img" aria-label="The light of the star WASP-64 dips by 1.7 percent while its planet passes in front"><text x="30" y="44" fill="#eef3fb" font-size="17" font-weight="800">WASP-64 b</text><text x="30" y="64" fill="#a9b7d1" font-size="14">Starlight, down 1.7% at the deepest</text><polyline fill="none" stroke="#7fe3d0" stroke-width="2.5" stroke-linejoin="round" points="30.0,98.2 35.0,95.7 40.0,95.7 45.0,111.1 50.0,106.8 55.0,105.3 60.0,105.3 65.0,104.0 70.0,99.5 75.0,99.1 80.0,104.8 85.0,110.2 90.0,101.9 95.0,100.0 100.0,95.2 105.0,100.2 110.0,92.6 115.0,103.2 120.0,104.6 125.0,110.5 130.0,112.0 135.0,106.4 140.0,101.2 145.0,101.0 150.0,98.1 155.0,144.6 160.0,224.9 165.0,265.8 170.0,271.8 175.0,273.6 180.0,276.5 185.0,280.0 190.0,269.1 195.0,249.2 200.0,231.4 205.0,144.5 210.0,114.5 215.0,101.3 220.0,105.9 225.0,90.0 230.0,98.2 235.0,105.1 240.0,107.6 245.0,102.4 250.0,103.3 255.0,94.6 260.0,106.8 265.0,104.2 270.0,100.0 275.0,99.7 280.0,98.4 285.0,98.2 290.0,108.2 295.0,104.7 300.0,105.9 305.0,101.1 310.0,99.5 315.0,106.7 320.0,97.6 325.0,105.2 330.0,105.5"/><line x1="30" x2="330" y1="308" y2="308" stroke="#2a3d6f"/><text x="30" y="330" fill="#a9b7d1" font-size="14">6 hours before</text><text x="330" y="330" fill="#a9b7d1" font-size="14" text-anchor="end">6 hours after</text></svg></div><h3>A planet around another star</h3><p>The star gets a little dimmer each time its planet passes in front. This planet was already known, and our software found it again.</p></div>
+ </div>
 </section>
 
-<section id="filed" hidden><h2>Reported by Greg</h2><div id="reps"></div></section>
+<section id="finds"><h2>Possible finds right now</h2>
+ <p class="lead" id="sum">These still need checking or confirming. Most possible finds turn out to be nothing.</p>
+ <div class="finds" id="list">
+  <div class="find" id="filed"><div><div class="pic"><img src="img/comet-sum.webp" width="340" height="340" loading="lazy" alt="Nine pictures added together, with a faint dot in the middle"></div><p class="cap">9 pictures added together</p></div><div><h3>Possible Kreutz comet</h3><p><b id="fS">Reported, waiting for confirmation.</b> Greg spotted it in SOHO pictures from December 15, 2026.</p><p><a href="https://sungrazer.nrl.navy.mil/report/reportgh20261225231618">Official report</a></p></div></div>
+ </div>
+ <p class="note" id="nums"></p>
+</section>
 
-<section id="more"><h2>More from Our Night Sky</h2><div class="links">
-  <a href="https://www.youtube.com/@ournightskyus/live">Live stream<span>Greg &amp; Sam, 24 hours a day</span></a>
-  <a href="../comets/">Comets you can see<span id="lComets">With a sky map for tonight</span></a>
-  <a href="../weather/">Space weather<span>The Sun, solar wind and aurora chances</span></a>
-  <a href="../satellites/">Satellite tracker<span>When the space station passes your town</span></a>
-  <a href="../#movies">Videos and Shorts<span id="lVid">Every video from the channel</span></a>
-  <a href="../#play">Play along<span>Sky trivia and Spot Sam</span></a>
-  <a href="../classroom/">Classroom Sky Crew<span>For teachers and homeschool families</span></a>
-  <a href="../app/">The app<span>Live stream, games and daily devotional</span></a>
-  <a href="https://ournightsky.us/subscribe">Newsletter<span>Devotionals and astrophotography by email</span></a>
-</div></section>
+<section id="inside"><h2>What you get when you sign in</h2>
+ <div class="tools">
+  <a href="https://comets.ournightsky.us/"><b>Comet Hunter</b><span>Flip through the newest pictures from four cameras, measure a dot, and fill in a Sungrazer report.</span></a>
+  <a href="https://comets.ournightsky.us/detections"><b>What to check next</b><span>Every possible find in one list, with exact times and positions.</span></a>
+  <a href="https://comets.ournightsky.us/deepsky"><b>Deep Sky Hunter</b><span>Moving dots in years of sky-survey pictures.</span></a>
+  <a href="https://comets.ournightsky.us/planets"><b>Planet Hunter</b><span>Dips in starlight from NASA's TESS spacecraft, checked every day.</span></a>
+ </div>
+ <div class="cta"><a class="btn go" href="https://comets.ournightsky.us/">Sign in free with Google</a><a class="btn" href="../">Back to the live stream</a></div>
+ <p class="note">Want a comet you can see for yourself? <a href="../comets/">Comets in the sky tonight</a>, no sign-in needed.</p>
+</section>
 </main>
-<footer>Our Night Sky. Keep looking up! Pictures and data: SOHO/LASCO (ESA &amp; NASA), NOAA CCOR, ZTF, Pan-STARRS, NEOWISE and NASA TESS. A detection is a lead, not a discovery, until official programs confirm it. Site by <a href="https://nagoh.us">Nagoh Creative</a>.</footer>
+<footer>Our Night Sky. Keep looking up! Pictures and data: SOHO/LASCO (ESA &amp; NASA), NOAA, ZTF, Pan-STARRS, NEOWISE and NASA TESS. Site by <a href="https://nagoh.us">Nagoh Creative</a>.</footer>
 </div>
 <script src="hunt.js"></script>
 </body>

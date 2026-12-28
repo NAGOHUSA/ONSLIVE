@@ -53,7 +53,11 @@ Test: `?now=2026-12-20T23:00:00Z`, `?sat=hubble`.
 - Home page section `#schedule`: `src/stream/sched-data.js`, the same schedule as the stream's `sched` screen (edit it in the stream repo, then `python3 src/build.py --sync`). Quiz nights show only when `games-data.js` has questions for that date.
 - `data/channel-schedule.json` is the iPhone app's copy: change it together with `sched-data.js`.
 
-## Sky Hunt dashboard (2026-12-28)
-- `/hunt/` (hand-written `hunt/index.html` + `hunt.js`, not generated): the public front page for comets.ournightsky.us. What to check next, every detection sorted, the three searches with live pictures, reports filed, and links to the rest of Our Night Sky.
-- Nothing is stored here. It reads `data/public/stream.json` and `data/public/planets.json` from comets.ournightsky.us, written on every scan by `scripts/public_summary.py` and `scripts/next_steps.py` in ONS_SOHOHUNTER. Wording of the work list is edited there; hand-found work is in its `config/open_items.json`.
-- An unconfirmed lead never shows its time, position or id here. Details are behind the free sign-in.
+## One link for everything (2026-12-28)
+- Greg's decision: **live.ournightsky.us is the one link to share.** The live stream and its games come first on the home page; the Comet & Planet Hunt is its own section (`#hunt`) and page (`/hunt/`). Don't put comets.ournightsky.us in visitor-facing text; it is only where the sign-in button leads.
+- `/hunt/` (hand-written `hunt/index.html` + `hunt.js`, not generated): public explanation, examples, possible finds, and the free Google sign-in button. The tools and the full work list ("What to check next") are behind the sign-in on comets.ournightsky.us.
+- Examples are files in `hunt/img/`, so the page is complete even when comets.ournightsky.us is down. Live extras come from its `data/public/stream.json` and `planets.json` (written by ONS_SOHOHUNTER).
+- An unconfirmed lead never shows its time, position or id here.
+- When Greg's Dec 15 comet is confirmed or rejected, update the wording in `hunt/index.html` and `#hunt` in `src/page.html`.
+- Google blocks sign-in inside app web views, so `hunt.js` shows a "open in Safari or Chrome" line there.
+- Never remove or rename a page address or a `data/` file: the iPhone and Android apps, the stream's QR codes and old video descriptions use them.

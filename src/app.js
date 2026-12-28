@@ -197,3 +197,6 @@ ACTS.forEach(([k,n])=>{const b=el('button','',n);b.onclick=()=>act(k);$('props')
 function appsOn(d){if(!d||d.android!==true)return;$('andBtn').hidden=false;$('appNew').textContent='New · free on iPhone and Android';const l=$('appLink');if(l){l.href='app/';l.removeAttribute('target');l.innerHTML='Our Night Sky app<span>Free on iPhone and Android</span>'}}
 get('https://raw.githubusercontent.com/NAGOHUSA/ONSLIVE/main/data/apps.json?t='+Math.floor(Date.now()/3e5)).then(appsOn).catch(()=>get('data/apps.json').then(appsOn).catch(()=>{}));
 if(qs.has('appson'))appsOn({android:true});
+
+/* ---------- the comet hunt: one live line; the text on the page stays when the numbers can't load ---------- */
+whenSeen('hunt',()=>get('https://comets.ournightsky.us/data/public/stream.json').then(s=>{const c=s.comets,n=c&&c.leads?c.leads.length:0;if(c&&c.checked)$('huntN').textContent=`${c.checked.toLocaleString('en-US')} comet detections sorted this month. ${n?`${n} possible ${n===1?'comet needs':'comets need'} a closer look right now.`:'Nothing new to check right now, and the search keeps going.'}`}).catch(()=>{}));

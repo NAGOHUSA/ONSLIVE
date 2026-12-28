@@ -197,6 +197,7 @@ body.hat-ny .shat-ny,body.hat-val .shat-val,body.hat-pat .shat-pat,body.hat-jul4
 .appx .wrap{display:grid;gap:30px;align-items:center}@media(min-width:900px){.appx .wrap{grid-template-columns:1fr 1.1fr}}
 .apS{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.apS img{width:100%;height:auto;border-radius:16px;border:1px solid rgba(255,255,255,.12);box-shadow:0 14px 40px rgba(0,0,0,.45)}.apS img:nth-child(2){transform:translateY(-14px)}
 .appx .new{font:800 14px/1 Outfit;letter-spacing:.14em;text-transform:uppercase;color:#7fe3d0;margin-bottom:12px}.appx .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hunt{background:#15265a}.hunt .wrap{display:grid;gap:28px clamp(28px,5vw,64px);align-items:center}@media(min-width:900px){.hunt .wrap{grid-template-columns:minmax(0,420px) 1fr}}.hpic{display:block;border-radius:var(--r);overflow:hidden;border:2px solid var(--line);max-width:460px}.hpic:hover{border-color:var(--teal)}.hpic img{width:100%;height:auto}.hnow{margin-top:16px;font-weight:600;font-size:19px;line-height:1.4;color:var(--teal);max-width:52ch}
 .sched{display:grid;gap:32px}@media(min-width:900px){.sched{grid-template-columns:1.25fr 1fr;gap:48px}}
 .sched h3{margin-bottom:14px}.day{list-style:none;margin:0;padding:0}.day li{display:grid;grid-template-columns:minmax(118px,190px) 1fr;gap:4px 18px;padding:13px 0;border-top:2px solid var(--line)}.day time,.soon time{font-weight:600;color:var(--gold)}.day b,.soon b{display:block;font-weight:800;font-size:18px;line-height:1.3}.day small,.soon small{display:block;font-size:15px;color:var(--dim)}
 @media(max-width:560px){.day li{grid-template-columns:1fr}}
@@ -207,7 +208,7 @@ body.hat-ny .shat-ny,body.hat-val .shat-val,body.hat-pat .shat-pat,body.hat-jul4
 <body>
 <header class="bar"><div class="wrap">
  <a class="logo" href="#top"><img src="img/avatar.png" alt="" width="40" height="40"><span>Our Night Sky</span></a>
- <nav aria-label="Sections"><a href="#schedule">Schedule</a><a href="#play">Play</a><a href="#shorts">Shorts</a><a href="#movies">Movies</a><a href="#tonight">Tonight</a><a class="opt" href="#photos">Photos</a><a class="opt" href="satellites/">Satellites</a><a class="opt" href="comets/">Comets</a><a class="opt" href="hunt/">Sky Hunt</a><a class="opt" href="weather/">Space weather</a></nav>
+ <nav aria-label="Sections"><a href="#schedule">Schedule</a><a href="#play">Play</a><a href="#shorts">Shorts</a><a href="#movies">Movies</a><a href="#tonight">Tonight</a><a href="#hunt">Comet hunt</a><a class="opt" href="#photos">Photos</a><a class="opt" href="satellites/">Satellites</a><a class="opt" href="comets/">Comets</a><a class="opt" href="weather/">Space weather</a></nav>
  <a class="btn yt" href="https://www.youtube.com/@OurNightSkyUs?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
 </div></header>
 
@@ -514,7 +515,15 @@ body.hat-ny .shat-ny,body.hat-val .shat-val,body.hat-pat .shat-pat,body.hat-jul4
 
 <section class="tonight" id="tonight"><div class="wrap sky">
  <div class="verdict"><svg id="moon" viewBox="-50 -50 100 100" role="img" aria-label="Tonight's Moon"></svg><div><h2 id="vT">Tonight</h2><div class="paws" id="paws" aria-hidden="true"></div><p class="lead" id="vP">Sam is sniffing the air…</p></div></div>
- <div><dl class="facts" id="facts"></dl><p style="margin-top:20px"><a href="weather/">Open Mission Control: the full space weather dashboard</a></p><p style="margin-top:12px"><a href="satellites/">Live space station tracker: when does it pass over your town?</a></p><p style="margin-top:12px"><a href="comets/">Comets you can see right now, with sky maps</a></p><p style="margin-top:12px"><a href="hunt/">Sky Hunt dashboard: what our search for new comets, asteroids and planets has found</a></p></div>
+ <div><dl class="facts" id="facts"></dl><p style="margin-top:20px"><a href="weather/">Open Mission Control: the full space weather dashboard</a></p><p style="margin-top:12px"><a href="satellites/">Live space station tracker: when does it pass over your town?</a></p><p style="margin-top:12px"><a href="comets/">Comets you can see right now, with sky maps</a></p></div>
+</div></section>
+
+<section class="hunt" id="hunt"><div class="wrap">
+ <a class="hpic" href="hunt/" aria-label="See how the hunt works"><img src="hunt/img/soho.webp" width="720" height="720" loading="lazy" alt="SOHO spacecraft picture of the space around the Sun, with the path of a possible comet marked"></a>
+ <div><h2>The Comet &amp; Planet Hunt</h2><p class="lead">When the stream is on, so is the hunt. Our software searches spacecraft pictures for comets, asteroids and planets nobody has reported, and you can help check what it finds.</p>
+  <p class="hnow" id="huntN">Greg already has one possible comet waiting for confirmation. It's the one marked in this picture.</p>
+  <div class="cta" style="justify-content:flex-start;margin-top:22px"><a class="btn go" href="hunt/">See how it works</a><a class="btn" href="hunt/#finds">Possible finds</a></div>
+  <p class="lead" style="font-size:15px">Looking is free for everyone. Checking finds yourself takes a free Google sign-in.</p></div>
 </div></section>
 
 <section class="photos" id="photos"><div class="wrap head"><div><h2>Greg's telescope photos</h2><p class="lead">Real pictures from the backyard, most of them shot on a Seestar S50. Sam picks a favorite every night.</p></div></div><div class="strip" id="strip"></div></section>
@@ -993,8 +1002,7 @@ body.hat-ny .shat-ny,body.hat-val .shat-val,body.hat-pat .shat-pat,body.hat-jul4
  <a id="appLink" href="https://apps.apple.com/us/app/our-night-sky-devotionals/id6751737620" target="_blank" rel="noopener">Devotionals app<span>Our Night Sky for iPhone</span></a>
  <a href="https://ournightsky.printify.me" target="_blank" rel="noopener">Merch<span>Wear the night sky</span></a>
  <a href="https://buymeacoffee.com/ournightsky" target="_blank" rel="noopener">Support the stream<span>Buy Greg a coffee (Sam says: treats)</span></a>
- <a href="hunt/">Sky Hunt dashboard<span>New comets, asteroids and planets: what we found</span></a>
- <a href="https://comets.ournightsky.us" target="_blank" rel="noopener">Comet Hunter<span>Check the pictures yourself (free sign-in)</span></a>
+ <a href="hunt/">Comet &amp; Planet Hunt<span>How it works, examples and possible finds</span></a>
 </div></div></section>
 </main>
 <footer><div class="wrap">Our Night Sky. Keep looking up! We keep only your city, never your exact location. Scripture quotations are from the ESV Bible. Space weather from NOAA, clouds from Open-Meteo.<span id="samtaF" hidden> The Sam-ta Tracker is just for fun; the official NORAD tracker is at <a href="https://www.noradsanta.org">noradsanta.org</a>.</span> Site by <a href="https://nagoh.us">Nagoh Creative</a>.</div></footer>
@@ -1674,6 +1682,9 @@ ACTS.forEach(([k,n])=>{const b=el('button','',n);b.onclick=()=>act(k);$('props')
 function appsOn(d){if(!d||d.android!==true)return;$('andBtn').hidden=false;$('appNew').textContent='New · free on iPhone and Android';const l=$('appLink');if(l){l.href='app/';l.removeAttribute('target');l.innerHTML='Our Night Sky app<span>Free on iPhone and Android</span>'}}
 get('https://raw.githubusercontent.com/NAGOHUSA/ONSLIVE/main/data/apps.json?t='+Math.floor(Date.now()/3e5)).then(appsOn).catch(()=>get('data/apps.json').then(appsOn).catch(()=>{}));
 if(qs.has('appson'))appsOn({android:true});
+
+/* ---------- the comet hunt: one live line; the text on the page stays when the numbers can't load ---------- */
+whenSeen('hunt',()=>get('https://comets.ournightsky.us/data/public/stream.json').then(s=>{const c=s.comets,n=c&&c.leads?c.leads.length:0;if(c&&c.checked)$('huntN').textContent=`${c.checked.toLocaleString('en-US')} comet detections sorted this month. ${n?`${n} possible ${n===1?'comet needs':'comets need'} a closer look right now.`:'Nothing new to check right now, and the search keeps going.'}`}).catch(()=>{}));
 </script>
 </body>
 </html>
