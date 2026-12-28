@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Comet &amp; Planet Hunt | Our Night Sky</title>
+<title>Sky Hunt: comets, asteroids and planets | Our Night Sky</title>
 <meta name="description" content="Help look for comets, asteroids and planets nobody has reported yet. See how the hunt works, real examples and today's possible finds. Free with a Google sign-in.">
 <meta name="theme-color" content="#070c1d">
 <link rel="canonical" href="https://live.ournightsky.us/hunt/">
 <link rel="icon" href="../img/avatar.png">
 <link rel="apple-touch-icon" href="../img/avatar.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="The Comet &amp; Planet Hunt">
+<meta property="og:title" content="Sky Hunt: comets, asteroids and planets">
 <meta property="og:description" content="How the hunt works, real examples and today's possible finds from Our Night Sky.">
 <meta property="og:url" content="https://live.ournightsky.us/hunt/">
 <meta property="og:image" content="https://live.ournightsky.us/img/share.jpg">
@@ -29,7 +29,7 @@ h1{font-size:clamp(44px,6.4vw,76px)}h2{font-size:clamp(30px,4vw,46px)}h3{font:80
 .wrap{max-width:1180px;margin:auto;padding:0 var(--pad)}section{padding:clamp(34px,5vw,62px) 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;font:800 16px/1.2 Outfit;padding:13px 20px;min-height:48px;border-radius:14px;text-decoration:none;border:2px solid var(--line);color:var(--ink);background:#1b2b58}
 .btn:hover{border-color:var(--teal)}.go{background:var(--teal);border-color:var(--teal);color:#06231d}.go:hover{background:#a3f0e1}:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
-.lead{font-size:clamp(17px,2vw,20px);color:var(--dim);max-width:62ch;margin-top:12px}.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.note{color:var(--dim);font-size:15px;margin-top:12px;max-width:56ch}
+.sub{font:800 clamp(20px,2.6vw,28px)/1.2 Outfit;color:var(--teal);margin-top:10px}.lead{font-size:clamp(17px,2vw,20px);color:var(--dim);max-width:62ch;margin-top:12px}.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.note{color:var(--dim);font-size:15px;margin-top:12px;max-width:56ch}
 .warn{color:var(--gold);font-weight:600}
 .pic{aspect-ratio:1/1;background:#050a18;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;position:relative}.pic>*{width:100%;height:100%;object-fit:contain}
 .cap{font-size:14px;color:var(--dim);margin-top:10px}
@@ -62,17 +62,17 @@ footer{padding:26px 0 50px;color:var(--dim);font-size:14px;border-top:1px solid 
 <body>
 <!--BAR--><header class="bar"><div class="wrap">
  <a class="logo" href="../"><img src="../img/avatar.png" alt="" width="40" height="40"><span>Our Night Sky</span></a>
- <nav aria-label="Sections"><a href="../#schedule">Schedule</a><a href="../#play">Play</a><a href="../#shorts">Shorts</a><a href="../#movies">Movies</a><a href="../#tonight">Tonight</a><a href="./" aria-current="page">Comet hunt</a><a href="../#photos">Photos</a><a href="../satellites/">Satellites</a><a href="../comets/">Comets</a><a href="../weather/">Space weather</a></nav>
+ <nav aria-label="Sections"><a href="../#schedule">Schedule</a><a href="../#play">Play</a><a href="../#shorts">Shorts</a><a href="../#movies">Movies</a><a href="../#tonight">Tonight</a><a href="./" aria-current="page">Sky Hunt</a><a href="../#photos">Photos</a><a href="../satellites/">Satellites</a><a href="../comets/">Comets tonight</a><a href="../weather/">Space weather</a></nav>
  <a class="btn yt" href="https://www.youtube.com/@OurNightSkyUs?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
 </div></header><script>(()=>{const n=document.querySelector('.bar nav'),c=n.querySelector('[aria-current]');if(c)n.scrollLeft=c.offsetLeft-n.offsetLeft-40})()</script><!--/BAR-->
 <div class="wrap">
 <main>
 <section class="hero" style="padding-top:14px">
-  <div><h1>The Comet &amp; Planet Hunt</h1>
+  <div><h1>Sky Hunt</h1><p class="sub">Comets, asteroids and planets</p>
    <p class="lead">New comets show up in spacecraft pictures all the time, and ordinary people find most of the ones near the Sun. Our software searches those pictures day and night. You can help check what it finds.</p>
-   <div class="cta"><a class="btn go" href="https://comets.ournightsky.us/">Sign in free with Google</a><a class="btn" href="#examples">See examples</a></div>
+   <div class="cta"><a class="btn go" href="https://comets.ournightsky.us/">Start hunting</a><a class="btn" href="#examples">See examples</a></div>
    <p class="note warn" id="inapp" hidden>Google doesn't allow sign-in inside other apps. Open live.ournightsky.us/hunt in Safari or Chrome to sign in.</p>
-   <p class="note">Already signed in? The same button takes you straight in. We keep your name, email and Google account ID, never your password. <a href="https://comets.ournightsky.us/privacy">Privacy</a></p></div>
+   <p class="note">Start hunting opens the tools, free with a Google sign-in. We keep your name, email and Google account ID, never your password. <a href="https://comets.ournightsky.us/privacy">Privacy</a></p></div>
   <div><div class="pic" id="hero"><img src="img/soho.webp" width="720" height="720" alt="A picture from the SOHO spacecraft. A disk blocks the Sun, and small blue circles mark the path of a possible comet"></div><p class="cap" id="heroC">The Sun's surroundings, from the SOHO spacecraft. The disk in the middle blocks the Sun.</p></div>
 </section>
 
@@ -107,7 +107,7 @@ footer{padding:26px 0 50px;color:var(--dim);font-size:14px;border-top:1px solid 
   <a href="https://comets.ournightsky.us/deepsky"><b>Deep Sky Hunter</b><span>Moving dots in years of sky-survey pictures.</span></a>
   <a href="https://comets.ournightsky.us/planets"><b>Planet Hunter</b><span>Dips in starlight from NASA's TESS spacecraft, checked every day.</span></a>
  </div>
- <div class="cta"><a class="btn go" href="https://comets.ournightsky.us/">Sign in free with Google</a><a class="btn" href="../">Back to the live stream</a></div>
+ <div class="cta"><a class="btn go" href="https://comets.ournightsky.us/">Start hunting</a><a class="btn" href="../">Back to the live stream</a></div>
  <p class="note">Want a comet you can see for yourself? <a href="../comets/">Comets in the sky tonight</a>, no sign-in needed.</p>
 </section>
 </main>

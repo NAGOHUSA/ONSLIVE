@@ -57,7 +57,7 @@ Test: `?now=2026-12-20T23:00:00Z`, `?sat=hubble`.
 - `data/channel-schedule.json` is the iPhone app's copy: change it together with `sched-data.js`.
 
 ## One link for everything (2026-12-28)
-- Greg's decision: **live.ournightsky.us is the one link to share.** The live stream and its games come first on the home page; the Comet & Planet Hunt is its own section (`#hunt`) and page (`/hunt/`). Don't put comets.ournightsky.us in visitor-facing text; it is only where the sign-in button leads.
+- Greg's decision: **live.ournightsky.us is the one link to share.** The live stream and its games come first on the home page; Sky Hunt (comets, asteroids and planets; Greg found two comet items in the menu confusing, so the menu says "Sky Hunt" for the search and "Comets tonight" for comets you can see) is its own section (`#hunt`) and page (`/hunt/`). Don't put comets.ournightsky.us in visitor-facing text; it is only where the "Start hunting" buttons lead.
 - `/hunt/` (hand-written `hunt/index.html` + `hunt.js`, not generated): public explanation, examples, possible finds, and the free Google sign-in button. The tools and the full work list ("What to check next") are behind the sign-in on comets.ournightsky.us.
 - Examples are files in `hunt/img/`, so the page is complete even when comets.ournightsky.us is down. Live extras come from its `data/public/stream.json` and `planets.json` (written by ONS_SOHOHUNTER).
 - An unconfirmed lead never shows its time, position or id here.
