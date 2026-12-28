@@ -35,15 +35,17 @@ button:hover,.btn:hover{border-color:var(--teal)}.go{background:var(--teal);bord
 /*BAR*//* top bar */
 .bar{position:sticky;top:0;z-index:30;background:rgba(7,12,29,.94);border-bottom:2px solid #1a2850}
 .bar .wrap{display:flex;align-items:center;gap:20px;height:60px}
-.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:400 21px/1 Anton,sans-serif;text-transform:uppercase;white-space:nowrap}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:400 21px/1 Anton,sans-serif;text-transform:uppercase;white-space:nowrap;flex:none}
 .logo img{width:40px;height:40px;border-radius:50%}
 .bar nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 .bar nav a{color:var(--dim);text-decoration:none;font-weight:600;font-size:15px;padding:12px 11px;white-space:nowrap}
 .bar nav a:hover{color:var(--ink)}
-.bar .btn{padding:8px 14px;min-height:40px;font-size:15px;white-space:nowrap}/*/BAR*/
+.bar .btn{padding:8px 14px;min-height:40px;font-size:15px;white-space:nowrap}
+.bar .wrap{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+.bar .btn{display:inline-flex;flex-direction:row;align-items:center;justify-content:center;margin:0;font:800 15px/1.2 Outfit,sans-serif;border:2px solid var(--red);border-radius:14px;background:var(--red);color:#fff;text-decoration:none}.bar .btn:hover{background:#f2666a;border-color:#f2666a}
 .bar nav a[aria-current]{color:var(--ink);box-shadow:inset 0 -3px var(--teal)}
-@media(max-width:1100px){.bar nav a.opt{display:none}}
 @media(max-width:860px){.bar .wrap{gap:8px}.bar nav{flex:1}.logo span{display:none}.bar nav a{padding:12px 8px}}
+/*/BAR*/
 
 .now{background:linear-gradient(var(--sky0),var(--sky1) 70%,var(--sky2))}
 .two{display:grid;gap:30px clamp(28px,6vw,84px);align-items:center}@media(min-width:860px){.two{grid-template-columns:1.25fr 1fr}.two.flip{grid-template-columns:1fr 1.25fr}}
@@ -67,9 +69,9 @@ footer{color:var(--dim);font-size:14px;padding:8px 0 60px}
 <body>
 <!--BAR--><header class="bar"><div class="wrap">
  <a class="logo" href="../"><img src="../img/avatar.png" alt="" width="40" height="40"><span>Our Night Sky</span></a>
- <nav aria-label="Sections"><a href="../#schedule">Schedule</a><a href="../#play">Play</a><a href="../#shorts">Shorts</a><a href="../#movies">Movies</a><a href="../#tonight">Tonight</a><a href="../#hunt">Comet hunt</a><a class="opt" href="../#photos">Photos</a><a class="opt" href="../satellites/">Satellites</a><a class="opt" href="../comets/">Comets</a><a href="./" aria-current="page">Space weather</a></nav>
+ <nav aria-label="Sections"><a href="../#schedule">Schedule</a><a href="../#play">Play</a><a href="../#shorts">Shorts</a><a href="../#movies">Movies</a><a href="../#tonight">Tonight</a><a href="../#hunt">Comet hunt</a><a href="../#photos">Photos</a><a href="../satellites/">Satellites</a><a href="../comets/">Comets</a><a href="./" aria-current="page">Space weather</a></nav>
  <a class="btn yt" href="https://www.youtube.com/@OurNightSkyUs?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
-</div></header><!--/BAR-->
+</div></header><script>(()=>{const n=document.querySelector('.bar nav'),c=n.querySelector('[aria-current]');if(c)n.scrollLeft=c.offsetLeft-n.offsetLeft-40})()</script><!--/BAR-->
 <main>
 <section class="now"><div class="wrap two">
  <div><h1>Space weather</h1><p id="verdict" role="status">Checking the Sun…</p><p class="lead" id="why">Space weather is what the Sun throws at Earth. When a big gust arrives, it can light up the sky with auroras.</p><p class="age" id="age"></p></div>

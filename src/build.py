@@ -33,13 +33,23 @@ print('index.html', len(h) // 1024, 'KB')
 src = (S / 'page.html').read_text()
 bar = src[src.index('<header class="bar">'):src.index('</header>') + 9]
 css = src[src.index('/* top bar */'):src.index('/* the drive-in */')].strip()
-for page in ('weather',):
+# Everything the bar needs, so a page's own button and wrap styles don't change it.
+css += '''
+.bar .wrap{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+.bar .btn{display:inline-flex;flex-direction:row;align-items:center;justify-content:center;margin:0;font:800 15px/1.2 Outfit,sans-serif;border:2px solid var(--red);border-radius:14px;background:var(--red);color:#fff;text-decoration:none}.bar .btn:hover{background:#f2666a;border-color:#f2666a}
+.bar nav a[aria-current]{color:var(--ink);box-shadow:inset 0 -3px var(--teal)}
+@media(max-width:860px){.bar .wrap{gap:8px}.bar nav{flex:1}.logo span{display:none}.bar nav a{padding:12px 8px}}
+'''
+# on a phone the menu scrolls sideways: bring the current page into view
+js = "<script>(()=>{const n=document.querySelector('.bar nav'),c=n.querySelector('[aria-current]');if(c)n.scrollLeft=c.offsetLeft-n.offsetLeft-40})()</script>"
+for page in ('weather', 'satellites', 'comets', 'hunt', 'classroom', 'stickers', 'newyear', 'app'):
     f = S.parent / page / 'index.html'
     b = bar.replace('href="#top"', 'href="../"').replace('href="#', 'href="../#').replace('src="img/', 'src="../img/')
     b = re.sub(r'href="([a-z]+/)"', r'href="../\1"', b)
-    b, n = re.subn(rf'(?: class="opt")? href="\.\./{page}/"', ' href="./" aria-current="page"', b)
-    assert n == 1, f'{page} is not in the menu'
+    # the page's own link is marked as the current one; pages that aren't in the menu have none
+    b = re.sub(rf'(?: class="opt")? href="\.\./#?{page}/?"', ' href="./" aria-current="page"', b)
     t = f.read_text()
-    t = re.sub(r'<!--BAR-->.*?<!--/BAR-->', lambda m: f'<!--BAR-->{b}<!--/BAR-->', t, flags=re.S)
+    t = re.sub(r'<!--BAR-->.*?<!--/BAR-->', lambda m: f'<!--BAR-->{b}{js}<!--/BAR-->', t, flags=re.S)
     t = re.sub(r'/\*BAR\*/.*?/\*/BAR\*/', lambda m: f'/*BAR*/{css}/*/BAR*/', t, flags=re.S)
+    assert t.count('class="bar"') == 1 and css in t, f'{page} is missing the BAR markers'
     f.write_text(t)

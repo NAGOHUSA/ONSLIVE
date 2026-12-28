@@ -44,7 +44,7 @@ section{padding:clamp(52px,7vw,92px) 0}
 /* top bar */
 .bar{position:sticky;top:0;z-index:30;background:rgba(7,12,29,.94);border-bottom:2px solid #1a2850}
 .bar .wrap{display:flex;align-items:center;gap:20px;height:60px}
-.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:400 21px/1 Anton,sans-serif;text-transform:uppercase;white-space:nowrap}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:400 21px/1 Anton,sans-serif;text-transform:uppercase;white-space:nowrap;flex:none}
 .logo img{width:40px;height:40px;border-radius:50%}
 .bar nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 .bar nav a{color:var(--dim);text-decoration:none;font-weight:600;font-size:15px;padding:12px 11px;white-space:nowrap}
@@ -56,7 +56,7 @@ section{padding:clamp(52px,7vw,92px) 0}
 #stars{position:absolute;inset:0;width:100%;height:100%}
 .garland{position:absolute;left:0;right:0;top:0;height:34px;display:none;pointer-events:none}body.xmas .garland{display:block}body.xmas .drive{padding-top:40px}
 .garland i{position:absolute;width:9px;height:13px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;animation:tw 2.4s ease-in-out infinite}@keyframes tw{50%{opacity:.35}}
-.show{position:relative;z-index:2;display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,var(--scr)) minmax(120px,1fr);grid-template-areas:". title ." "greg screen sam" "greg mid sam";column-gap:22px;align-items:end;max-width:1460px;margin:0 auto;padding:0 var(--pad);--scr:min(900px,calc((100svh - 436px)*1.7778))}
+.show{position:relative;z-index:2;display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,var(--scr)) minmax(120px,1fr);grid-template-areas:". title ." "greg screen sam" "greg mid sam";column-gap:22px;align-items:end;max-width:1460px;margin:0 auto;padding:0 var(--pad);--scr:min(900px,max(440px,calc((100svh - 436px)*1.7778)))}
 .ttl{grid-area:title;text-align:center;margin-bottom:14px}
 .ttl h1{font-size:clamp(40px,5.4vw,66px);text-shadow:0 4px 0 #060a18}
 .live{display:inline-flex;align-items:center;gap:9px;background:var(--teal);color:#06231d;font-weight:800;font-size:17px;line-height:1.2;border-radius:99px;padding:7px 18px;margin-top:8px}
@@ -76,7 +76,7 @@ section{padding:clamp(52px,7vw,92px) 0}
 #greg{grid-area:greg;justify-self:end;width:min(100%,290px);margin-bottom:-26px}
 #sam{grid-area:sam;justify-self:start;width:min(88%,220px);margin-bottom:6px}
 .chat{grid-area:chat;display:none;align-self:stretch;min-height:420px;padding-bottom:20px}.chat iframe{width:100%;height:100%;border:0;border-radius:14px;background:#0f0f0f}
-@media(min-width:1080px){.show.chatting{--scr:min(760px,calc((100svh - 436px)*1.7778));grid-template-columns:minmax(90px,1fr) minmax(0,var(--scr)) minmax(90px,1fr) 340px;grid-template-areas:". title . chat" "greg screen sam chat" "greg mid sam chat"}.show.chatting .chat{display:block}}
+@media(min-width:1080px){.show.chatting{--scr:min(760px,max(440px,calc((100svh - 436px)*1.7778)));grid-template-columns:minmax(90px,1fr) minmax(0,var(--scr)) minmax(90px,1fr) 340px;grid-template-areas:". title . chat" "greg screen sam chat" "greg mid sam chat"}.show.chatting .chat{display:block}}
 .hill{position:absolute;left:0;right:0;bottom:-1px;height:150px;width:100%;max-width:none;z-index:1}
 
 /* sam-ta tracker */
@@ -181,7 +181,6 @@ dialog::backdrop{background:rgba(3,6,16,.92)}
 body:not(.xmas) .xhat,.shat{display:none}
 body.hat-ny .shat-ny,body.hat-val .shat-val,body.hat-pat .shat-pat,body.hat-jul4 .shat-jul4,body.hat-fall .shat-fall,body.hat-thx .shat-thx,body.hat-easter .shat-easter,body.hat-bday .shat-bday{display:inline}
 
-@media(max-width:1100px){.bar nav a.opt{display:none}}
 @media(max-width:860px){
  .show{--scr:100%;grid-template-columns:1fr 1fr;grid-template-areas:"title title" "screen screen" "mid mid" "greg sam";column-gap:0}
  .screen{border-width:5px;margin-inline:calc(var(--pad)*-.5)}.posts{display:none}.mid{min-height:0;padding:16px 0 6px}
@@ -208,7 +207,7 @@ body.hat-ny .shat-ny,body.hat-val .shat-val,body.hat-pat .shat-pat,body.hat-jul4
 <body>
 <header class="bar"><div class="wrap">
  <a class="logo" href="#top"><img src="img/avatar.png" alt="" width="40" height="40"><span>Our Night Sky</span></a>
- <nav aria-label="Sections"><a href="#schedule">Schedule</a><a href="#play">Play</a><a href="#shorts">Shorts</a><a href="#movies">Movies</a><a href="#tonight">Tonight</a><a href="#hunt">Comet hunt</a><a class="opt" href="#photos">Photos</a><a class="opt" href="satellites/">Satellites</a><a class="opt" href="comets/">Comets</a><a class="opt" href="weather/">Space weather</a></nav>
+ <nav aria-label="Sections"><a href="#schedule">Schedule</a><a href="#play">Play</a><a href="#shorts">Shorts</a><a href="#movies">Movies</a><a href="#tonight">Tonight</a><a href="#hunt">Comet hunt</a><a href="#photos">Photos</a><a href="satellites/">Satellites</a><a href="comets/">Comets</a><a href="weather/">Space weather</a></nav>
  <a class="btn yt" href="https://www.youtube.com/@OurNightSkyUs?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
 </div></header>
 

@@ -98,5 +98,4 @@ meter(null); refresh();
 setInterval(() => { if (document.hidden) return; refresh(); for (const i of ['oval', 'sunI']) $(i).src = $(i).src.split('?')[0] + '?t=' + Math.floor(Date.now() / 6e5); }, 6e5);
 // the same rough guess of the town as the home page, until the visitor picks one
 if (!town) get('https://ons-play.round-surf-f7de.workers.dev/api/hello').then((h) => { if (!town && h.city && h.lat != null) { town = { name: h.city, lat: h.lat, lon: h.lon }; } see(); }).catch(() => see());
-const nav = document.querySelector('.bar nav'), cur = nav?.querySelector('[aria-current]'); if (cur) nav.scrollLeft = cur.offsetLeft - nav.offsetLeft - 40;
 })();

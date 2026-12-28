@@ -6,7 +6,10 @@ Greg & Sam's drive-in: the home page for the Our Night Sky YouTube channel.
 - `/classroom/` Classroom Sky Crew, the page for teachers and homeschool families (hand-written `classroom/index.html`, not generated). `classroom/classroom-data.js` is a copy of the same file in the stream repo (today's sky question): copy it again when it changes there. Class check-ins post to the `ons-play` Worker (`/api/class`, roll call `/api/classes`). Printables in `missions/` are built in the stream repo (`missions/build_classroom.py`).
 - `/stickers/` Spot Sam sticker drawing: how to enter, winners, official rules (hand-written; Greg approved the rules 2026-12-19). Do not change the rules for a month that has started. Put each month's three winners in the Winners box.
 - `/satellites/` live space station and satellite tracker (hand-written `satellites/index.html` + `satellites.js`, not generated): globe or map, details, and passes over the visitor's town for 7 days. See below.
-- `/weather/` Space weather in plain words (hand-written `weather/index.html` + `weather.js`; rebuilt 2026-12-28 because Greg found the old Mission Control dashboard far too busy: keep it simple). Its menu bar is the home page's: `src/build.py` copies it from `src/page.html` between the BAR markers, so never edit it there. To give another page the same menu, add the markers and its name to the list in `build.py`. Test: `?kp=6`.
+- `/weather/` Space weather in plain words (hand-written `weather/index.html` + `weather.js`; rebuilt 2026-12-28 because Greg found the old Mission Control dashboard far too busy: keep it simple). Test: `?kp=6`.
+
+## One menu on every page
+Weather, satellites, comets, hunt, classroom, stickers, newyear and app carry the home page's menu bar. `src/build.py` copies it from `src/page.html` between the BAR markers in each page, so change the menu only in `src/page.html` and rebuild. New page: add both pairs of markers and its name to the list in `build.py`. `/play/` has none on purpose (phone page for the stream's QR code).
 
 ## Shared with the stream
 `src/stream/` holds copies from OurNightSky_IMAGES, branch `live-stream`: characters, lines and `games-data.js` (Sam's visit clock).
