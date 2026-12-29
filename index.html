@@ -1006,7 +1006,7 @@ body.hat-ny .shat-ny,body.hat-val .shat-val,body.hat-pat .shat-pat,body.hat-jul4
  <a href="https://www.ournightsky.us/">Devotionals and posts<span>Greg's writing on faith and the night sky</span></a>
  <a href="https://ournightsky.us/subscribe" target="_blank" rel="noopener">Newsletter<span>Devotionals and astrophotography by email</span></a>
  <a href="https://www.ournightsky.us/podcast">Podcast<span>Listen to Greg on the stars and Scripture</span></a>
- <a id="appLink" href="https://apps.apple.com/us/app/our-night-sky-devotionals/id6751737620" target="_blank" rel="noopener">Devotionals app<span>Our Night Sky for iPhone</span></a>
+ <a id="appLink" href="https://apps.apple.com/us/app/our-night-sky-devotionals/id6751737620" target="_blank" rel="noopener">Play-along app<span>Catch Sam, vote and play trivia. Free for iPhone</span></a>
  <a href="https://ournightsky.printify.me" target="_blank" rel="noopener">Merch<span>Wear the night sky</span></a>
  <a href="https://buymeacoffee.com/ournightsky" target="_blank" rel="noopener">Support the stream<span>Buy Greg a coffee (Sam says: treats)</span></a>
  <a href="hunt/">Sky Hunt<span>Help find new comets, asteroids and planets</span></a>
@@ -1687,7 +1687,7 @@ function act(k){cam.classList.remove('sleep',...ACTS.map(a=>a[0]),'wave');void c
 ACTS.forEach(([k,n])=>{const b=el('button','',n);b.onclick=()=>act(k);$('props').append(b)});$('camBtn').onclick=()=>act(deal('cam',ACTS)[0]);
 
 // The app section always shows the iPhone app. Its Android button waits for data/apps.json: the "Check for the Android app" Action switches it on once Google Play shows the app.
-function appsOn(d){if(!d||d.android!==true)return;$('andBtn').hidden=false;$('appNew').textContent='New · free on iPhone and Android';const l=$('appLink');if(l){l.href='app/';l.removeAttribute('target');l.innerHTML='Our Night Sky app<span>Free on iPhone and Android</span>'}}
+function appsOn(d){if(!d||d.android!==true)return;$('andBtn').hidden=false;$('appNew').textContent='New · free on iPhone and Android';const l=$('appLink');if(l){l.href='app/';l.removeAttribute('target');l.innerHTML='Play-along app<span>Catch Sam, vote and play trivia. Free on iPhone and Android</span>'}}
 get('https://raw.githubusercontent.com/NAGOHUSA/ONSLIVE/main/data/apps.json?t='+Math.floor(Date.now()/3e5)).then(appsOn).catch(()=>get('data/apps.json').then(appsOn).catch(()=>{}));
 if(qs.has('appson'))appsOn({android:true});
 
