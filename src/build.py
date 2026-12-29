@@ -42,7 +42,7 @@ css += '''
 '''
 # on a phone the menu scrolls sideways: bring the current page into view
 js = "<script>(()=>{const n=document.querySelector('.bar nav'),c=n.querySelector('[aria-current]');if(c)n.scrollLeft=c.offsetLeft-n.offsetLeft-40})()</script>"
-for page in ('weather', 'satellites', 'comets', 'hunt', 'classroom', 'stickers', 'newyear', 'app'):
+for page in ('weather', 'satellites', 'comets', 'hunt', 'classroom', 'stickers', 'newyear', 'app', 'lessons'):
     f = S.parent / page / 'index.html'
     b = bar.replace('href="#top"', 'href="../"').replace('href="#', 'href="../#').replace('src="img/', 'src="../img/')
     b = re.sub(r'href="([a-z]+/)"', r'href="../\1"', b)

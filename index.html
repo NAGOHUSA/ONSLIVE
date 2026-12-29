@@ -51,7 +51,7 @@ section{padding:clamp(52px,7vw,92px) 0}
 .bar nav a{color:var(--dim);text-decoration:none;font-weight:600;font-size:15px;padding:12px 7px;white-space:nowrap}
 .bar nav a:hover{color:var(--ink)}
 .bar .btn{padding:8px 14px;min-height:40px;font-size:15px;white-space:nowrap}
-@media(max-width:1340px){.logo span{display:none}}@media(max-width:1180px){.bar nav a{padding:12px 5px}}
+@media(max-width:1440px){.logo span{display:none}}@media(max-width:1180px){.bar nav a{padding:12px 5px}}
 
 /* the drive-in */
 .drive{position:relative;padding:18px 0 0;background:linear-gradient(var(--sky0),var(--sky1) 58%,var(--sky2) 86%,#3d4f8c);overflow:hidden}
@@ -124,6 +124,7 @@ input::placeholder{color:#8a99b8}
 .tile em{position:absolute;right:8px;bottom:8px;background:rgba(4,8,20,.86);color:#fff;font:600 13px/1 Outfit;padding:5px 7px;border-radius:6px}
 .shelf .tile{flex:0 0 184px;scroll-snap-align:start}.shelf .th{aspect-ratio:9/16}
 .movies{background:#0d1a3c}
+#lesson{padding-top:0}.lsn{display:flex;gap:clamp(18px,3vw,34px);align-items:center;flex-wrap:wrap;background:#111c3a;border:1px solid #2a3d6f;border-radius:20px;padding:clamp(18px,3vw,28px);color:var(--ink);text-decoration:none}.lsn:hover{border-color:var(--teal)}.lsnP{flex:0 1 400px}.lsnP img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px}.lsn>span:last-child{flex:1 1 300px}.lsn small{display:block;font:800 14px/1.2 Outfit;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}.lsn b{display:block;font:400 clamp(28px,3.6vw,44px)/1.05 Anton;text-transform:uppercase;margin:8px 0}.lsn i{display:block;font-style:normal;color:var(--dim)}.lsn em{display:inline-block;margin-top:14px;font:800 17px/1 Outfit;font-style:normal;color:var(--teal)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{padding:9px 15px;min-height:44px;border-radius:99px;font-size:15px}.chips [aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2b1c00}
 .find{max-width:280px}.find input{margin:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:26px 20px}.grid .th{aspect-ratio:16/9}
@@ -209,7 +210,7 @@ body.hat-ny .shat-ny,body.hat-val .shat-val,body.hat-pat .shat-pat,body.hat-jul4
 <body>
 <header class="bar"><div class="wrap">
  <a class="logo" href="#top" aria-label="Our Night Sky"><img src="img/avatar.png" alt="" width="40" height="40"><span><img src="img/name.png" alt="Our Night Sky" width="800" height="161"></span></a>
- <nav aria-label="Sections"><a href="#schedule">Schedule</a><a href="#play">Play</a><a href="#shorts">Shorts</a><a href="#movies">Movies</a><a href="#tonight">Tonight</a><a href="hunt/">Sky Hunt</a><a href="satellites/">Satellites</a><a href="comets/">Comets tonight</a><a href="weather/">Space weather</a><a href="https://www.ournightsky.us/">Devotionals</a><a href="https://www.ournightsky.us/podcast">Podcast</a></nav>
+ <nav aria-label="Sections"><a href="#schedule">Schedule</a><a href="#play">Play</a><a href="#shorts">Shorts</a><a href="#movies">Movies</a><a href="lessons/">Lessons</a><a href="#tonight">Tonight</a><a href="hunt/">Sky Hunt</a><a href="satellites/">Satellites</a><a href="comets/">Comets tonight</a><a href="weather/">Space weather</a><a href="https://www.ournightsky.us/">Devotionals</a><a href="https://www.ournightsky.us/podcast">Podcast</a></nav>
  <a class="btn yt" href="https://www.youtube.com/@OurNightSkyUs?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
 </div></header>
 
@@ -443,6 +444,8 @@ body.hat-ny .shat-ny,body.hat-val .shat-val,body.hat-pat .shat-pat,body.hat-jul4
  <div class="head"><div><h2>What's on</h2><p class="lead">Greg &amp; Sam's live stream never stops. All times are Eastern.</p></div></div>
  <div class="sched"><div><h3 id="sdH">On the stream today</h3><ul class="day" id="sdL"></ul></div><div><h3>Mark your calendar</h3><ul class="soon" id="sdS"></ul></div></div>
 </div></section>
+
+<section id="lesson"><div class="wrap"><a class="lsn" href="lessons/"><span class="lsnP" id="lsnP" hidden><img id="lsnI" alt=""></span><span><small id="lsnK">New every morning at 7 Eastern</small><b id="lsnT">Greg &amp; Sam Explain</b><i id="lsnA">One big idea about space, acted out by a backyard astronomer and his dog. About 80 seconds.</i><em>See the lessons</em></span></a></div></section>
 
 <section id="play"><div class="wrap">
  <div class="head"><div><h2>Play along with the stream</h2><p class="lead">These are the same games that are on the live stream right now. Tap here and it shows up on screen in seconds.</p></div></div>
@@ -994,6 +997,7 @@ body.hat-ny .shat-ny,body.hat-val .shat-val,body.hat-pat .shat-pat,body.hat-jul4
 
 <section style="padding-top:0"><div class="wrap"><div class="links">
  <a id="nyLink" href="newyear/" hidden>New Year party<span>Fireworks for all 38 midnights on Earth</span></a>
+ <a href="lessons/">Greg &amp; Sam Explain<span>A new 80-second astronomy lesson every morning</span></a>
  <a href="classroom/">Classroom Sky Crew<span>Teachers: put your class on the map</span></a>
  <a href="satellites/">Satellite tracker<span>See the space station live and over your town</span></a>
  <a href="comets/">Comets right now<span>Every comet in reach tonight, with a sky map</span></a>
@@ -1236,6 +1240,7 @@ function schedClock(m){m=(m+1440)%1440;var h=Math.floor(m/60),x=m%60;return (h%1
 // today's programs: {id,i,t,s,from,to,when,on}. from/to are minutes after midnight Eastern; to may run past 1440.
 function schedDay(ms){var e=schedEt(ms),dk=schedDark(ms),quiz=typeof SHOW_SETS==='object'&&SHOW_SETS&&SHOW_SETS[e.day],L=[
   {id:'earth',i:'🌎',t:'Earth Watch',s:'Quakes, storms, volcanoes and oceans, live',from:300,to:dk,when:'5 AM to dark'},
+  {id:'lesson',i:'🏮',t:'Greg & Sam Explain',s:'A new lesson each morning, then every hour',from:420,to:dk,when:'7 AM to dark'},
   {id:'myst',i:'🔍',t:'Mystery Object of the Day',s:'It zooms out every hour. Type !guess in chat',from:540,to:1200,when:'9 AM to 8 PM'},
   {id:'joke',i:'😂',t:'Joke of the Day',s:'A new Greg & Sam Short on YouTube',from:900,to:915,when:'3 PM'},
   {id:'meteor',i:'☄️',t:'Meteor Watch',s:"Greg's sky camera, whenever the stars are out",from:dk,to:1740,when:'Dark ('+schedClock(dk)+') to 5 AM'},
@@ -1688,6 +1693,8 @@ if(qs.has('appson'))appsOn({android:true});
 
 /* ---------- the comet hunt: one live line; the text on the page stays when the numbers can't load ---------- */
 whenSeen('hunt',()=>get('https://comets.ournightsky.us/data/public/stream.json').then(s=>{const c=s.comets,n=c&&c.leads?c.leads.length:0;if(c&&c.checked)$('huntN').textContent=`${c.checked.toLocaleString('en-US')} comet detections sorted this month. ${n?`${n} possible ${n===1?'comet needs':'comets need'} a closer look right now.`:'Nothing new to check right now, and the search keeps going.'}`}).catch(()=>{}));
+// Greg & Sam Explain: the newest lesson on the home page (same list as /lessons/; the plain card stays if it cannot load)
+fetch('https://raw.githubusercontent.com/NAGOHUSA/OurNightSky_IMAGES/live-stream/lessons/feed.json').then(r=>r.json()).then(j=>{const n=new URLSearchParams(location.search).get('now'),x=(j.lessons||[]).find(l=>l.yt&&l.at<=(n?Date.parse(n):Date.now()));if(!x)return;const g=i=>document.getElementById(i);g('lsnI').src=`https://i.ytimg.com/vi/${x.yt}/hq720.jpg`;g('lsnP').hidden=false;g('lsnK').textContent='Greg & Sam Explain · new every morning';g('lsnT').textContent=x.title;g('lsnA').textContent=x.about}).catch(()=>{});
 </script>
 </body>
 </html>

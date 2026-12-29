@@ -1,6 +1,13 @@
 {
  "repeating": [
   {
+   "id": "lesson",
+   "emoji": "🏮",
+   "title": "Greg & Sam Explain",
+   "detail": "A new acted-out astronomy lesson on YouTube, then every hour on the live stream until dark.",
+   "time": "07:00"
+  },
+  {
    "id": "earth",
    "emoji": "🌎",
    "title": "Earth Watch",

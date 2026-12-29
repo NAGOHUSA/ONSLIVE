@@ -73,3 +73,7 @@ Test: `?now=2026-12-20T23:00:00Z`, `?sat=hubble`.
 ## Refresh timer (2026-12-28)
 - `.github/workflows/timer.yml` keeps the data on time, because GitHub's own scheduler ran hours late: videos every 30 minutes, app check every 2 hours, comets daily, satellites at most twice a day (CelesTrak). It restarts itself; its cron line revives the chain if it breaks.
 - ONS_SOHOHUNTER's timer checks the age of `videos.json`, `comets-now.json`, `sats.json` and the comet brightness notes every hour (`scripts/freshness.py` there) and sends Greg a phone alert when one is stale.
+
+## Greg & Sam Explain (2026-12-29)
+- `/lessons/` (hand-written `lessons/index.html` + `lessons.js`) and the home page card `#lesson`: a new 80-second lesson every morning at 7 AM Eastern, for a general audience. Both read `lessons/feed.json` from the stream repo (branch `live-stream`) through raw.githubusercontent.com, so new lessons need no change here. How lessons are made: `lessons/README.md` there.
+- A lesson shows from its time and only once it has a YouTube id. Test: `/lessons/?now=2026-12-30T13:00:00Z`.
