@@ -20,6 +20,8 @@ input{font:16px system-ui;width:100%;padding:12px;border-radius:12px;border:1px 
 .samrow{display:flex;gap:12px;align-items:center;margin-bottom:10px}.samimg{flex:0 0 74px;height:88px}.samimg svg{width:100%;height:100%}.samrow p{margin:0}
 .bd{margin:0;padding-left:26px;font-size:16px}.bd li{padding:5px 0;border-bottom:1px solid var(--line)}.bd li b{color:var(--warm);float:right}.bd li:first-child{font-weight:700}
 .nrow{display:flex;gap:10px}.nrow input{flex:1;min-width:0;margin:0}.nrow button{flex:0 0 auto;width:auto;padding:0 22px;text-align:center}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.tabs button,.chips button{width:auto;padding:10px 14px;font-size:15px;text-align:center}.tabs .on{background:#173a35;border-color:var(--acc);color:var(--acc)}.chips{display:flex;flex-wrap:wrap;gap:8px}
+.sq{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.sq button{text-align:center;padding:16px 0;border-radius:8px}#skMap{display:block;width:100%;background:#091124;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;touch-action:manipulation}
 </style></head><body>
 <h1>Our Night Sky <span>● LIVE</span></h1><p class="sub">Play along with the 24/7 live sky. What you tap shows up on the stream in seconds.</p>
 
@@ -31,6 +33,9 @@ input{font:16px system-ui;width:100%;padding:12px;border-radius:12px;border:1px 
 <button class="big" id="pinBtn" disabled>✨ Light my spot</button><button class="link" id="chgBtn">Not right? Change city</button><div class="ok" id="pinOk"></div></div>
 
 <div class="card" id="cGame"><h2 id="gT">🎮 Live game</h2><div class="tim" id="gTim"></div><div class="q" id="gQ"></div><div class="opts" id="gOpts"></div><div class="ok" id="gOk"></div></div>
+
+<div class="card" id="cSky"><h2>🌌 Play with the live sky</h2><p id="skP">Checking the sky camera…</p><div id="skAll" hidden>
+<div class="tabs" id="skTabs"></div><div class="tim" id="skTip"></div><div id="skBody"></div></div><div class="ok" id="skOk"></div></div>
 
 <div class="card" id="cSam"><div class="samrow"><div class="samimg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 470">
 <defs>
@@ -115,6 +120,25 @@ function showRound(r){round=r;const g=$('gOpts');g.innerHTML='';$('gOk').textCon
   (r.opts||[]).forEach((o,i)=>{const b=document.createElement('button');b.textContent=(r.k==='vote'?(i+1):'ABC'[i])+'   '+o;if(picked[r.n]===i)b.classList.add('hl');if(r.a!=null&&i===r.a)b.classList.add('hl');b.disabled=!open||picked[r.n]!=null&&r.k==='trivia';
     b.onclick=async()=>{const x=await post('/api/answer',{n:r.n,choice:i,voter}).catch(()=>({}));if(x.ok){picked[r.n]=i;showRound(r);$('gOk').textContent=r.k==='vote'?'Vote counted! You can change it until the round closes.':'Locked in! Watch the stream for the answer.'}else $('gOk').textContent='This round just closed. A new one starts soon!'};g.appendChild(b)});
   if(r.k==='trivia'&&r.a!=null)$('gOk').textContent=(picked[r.n]===r.a?'⭐ You got it! ':picked[r.n]!=null?'Not this time. ':'')+'Answer: '+r.opts[r.a]+'. '+r.fact}
+// the meteor cam extras: what is open right now comes from the stream (/api/sky), taps go to /api/skyact
+let sky=null,skTab='',skMine=[],skDots=0,skSig='',skBusy=0;
+const skDo=async(k,v,msg)=>{if(Date.now()<skBusy)return;skBusy=Date.now()+2500;$('skOk').textContent='Sending…';const r=await post('/api/skyact',{voter,k,v}).catch(()=>({}));$('skOk').textContent=r.ok?msg:r.error==='wait'?'One at a time! Try again in a minute.':r.error==='name'?'Please pick another name for it.':r.error==='closed'?'That one just closed. Try another!':'Could not reach the stream. Try again.';return r.ok};
+const skBtn=(t,f,c)=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(c)b.className=c;b.onclick=f;return b};
+const SKT={peek:['🔭 Peek','Tap one. Greg\u2019s own photo opens at its real spot in the live sky!'],light:['✨ Starlight','Tap a star and see what year its light left.'],exit:['🛰️ Satellite','Which side of the picture will it leave? A right answer wins stars.'],square:['🎯 Next meteor','Call the square where the next one will show. It counts until our camera catches a streak.'],draw:['✏️ Draw','Tap three or more stars to connect them, then name your constellation.']};
+function skDraw(){const B=$('skBody');B.innerHTML='';$('skTip').textContent=SKT[skTab][1];const C=document.createElement('div');C.className='chips';
+  if(skTab==='peek'||skTab==='light'){sky[skTab].forEach((n,i)=>C.appendChild(skBtn(n,()=>skDo(skTab,n,'Sent! Watch the sky camera on the stream. 👀'))));B.appendChild(C)}
+  if(skTab==='exit'){const g=document.createElement('div');g.className='grid';[['left','⬅️ Left'],['right','➡️ Right'],['top','⬆️ Top'],['bottom','⬇️ Bottom']].forEach(x=>g.appendChild(skBtn(x[1],()=>skDo('exit',x[0],'Locked in: '+x[0]+'! Your newest guess counts.'))));B.appendChild(g)}
+  if(skTab==='square'){const g=document.createElement('div');g.className='sq';[1,2,3].forEach(r=>'abcd'.split('').forEach(c=>g.appendChild(skBtn(c.toUpperCase()+r,async e=>{const t=e.target;if(await skDo('square',c+r,'You called '+c.toUpperCase()+r+'! 10 stars if the next streak lands there.')){g.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));t.classList.add('hl')}}))));B.appendChild(g)}
+  if(skTab==='draw'){const D=sky.draw;if(skDots!==D.id){skDots=D.id;skMine=[]}const N='http://www.w3.org/2000/svg',s=document.createElementNS(N,'svg');s.id='skMap';s.setAttribute('viewBox','0 0 1056 594');const el=(t,a)=>{const e=document.createElementNS(N,t);for(const k in a)e.setAttribute(k,a[k]);s.appendChild(e);return e};
+    const pl=el('polyline',{fill:'none',stroke:'#ff9fd0','stroke-width':8,'stroke-linejoin':'round','stroke-linecap':'round'}),upd=()=>pl.setAttribute('points',skMine.map(i=>D.p[i].join(',')).join(' '));
+    D.p.forEach((p,i)=>{const c=el('circle',{cx:p[0],cy:p[1],r:14,fill:'#fff'}),h=el('circle',{cx:p[0],cy:p[1],r:62,fill:'transparent'});h.style.cursor='pointer';if(skMine.includes(i))c.setAttribute('fill','#ff9fd0');h.onclick=()=>{if(skMine[skMine.length-1]===i||skMine.length>=9)return;skMine.push(i);c.setAttribute('fill','#ff9fd0');upd()}});upd();B.appendChild(s);
+    const i=document.createElement('input');i.maxLength=18;i.placeholder='Name it, e.g. Dragon';i.id='skNm';B.appendChild(i);const g=document.createElement('div');g.className='grid';g.appendChild(skBtn('Start over',()=>{skMine=[];skDraw()}));
+    g.appendChild(skBtn('🌟 Send it up',async()=>{if(new Set(skMine).size<3){$('skOk').textContent='Tap at least three stars first.';return}if(i.value.trim().length<2){$('skOk').textContent='Give it a name first.';i.focus();return}if(await skDo('draw',{id:D.id,i:skMine,w:i.value.trim()},'Sent! Your constellation goes up on the stream soon. 🌟')){skMine=[];skDraw()}}));B.appendChild(g)}}
+async function skLoad(){if(document.hidden)return;const r=await fetch(API+'/api/sky').then(r=>r.json()).catch(()=>null);if(!r)return;sky=r;const on=r.on,T=on?Object.keys(SKT).filter(k=>k==='peek'||k==='light'?(r[k]||[]).length:k==='exit'?r.exit&&r.exit.until>r.now:r[k]):[];
+  $('skAll').hidden=!T.length;$('skP').textContent=T.length?'The sky camera sees stars right now. What you tap goes up on the stream.':'Opens after dark (US Eastern time) when our sky camera can see the stars. Come back tonight!';if(!T.length){skTab='';skSig='';return}
+  const g=JSON.stringify([T,r.peek,r.light,r.exit,r.draw&&r.draw.id]);if(g===skSig)return;const keep=skTab==='draw'&&$('skNm')&&T.includes('draw')&&r.draw.id===skDots;skSig=g;if(!T.includes(skTab))skTab=T.includes('exit')?'exit':T[0];
+  const tabs=()=>{$('skTabs').innerHTML='';T.forEach(k=>$('skTabs').appendChild(skBtn(SKT[k][0],()=>{skTab=k;$('skOk').textContent='';tabs();skDraw()},k===skTab?'on':'')))};tabs();if(!keep)skDraw()}
+skLoad();setInterval(skLoad,12000);document.addEventListener('visibilitychange',skLoad);
 setInterval(async()=>{const now=Date.now()+skew;if(round){const left=Math.max(0,Math.round((round.close-now)/1000));$('gTim').textContent=round.k!=='board'&&left>0?'Closes in '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0'):''}
   if(!round||now>round.end||(round.k==='trivia'&&now>round.close&&round.a==null)){const r=await fetch(API+'/api/round').then(r=>r.json()).catch(()=>null);if(r){skew=r.now-Date.now();showRound(r)}}},1000);
 </script></body></html>
