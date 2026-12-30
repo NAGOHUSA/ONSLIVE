@@ -23,6 +23,7 @@ function samHat(d){const y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate(),md=`$
 const hat=samHat(etNow()),xmas=(()=>{const d=etNow(),m=d.getMonth();return m===11&&d.getDate()<=25&&hat!=='bday'})();
 const asleep=()=>{const d=etNow(),h=d.getHours()+d.getMinutes()/60;return !qs.get('awake')&&(h>=23.5||h<5)};
 if(hat)document.body.classList.add('hat-'+hat);if(hat==='ny')$('nyLink').hidden=false;document.body.classList.toggle('xmas',xmas);
+if($('quadParty')&&NOW()<Date.parse('2027-01-05T05:00:00Z'))$('quadParty').hidden=false;
 const cam=document.querySelector('#camBtn svg');if(hat)cam.classList.add('hat-'+hat);cam.classList.toggle('xmas',xmas);cam.classList.toggle('sleep',asleep());
 if(xmas){const C=['#ff5d5d','#ffd27f','#7fe3d0','#8ab8ff'],n=Math.ceil(innerWidth/46);for(let i=0;i<=n;i++){const b=el('i');const x=i/n;b.style.cssText=`left:${x*100}%;top:${5+14*Math.abs(Math.sin(x*n*Math.PI/6))}px;background:${C[i%4]};animation-delay:${i%5*.4}s`;$('garland').append(b)}}
 

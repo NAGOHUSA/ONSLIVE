@@ -83,3 +83,10 @@ Test: `?now=2026-12-20T23:00:00Z`, `?sat=hubble`.
 - Home page section `#shop` (eight products, `FRONT` in `src/build.py`) and `/shop/` (all of them, in groups). Names, prices and pictures come from `data/shop.json` and `img/shop/`, made by `scripts/update_shop.py` from ournightsky.printify.me. Each card opens that product there; payment and shipping are Printify's.
 - **After Greg adds, removes or reprices anything:** `python3 scripts/update_shop.py --stream <checkout of the stream repo>`, `python3 src/build.py`, commit both repos. The stream needs no page build for it (its `shop/shop.js` is read again every hour).
 - The stream's QR code and the YouTube links lead to `/shop/`: never rename it. The markup between the SHOP markers in `shop/index.html` is generated.
+
+## Discord (2026-12-30)
+- Permanent invite: https://discord.gg/MkpgCucFbf. Home page section `#discord` sits under the stream. The same invite is in the home page link list and in the footer of every page except `/classroom/`.
+- Classroom: do not invite students. Teachers and parents see one Good to know line that the community is ages 13+.
+- First watch party (Quadrantids, Sunday January 3, 2027, around 10:25 PM Eastern, Watch Party Stage) shows in `#quadParty` until the end of January 4 Eastern. Test: `?now=2027-01-04T20:00:00Z` shows it, `?now=2027-01-05T12:00:00Z` hides it.
+- `data/apps.json` holds the iPhone and Android store flags, not social links, so Discord is not stored there.
+- `/play/` is copied from the stream repo. If that copy is refreshed, put the Discord footer line back.

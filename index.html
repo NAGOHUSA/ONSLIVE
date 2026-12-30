@@ -215,6 +215,18 @@ body.hat-ny .shat-ny,body.hat-val .shat-val,body.hat-pat .shat-pat,body.hat-jul4
 .prod i{font-style:normal;font-weight:800;font-size:18px;color:var(--gold);margin-top:3px}
 @media(max-width:900px){.shopG{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.prod b,.prod i{font-size:16px}}
 /* end shop */
+/* discord */
+.disc{background:linear-gradient(#0a1224,#15265a 70%,var(--ground))}
+.discW{display:grid;gap:22px 28px;align-items:center}
+@media(min-width:800px){.discW{grid-template-columns:auto 1fr}}
+.discIco{width:88px;height:88px;border-radius:24px;background:#5865F2;color:#fff;display:grid;place-items:center;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.discIco svg{width:52px;height:40px}
+.discAge,.discParty{margin-top:12px;max-width:62ch}
+.discAge{color:var(--dim);font-size:15px}
+.discParty{color:var(--gold);font-weight:600}
+.discCta{justify-content:flex-start;margin-top:20px}
+.discCta .btn svg{width:22px;height:17px;flex:none}
+footer .discF{display:block;margin-top:8px}
 </style>
 </head>
 <body>
@@ -372,6 +384,17 @@ body.hat-ny .shat-ny,body.hat-val .shat-val,body.hat-pat .shat-pat,body.hat-jul4
  </div>
  <svg class="hill" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 74 Q260 20 560 62 T1080 52 T1440 78 V150 H0Z" fill="#16244d"/><path d="M0 104 Q360 62 720 98 T1440 96 V150 H0Z" fill="#0a1224"/></svg>
 </div>
+
+<section class="disc" id="discord"><div class="wrap discW">
+ <div class="discIco" aria-hidden="true"><svg viewBox="0 0 127.14 96.36"><path fill="currentColor" d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg></div>
+ <div>
+  <h2>Pull up a blanket</h2>
+  <p class="lead">Pull up a blanket and join the Our Night Sky Discord: sky reports, Spot Sam, watch parties and Greg &amp; Sam Explain.</p>
+  <p class="discAge">Family-friendly community, ages 13+. New members agree to our house rules and tap verify to join the chat.</p>
+  <p class="discParty" id="quadParty" hidden>First watch party: Quadrantids, Sunday, January 3, 2027, around 10:25 PM Eastern, on the Watch Party Stage.</p>
+  <div class="cta discCta"><a class="btn go" href="https://discord.gg/MkpgCucFbf" target="_blank" rel="noopener"><svg viewBox="0 0 127.14 96.36" aria-hidden="true"><path fill="currentColor" d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg>Join the Discord</a></div>
+ </div>
+</div></section>
 
 <section class="samta" id="samta" hidden><div class="wrap">
  <div id="sleigh" aria-hidden="true"><div class="rig"><svg class="rb" viewBox="0 0 300 120"><path d="M182 60 Q150 46 120 54 Q96 58 72 52" stroke="#e8c36a" stroke-width="2" fill="none"/><path d="M182 64 Q140 70 112 62" stroke="#e8c36a" stroke-width="2" fill="none"/><g transform="translate(96 44) scale(0.82)"><g class="dr" style="animation-delay:0.15s">
@@ -1025,6 +1048,7 @@ body.hat-ny .shat-ny,body.hat-val .shat-val,body.hat-pat .shat-pat,body.hat-jul4
  <a href="comets/">Comets right now<span>Every comet in reach tonight, with a sky map</span></a>
  <a href="missions/sky-scavenger-hunt.pdf" target="_blank" rel="noopener">Sky Scavenger Hunt<span>Free printable for classrooms and families</span></a>
  <a href="https://www.youtube.com/@OurNightSkyUs" target="_blank" rel="noopener">YouTube<span>Live stream, Shorts and videos</span></a>
+ <a href="https://discord.gg/MkpgCucFbf" target="_blank" rel="noopener">Discord<span>Sky reports, Spot Sam, watch parties and Greg &amp; Sam Explain. Ages 13+</span></a>
  <a href="https://www.ournightsky.us/">Devotionals and posts<span>Greg's writing on faith and the night sky</span></a>
  <a href="https://ournightsky.us/subscribe" target="_blank" rel="noopener">Newsletter<span>Devotionals and astrophotography by email</span></a>
  <a href="https://www.ournightsky.us/podcast">Podcast<span>Listen to Greg on the stars and Scripture</span></a>
@@ -1034,7 +1058,7 @@ body.hat-ny .shat-ny,body.hat-val .shat-val,body.hat-pat .shat-pat,body.hat-jul4
  <a href="hunt/">Sky Hunt<span>Help find new comets, asteroids and planets</span></a>
 </div></div></section>
 </main>
-<footer><div class="wrap">Our Night Sky. Keep looking up! We keep only your city, never your exact location. Scripture quotations are from the ESV Bible. Space weather from NOAA, clouds from Open-Meteo.<span id="samtaF" hidden> The Sam-ta Tracker is just for fun; the official NORAD tracker is at <a href="https://www.noradsanta.org">noradsanta.org</a>.</span> Site by <a href="https://nagoh.us">Nagoh Creative</a>.</div></footer>
+<footer><div class="wrap">Our Night Sky. Keep looking up! We keep only your city, never your exact location. Scripture quotations are from the ESV Bible. Space weather from NOAA, clouds from Open-Meteo.<span id="samtaF" hidden> The Sam-ta Tracker is just for fun; the official NORAD tracker is at <a href="https://www.noradsanta.org">noradsanta.org</a>.</span> Site by <a href="https://nagoh.us">Nagoh Creative</a>.<span class="discF">Join the <a href="https://discord.gg/MkpgCucFbf" target="_blank" rel="noopener">Our Night Sky Discord</a>. Family-friendly community, ages 13+. New members agree to our house rules and tap verify to join the chat.</span></div></footer>
 
 <button id="visit" aria-label="You found Sam! Tap to spot him"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 470" width="400" height="470">
 <defs>
@@ -1539,6 +1563,7 @@ function samHat(d){const y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate(),md=`$
 const hat=samHat(etNow()),xmas=(()=>{const d=etNow(),m=d.getMonth();return m===11&&d.getDate()<=25&&hat!=='bday'})();
 const asleep=()=>{const d=etNow(),h=d.getHours()+d.getMinutes()/60;return !qs.get('awake')&&(h>=23.5||h<5)};
 if(hat)document.body.classList.add('hat-'+hat);if(hat==='ny')$('nyLink').hidden=false;document.body.classList.toggle('xmas',xmas);
+if($('quadParty')&&NOW()<Date.parse('2027-01-05T05:00:00Z'))$('quadParty').hidden=false;
 const cam=document.querySelector('#camBtn svg');if(hat)cam.classList.add('hat-'+hat);cam.classList.toggle('xmas',xmas);cam.classList.toggle('sleep',asleep());
 if(xmas){const C=['#ff5d5d','#ffd27f','#7fe3d0','#8ab8ff'],n=Math.ceil(innerWidth/46);for(let i=0;i<=n;i++){const b=el('i');const x=i/n;b.style.cssText=`left:${x*100}%;top:${5+14*Math.abs(Math.sin(x*n*Math.PI/6))}px;background:${C[i%4]};animation-delay:${i%5*.4}s`;$('garland').append(b)}}
 
