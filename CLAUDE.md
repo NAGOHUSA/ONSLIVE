@@ -51,6 +51,7 @@ Test: `?now=2026-12-20T23:00:00Z`, `?sat=hubble`.
 - `data/apps.json` `android` flag: `.github/workflows/apps.yml` (every 2 h, `scripts/check_apps.py`) switches it on once Google Play shows com.nagohcreative.ournightsky. It only ever switches on; set it back by hand if the app is pulled.
 - Everything waits for it, read from raw.githubusercontent.com (bot commits do not redeploy Pages): the home page section `#getapp` and the link-list item (`src/app.js`), the Android button and QR on `/app/` (hand-written `app/index.html`, how it works + screenshots), and the stream's `apps` scene.
 - `/app/?s=qr` (the stream's rotating QR card) sends iPhones to the App Store and Android phones to Google Play.
+- Since 2026-12-30 (Greg approved): while `android` is false, the Android button on `/app/` says "Play along on Android" and leads to https://live.ournightsky.us/play, and `/app/?s=qr` sends Android phones there too, because the Google Play page returns 404. Once `android` is true, both go to Google Play as before. The hidden Android button on the home page points at /play until then.
 - Screenshots: `img/app/` (from the Play listing art). Test: `?appson=1` on the home page.
 
 ## New Year page (2026-12-25)

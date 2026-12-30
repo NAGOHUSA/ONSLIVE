@@ -194,7 +194,7 @@ function act(k){cam.classList.remove('sleep',...ACTS.map(a=>a[0]),'wave');void c
 ACTS.forEach(([k,n])=>{const b=el('button','',n);b.onclick=()=>act(k);$('props').append(b)});$('camBtn').onclick=()=>act(deal('cam',ACTS)[0]);
 
 // The app section always shows the iPhone app. Its Android button waits for data/apps.json: the "Check for the Android app" Action switches it on once Google Play shows the app.
-function appsOn(d){if(!d||d.android!==true)return;$('andBtn').hidden=false;$('appNew').textContent='New · free on iPhone and Android';const l=$('appLink');if(l){l.href='app/';l.removeAttribute('target');l.innerHTML='Play-along app<span>Catch Sam, vote and play trivia. Free on iPhone and Android</span>'}}
+function appsOn(d){if(!d||d.android!==true)return;$('andBtn').hidden=false;$('andBtn').href='https://play.google.com/store/apps/details?id=com.nagohcreative.ournightsky';$('appNew').textContent='New · free on iPhone and Android';const l=$('appLink');if(l){l.href='app/';l.removeAttribute('target');l.innerHTML='Play-along app<span>Catch Sam, vote and play trivia. Free on iPhone and Android</span>'}}
 get('https://raw.githubusercontent.com/NAGOHUSA/ONSLIVE/main/data/apps.json?t='+Math.floor(Date.now()/3e5)).then(appsOn).catch(()=>get('data/apps.json').then(appsOn).catch(()=>{}));
 if(qs.has('appson'))appsOn({android:true});
 
