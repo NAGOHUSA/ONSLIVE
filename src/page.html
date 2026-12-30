@@ -205,12 +205,22 @@ body.hat-ny .shat-ny,body.hat-val .shat-val,body.hat-pat .shat-pat,body.hat-jul4
 @media(max-width:560px){.day li{grid-template-columns:1fr}}
 .day li.past{opacity:.55}.day i{font:800 13px/1 Outfit;color:#06121f;background:var(--teal);border-radius:999px;padding:5px 10px;margin-left:8px;white-space:nowrap;display:inline-block;vertical-align:2px}
 .soon{list-style:none;margin:0;padding:0;display:grid;gap:12px}.soon li{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px 18px}
+/* shop (cards are made by src/build.py from data/shop.json; /shop/ uses the same CSS) */
+.shopG{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px}
+.prod{display:flex;flex-direction:column;color:var(--ink);text-decoration:none;min-width:0}
+.prod .ph{display:block;background:#fff;border-radius:18px;overflow:hidden;border:3px solid transparent;transition:border-color .15s}
+.prod:hover .ph{border-color:var(--teal)}
+.prod img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;transition:transform .25s}.prod:hover img{transform:scale(1.04)}
+.prod b{font-weight:600;font-size:18px;line-height:1.3;margin-top:12px;text-wrap:balance}
+.prod i{font-style:normal;font-weight:800;font-size:18px;color:var(--gold);margin-top:3px}
+@media(max-width:900px){.shopG{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.prod b,.prod i{font-size:16px}}
+/* end shop */
 </style>
 </head>
 <body>
 <header class="bar"><div class="wrap">
  <a class="logo" href="#top" aria-label="Our Night Sky"><img src="img/avatar.png" alt="" width="40" height="40"><span><img src="img/name.png" alt="Our Night Sky" width="800" height="161"></span></a>
- <nav aria-label="Sections"><a href="#schedule">Schedule</a><a href="#play">Play</a><a href="#shorts">Shorts</a><a href="#movies">Movies</a><a href="lessons/">Lessons</a><a href="#tonight">Tonight</a><a href="hunt/">Sky Hunt</a><a href="satellites/">Satellites</a><a href="comets/">Comets tonight</a><a href="weather/">Space weather</a><a href="https://www.ournightsky.us/">Devotionals</a><a href="https://www.ournightsky.us/podcast">Podcast</a></nav>
+ <nav aria-label="Sections"><a href="#schedule">Schedule</a><a href="#play">Play</a><a href="#shorts">Shorts</a><a href="#movies">Movies</a><a href="lessons/">Lessons</a><a href="shop/">Shop</a><a href="#tonight">Tonight</a><a href="hunt/">Sky Hunt</a><a href="satellites/">Satellites</a><a href="comets/">Comets tonight</a><a href="weather/">Space weather</a><a href="https://www.ournightsky.us/">Devotionals</a><a href="https://www.ournightsky.us/podcast">Podcast</a></nav>
  <a class="btn yt" href="https://www.youtube.com/@OurNightSkyUs?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
 </div></header>
 
@@ -294,6 +304,11 @@ body.hat-ny .shat-ny,body.hat-val .shat-val,body.hat-pat .shat-pat,body.hat-jul4
   <div class="props" id="props"></div><p class="ok" id="camK" aria-live="polite"></p></div>
 </div></section>
 
+<section id="shop"><div class="wrap">
+ <div class="head"><div><h2>Greg &amp; Sam's shop</h2><p class="lead">Wear the night sky. Every order helps keep the stream on, day and night.</p></div><a class="btn go" href="shop/">See everything</a></div>
+ <div class="shopG">__SHOP__</div>
+</div></section>
+
 <section class="appx" id="getapp"><div class="wrap">
  <div class="apS" aria-hidden="true"><img src="img/app/1-live.jpg" width="540" height="960" alt="" loading="lazy"><img src="img/app/2-catch-sam.jpg" width="540" height="960" alt="" loading="lazy"><img src="img/app/4-rewards.jpg" width="540" height="960" alt="" loading="lazy"></div>
  <div><div class="new" id="appNew">Free on iPhone · Android coming soon</div><h2>Greg &amp; Sam in your pocket</h2>
@@ -313,7 +328,7 @@ body.hat-ny .shat-ny,body.hat-val .shat-val,body.hat-pat .shat-pat,body.hat-jul4
  <a href="https://ournightsky.us/subscribe" target="_blank" rel="noopener">Newsletter<span>Devotionals and astrophotography by email</span></a>
  <a href="https://www.ournightsky.us/podcast">Podcast<span>Listen to Greg on the stars and Scripture</span></a>
  <a id="appLink" href="https://apps.apple.com/us/app/our-night-sky-devotionals/id6751737620" target="_blank" rel="noopener">Play-along app<span>Catch Sam, vote and play trivia. Free for iPhone</span></a>
- <a href="https://ournightsky.printify.me" target="_blank" rel="noopener">Merch<span>Wear the night sky</span></a>
+ <a href="shop/">Shop<span>Shirts, hats and stickers with Greg &amp; Sam</span></a>
  <a href="https://buymeacoffee.com/ournightsky" target="_blank" rel="noopener">Support the stream<span>Buy Greg a coffee (Sam says: treats)</span></a>
  <a href="hunt/">Sky Hunt<span>Help find new comets, asteroids and planets</span></a>
 </div></div></section>

@@ -77,3 +77,8 @@ Test: `?now=2026-12-20T23:00:00Z`, `?sat=hubble`.
 ## Greg & Sam Explain (2026-12-29)
 - `/lessons/` (hand-written `lessons/index.html` + `lessons.js`) and the home page card `#lesson`: a new 80-second lesson every morning at 7 AM Eastern, for a general audience. Both read `lessons/feed.json` from the stream repo (branch `live-stream`) through raw.githubusercontent.com, so new lessons need no change here. How lessons are made: `lessons/README.md` there.
 - A lesson shows from its time and only once it has a YouTube id. Test: `/lessons/?now=2026-12-30T13:00:00Z`.
+
+## Shop (Greg, 2026-12-30: "linked... with products embedded very neatly and nice")
+- Home page section `#shop` (eight products, `FRONT` in `src/build.py`) and `/shop/` (all of them, in groups). Names, prices and pictures come from `data/shop.json` and `img/shop/`, made by `scripts/update_shop.py` from ournightsky.printify.me. Each card opens that product there; payment and shipping are Printify's.
+- **After Greg adds, removes or reprices anything:** `python3 scripts/update_shop.py --stream <checkout of the stream repo>`, `python3 src/build.py`, commit both repos. The stream needs no page build for it (its `shop/shop.js` is read again every hour).
+- The stream's QR code and the YouTube links lead to `/shop/`: never rename it. The markup between the SHOP markers in `shop/index.html` is generated.

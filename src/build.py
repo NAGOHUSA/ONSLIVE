@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds ../index.html from page.html + app.js + the stream's own art and games (src/stream/).
 --sync PATH first re-copies those shared files from a checkout of OurNightSky_IMAGES, branch live-stream."""
-import pathlib, re, sys
+import html, json, pathlib, re, sys
 S = pathlib.Path(__file__).resolve().parent
 T = S / 'stream'
 if '--sync' in sys.argv:
@@ -18,7 +18,20 @@ def svg(name, pre):
     return re.sub(r'<svg ', '<svg aria-hidden="true" ', t, count=1)
 
 
-h = (S / 'page.html').read_text()
+# The shop: data/shop.json and img/shop/ come from scripts/update_shop.py
+ITEMS = json.loads((S.parent / 'data/shop.json').read_text())['items']
+FRONT = ('37176283', '37179949', '37178751', '37176525', '37179349', '37179827', '37176579', '37179807')  # the eight on the home page
+
+
+def card(x, up=''):
+    price = ('From ' if x['pmax'] > x['p'] else '') + f"${x['p']:.2f}"
+    return (f'<a class="prod" data-k="{x["k"]}" href="https://ournightsky.printify.me/product/{x["id"]}" target="_blank" rel="noopener"><span class="ph">'
+            f'<img src="{up}img/shop/{x["id"]}.jpg" width="600" height="600" loading="lazy" alt=""></span><b>{html.escape(x["t"])}</b><i>{price}</i></a>')
+
+
+front = [x for i in FRONT for x in ITEMS if x['id'] == i]
+front += [x for x in ITEMS if x not in front][:8 - len(front)]
+h = (S / 'page.html').read_text().replace('__SHOP__', '\n'.join(card(x) for x in front))
 h = h.replace('__RIG__', (T / 'rig.html').read_text().replace('<div id="stSleigh">', '', 1).rsplit('</div>', 1)[0].replace('__SAM_SVG2__', svg('sam.svg', 'r_')))
 for k, f, p in (('__GREG__', 'greg.svg', 'g_'), ('__SAM__', 'sam.svg', 's_'), ('__SAM2__', 'sam.svg', 't_'), ('__SAM3__', 'sam.svg', 'v_'), ('__CAM__', 'cam.svg', 'c_')):
     h = h.replace(k, svg(f, p))
@@ -42,7 +55,7 @@ css += '''
 '''
 # on a phone the menu scrolls sideways: bring the current page into view
 js = "<script>(()=>{const n=document.querySelector('.bar nav'),c=n.querySelector('[aria-current]');if(c)n.scrollLeft=c.offsetLeft-n.offsetLeft-40})()</script>"
-for page in ('weather', 'satellites', 'comets', 'hunt', 'classroom', 'stickers', 'newyear', 'app', 'lessons'):
+for page in ('weather', 'satellites', 'comets', 'hunt', 'classroom', 'stickers', 'newyear', 'app', 'lessons', 'shop'):
     f = S.parent / page / 'index.html'
     b = bar.replace('href="#top"', 'href="../"').replace('href="#', 'href="../#').replace('src="img/', 'src="../img/')
     b = re.sub(r'href="([a-z]+/)"', r'href="../\1"', b)
@@ -53,3 +66,15 @@ for page in ('weather', 'satellites', 'comets', 'hunt', 'classroom', 'stickers',
     t = re.sub(r'/\*BAR\*/.*?/\*/BAR\*/', lambda m: f'/*BAR*/{css}/*/BAR*/', t, flags=re.S)
     assert t.count('class="bar"') == 1 and css in t, f'{page} is missing the BAR markers'
     f.write_text(t)
+
+# /shop/: every product, in groups
+f = S.parent / 'shop/index.html'
+t = f.read_text()
+out = ''
+for k, name, line in (('shirt', 'Shirts', 'Soft cotton, in regular and larger sizes.'), ('hat', 'Hats', 'Stitched, not printed. For sunny days and cold nights at the telescope.'), ('sticker', 'Stickers', 'For laptops, notebooks and telescope cases. Indoor use, not waterproof.'), ('art', 'For your wall', 'The night sky, ready to hang.')):
+    L = [x for x in ITEMS if x['k'] == k]
+    if L:
+        out += f'<section id="{k}s"><h2>{name}</h2><p class="lead">{line}</p><div class="shopG">' + '\n'.join(card(x, '../') for x in L) + '</div></section>\n'
+t = re.sub(r'<!--SHOP-->.*?<!--/SHOP-->', lambda m: f'<!--SHOP-->\n{out}<!--/SHOP-->', t, flags=re.S)
+t = re.sub(r'/\*SHOP\*/.*?/\*/SHOP\*/', lambda m: '/*SHOP*/' + src[src.index('.shopG{'):src.index('/* end shop */')] + '/*/SHOP*/', t, flags=re.S)
+f.write_text(t)
