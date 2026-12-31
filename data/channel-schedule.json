@@ -81,6 +81,14 @@
    "end": "2027-01-01T12:00:00Z"
   },
   {
+   "id": "venus-greatest-2027",
+   "emoji": "♀️",
+   "title": "Venus at greatest morning stretch",
+   "detail": "Look east before sunrise",
+   "start": "2027-01-03T17:54:00Z",
+   "end": "2027-01-03T20:00:00Z"
+  },
+  {
    "id": "quadrantids-2027",
    "emoji": "☄️",
    "title": "Quadrantids meteor shower, peak night",
@@ -90,6 +98,54 @@
    "alert": "events",
    "alertTitle": "☄️ Quadrantids peak tonight",
    "alertBody": "Up to 80 an hour under dark skies. Look toward the northeast before dawn."
+  },
+  {
+   "id": "fullmoon-2027-01-22",
+   "emoji": "🌕",
+   "title": "Full Moon",
+   "detail": "Rises around sunset",
+   "start": "2027-01-22T12:17:00Z",
+   "end": "2027-01-23T04:00:00Z"
+  },
+  {
+   "id": "moon-jupiter-2027-01-23",
+   "emoji": "🪐",
+   "title": "Moon meets Jupiter",
+   "detail": "About 1 degree apart, evening of Jan 23 Eastern",
+   "start": "2027-01-24T00:24:00Z",
+   "end": "2027-01-24T04:00:00Z"
+  },
+  {
+   "id": "annular-eclipse-2027",
+   "emoji": "🌑",
+   "title": "Annular solar eclipse",
+   "detail": "Not visible from the US. Never look at the Sun unprotected",
+   "start": "2027-02-06T15:00:00Z",
+   "end": "2027-02-06T19:00:00Z"
+  },
+  {
+   "id": "jupiter-opposition-2027",
+   "emoji": "🪐",
+   "title": "Jupiter at opposition",
+   "detail": "Up all night, brightest of the year",
+   "start": "2027-02-11T00:29:00Z",
+   "end": "2027-02-11T12:00:00Z"
+  },
+  {
+   "id": "mars-opposition-2027",
+   "emoji": "♂️",
+   "title": "Mars at opposition",
+   "detail": "Look that night: it rises at sunset",
+   "start": "2027-02-19T15:51:00Z",
+   "end": "2027-02-20T12:00:00Z"
+  },
+  {
+   "id": "fullmoon-penumbral-2027-02-20",
+   "emoji": "🌕",
+   "title": "Full Moon and penumbral eclipse",
+   "detail": "Gentle shading on the full Moon",
+   "start": "2027-02-20T23:13:00Z",
+   "end": "2027-02-21T04:00:00Z"
   },
   {
    "id": "lyrids-2027",
