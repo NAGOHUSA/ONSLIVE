@@ -8,6 +8,10 @@ Greg & Sam's drive-in: the home page for the Our Night Sky YouTube channel.
 - `/satellites/` live space station and satellite tracker (hand-written `satellites/index.html` + `satellites.js`, not generated): globe or map, details, and passes over the visitor's town for 7 days. See below.
 - `/weather/` Space weather in plain words (hand-written `weather/index.html` + `weather.js`; rebuilt 2026-12-28 because Greg found the old Mission Control dashboard far too busy: keep it simple). Test: `?kp=6`.
 
+## The live player (2026-12-31)
+- `live-player.js` (home page and `/classroom/`) loads the main broadcast by its own id from `GET /api/live` on the `ons-play` Worker; the stream server sends that id (`publish_live` in `server/ons-live.py`, stream repo). No answer: YouTube's channel-wide player. Never put `embed/live_stream?channel=` in a page again: on Dec 31 it said "This video is unavailable" while a second broadcast waited as Upcoming.
+- Test on localhost: `?api=http://localhost:PORT` with a pretend `/api/live`.
+
 ## One menu on every page
 Weather, satellites, comets, hunt, classroom, stickers, newyear and app carry the home page's menu bar. `src/build.py` copies it from `src/page.html` between the BAR markers in each page, so change the menu only in `src/page.html` and rebuild. New page: add both pairs of markers and its name to the list in `build.py`. `/play/` has none on purpose (phone page for the stream's QR code).
 

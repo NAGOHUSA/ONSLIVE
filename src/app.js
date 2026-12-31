@@ -65,7 +65,7 @@ const listen=f=>{const s=()=>{try{f.contentWindow.postMessage('{"event":"listeni
 addEventListener('message',e=>{if(!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin))return;let d;try{d=JSON.parse(e.data)}catch(x){return}const i=d&&d.info;if(!i)return;
  if(e.source===$('liveF').contentWindow){if(i.videoData&&/^[\w-]{11}$/.test(i.videoData.video_id||''))liveId=i.videoData.video_id}
  else if(cur&&cur.L&&!cur.pic&&(i.playerState===0||i===0)&&!cur.done){cur.done=true;if(cur.auto)step(1)}});
-$('chatB').onclick=()=>{const id=liveId||(LIB.streams[0]||{}).id;if(innerWidth<1080||!id){open('https://www.youtube.com/@OurNightSkyUs/live','_blank','noopener');return}
+$('chatB').onclick=()=>{const id=window.ONS_LIVE_ID||liveId||(LIB.streams[0]||{}).id;if(innerWidth<1080||!id){open('https://www.youtube.com/@OurNightSkyUs/live','_blank','noopener');return}
  const on=$('show').classList.toggle('chatting');$('chatB').textContent=on?'Close live chat':'Open live chat';$('chat').textContent='';
  if(on){const f=el('iframe');f.title='YouTube live chat';f.src=`https://www.youtube.com/live_chat?v=${id}&embed_domain=${location.hostname}&dark_theme=1`;$('chat').append(f)}};
 if(innerWidth<1080)$('chatB').textContent='Join the live chat';

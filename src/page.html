@@ -242,7 +242,7 @@ footer .discF{display:block;margin-top:8px}
  <div class="show" id="show">
   <div class="ttl"><h1><img src="img/name.png" alt="Our Night Sky" width="800" height="161"></h1><div class="live"><i></i>LIVE 24/7 with Greg &amp; Sam</div></div>
   <button class="star" id="greg" aria-label="Greg. Tap for a joke or a space fact">__GREG__</button>
-  <div class="screen"><iframe id="liveF" title="Our Night Sky live stream on YouTube" src="https://www.youtube.com/embed/live_stream?channel=UCSkspmJPDddA9Hjt60BsWgg&amp;enablejsapi=1&amp;rel=0&amp;playsinline=1" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+  <div class="screen"><iframe id="liveF" title="Our Night Sky live stream on YouTube" data-live="rel=0&amp;playsinline=1" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
   <div class="posts" aria-hidden="true"></div>
   <div class="mid">
    <div class="say" id="say" aria-live="off"><small id="sayW">Greg</small><span id="sayT">Welcome to the drive-in! Press play, pull up a blanket and look up with us.</span></div>
@@ -365,5 +365,6 @@ footer .discF{display:block;margin-top:8px}
 <noscript><p style="padding:20px;text-align:center">Watch everything on <a href="https://www.youtube.com/@OurNightSkyUs">our YouTube channel</a>.</p></noscript>
 <script>/*__STREAM__*/</script>
 <script>/*__APP__*/</script>
+<script src="live-player.js"></script>
 </body>
 </html>
