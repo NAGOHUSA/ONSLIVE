@@ -1,7 +1,10 @@
-# Deploys this site to Firebase Hosting (project nagoh-onslive) via the shared Nagoh
-# pipeline in NAGOHUSA/NAGOHFIREBASE. Keyless auth: no secrets needed.
-# Data refresh jobs commit with GITHUB_TOKEN, which does not start a push workflow,
-# so this also runs after those jobs finish.
+# Deploys live.ournightsky.us to Firebase Hosting (project nagoh-onslive).
+# This repository is public, and NAGOHUSA/NAGOHFIREBASE is private, so GitHub
+# will not let this workflow call that hub's reusable workflow. The deploy
+# steps are copied here. Auth stays keyless: GitHub OIDC exchanges for
+# short-lived credentials through the github pool in nagoh-sandbox. No keys.
+# Data refresh jobs commit with GITHUB_TOKEN, which does not start a push
+# workflow, so this also runs after those jobs finish on main.
 name: Firebase Hosting
 
 on:
@@ -20,16 +23,138 @@ on:
 
 permissions:
   contents: read
-  id-token: write        # keyless Google auth (Workload Identity Federation)
-  pull-requests: write   # preview URL comment
+  id-token: write
+  pull-requests: write
 
 concurrency:
   group: firebase-${{ github.event.pull_request.number || 'main' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+env:
+  WIF_PROVIDER: projects/667497342080/locations/global/workloadIdentityPools/github/providers/github
+  SA_NAME: github-deployer
+  FIREBASE_TOOLS: firebase-tools@14
+
 jobs:
-  firebase:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
-    uses: NAGOHUSA/NAGOHFIREBASE/.github/workflows/firebase-hosting.yml@v1
-    with:
-      build-command: ""
+  deploy:
+    if: >-
+      (github.event_name != 'workflow_run' ||
+        (github.event.workflow_run.conclusion == 'success' &&
+         (github.event.workflow_run.head_branch == 'main' ||
+          github.event.workflow_run.head_branch == 'master'))) &&
+      (github.event_name != 'pull_request' ||
+        (github.event.action != 'closed' &&
+         github.event.pull_request.head.repo.full_name == github.repository))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Read Firebase project from .firebaserc
+        id: fb
+        run: |
+          project="$(jq -r '.projects.default' .firebaserc)"
+          [ -n "$project" ] && [ "$project" != "null" ] || { echo "::error::No default project in .firebaserc"; exit 1; }
+          echo "project=$project" >> "$GITHUB_OUTPUT"
+          echo "sa=${SA_NAME}@${project}.iam.gserviceaccount.com" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Authenticate to Google Cloud (keyless)
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ env.WIF_PROVIDER }}
+          service_account: ${{ steps.fb.outputs.sa }}
+
+      - name: Deploy to LIVE
+        if: github.event_name != 'pull_request'
+        env:
+          PROJECT: ${{ steps.fb.outputs.project }}
+          MSG: ${{ github.sha }} by ${{ github.actor }}
+        run: |
+          npx --yes "$FIREBASE_TOOLS" deploy --only hosting --project "$PROJECT" --non-interactive --message "$MSG"
+          echo "### Live: https://${PROJECT}.web.app" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Deploy PR preview
+        if: github.event_name == 'pull_request'
+        id: preview
+        env:
+          PROJECT: ${{ steps.fb.outputs.project }}
+          CHANNEL: pr-${{ github.event.pull_request.number }}
+          EXPIRES: 14d
+        run: |
+          # --json sends errors to stdout, so show the file if the CLI fails.
+          if ! npx --yes "$FIREBASE_TOOLS" hosting:channel:deploy "$CHANNEL" \
+            --project "$PROJECT" --expires "$EXPIRES" --non-interactive --json > deploy.json; then
+            cat deploy.json
+            echo "::error::firebase hosting:channel:deploy failed: $(jq -r '.error // empty' deploy.json 2>/dev/null | head -c 400)"
+            exit 1
+          fi
+          url="$(jq -r '[.result[]?.url] | first // empty' deploy.json)"
+          expires="$(jq -r '[.result[]?.expireTime] | first // empty' deploy.json)"
+          [ -n "$url" ] || { cat deploy.json; echo "::error::No preview URL returned"; exit 1; }
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "expires=$expires" >> "$GITHUB_OUTPUT"
+          echo "### Preview: $url" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Comment preview URL on PR
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        env:
+          URL: ${{ steps.preview.outputs.url }}
+          EXPIRES: ${{ steps.preview.outputs.expires }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        with:
+          script: |
+            const marker = '<!-- nagoh-firebase-preview -->';
+            const body = `${marker}\n🔥 **Preview ready:** ${process.env.URL}\n\n` +
+              `Commit \`${process.env.SHA.slice(0, 7)}\` · expires ${process.env.EXPIRES || 'automatically'} · ` +
+              `goes live when this PR is merged into main.`;
+            const { owner, repo } = context.repo;
+            const issue_number = context.payload.pull_request.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const mine = comments.find(c => c.body && c.body.includes(marker));
+            if (mine) await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
+            else await github.rest.issues.createComment({ owner, repo, issue_number, body });
+
+  cleanup-preview:
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.action == 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Read Firebase project from .firebaserc
+        id: fb
+        run: |
+          project="$(jq -r '.projects.default' .firebaserc)"
+          echo "project=$project" >> "$GITHUB_OUTPUT"
+          echo "sa=${SA_NAME}@${project}.iam.gserviceaccount.com" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Authenticate to Google Cloud (keyless)
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ env.WIF_PROVIDER }}
+          service_account: ${{ steps.fb.outputs.sa }}
+
+      - name: Delete preview channel
+        env:
+          PROJECT: ${{ steps.fb.outputs.project }}
+          CHANNEL: pr-${{ github.event.pull_request.number }}
+        run: |
+          npx --yes "$FIREBASE_TOOLS" hosting:channel:delete "$CHANNEL" --project "$PROJECT" --force \
+            || echo "Channel $CHANNEL already gone (expired or never created)."
