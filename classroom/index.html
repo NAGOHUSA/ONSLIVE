@@ -95,7 +95,7 @@ footer{padding:34px 0 50px;color:var(--dim);font-size:14px;border-top:1px solid 
     <p class="lead">A free 24/7 live sky show with real space weather, real meteors, a new sky question every day and a world map that lights up when your class joins. No sign-up. No student accounts. Ready in five minutes.</p>
     <div class="btns"><a class="btn go" href="#join">Put our class on the map</a><a class="btn" href="https://www.youtube.com/@ournightskyus/live" target="_blank" rel="noopener">Open the live stream</a></div>
   </div>
-  <div class="screen"><iframe title="Our Night Sky live stream on YouTube" src="https://www.youtube.com/embed/live_stream?channel=UCSkspmJPDddA9Hjt60BsWgg&amp;rel=0&amp;playsinline=1" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+  <div class="screen"><iframe title="Our Night Sky live stream on YouTube" data-live="rel=0&amp;playsinline=1" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
 </div></section>
 
 <section>
@@ -190,6 +190,7 @@ footer{padding:34px 0 50px;color:var(--dim);font-size:14px;border-top:1px solid 
 <footer>Our Night Sky. Keep looking up! We keep only your town, never your exact location. Design and support by <a href="https://nagoh.us" target="_blank" rel="noopener">Nagoh Creative</a>.</footer>
 </div>
 
+<script src="../live-player.js"></script>
 <script src="classroom-data.js"></script>
 <script>
 const API='https://ons-play.round-surf-f7de.workers.dev',$=id=>document.getElementById(id);
