@@ -23,7 +23,10 @@ input{font:16px system-ui;width:100%;padding:12px;border-radius:12px;border:1px 
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.tabs button,.chips button{width:auto;padding:10px 14px;font-size:15px;text-align:center}.tabs .on{background:#173a35;border-color:var(--acc);color:var(--acc)}.chips{display:flex;flex-wrap:wrap;gap:8px}
 .sq{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.sq button{text-align:center;padding:16px 0;border-radius:8px}#skMap{display:block;width:100%;background:#091124;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;touch-action:manipulation}
 .shat{display:none}
-</style></head><body>
+</style><script>
+(function(){var h=location.hostname;if(/\.web\.app$/i.test(h)||/\.firebaseapp\.com$/i.test(h)){var m=document.createElement("meta");m.name="robots";m.content="noindex,nofollow";document.head.appendChild(m);}})();
+</script>
+</head><body>
 <h1>Our Night Sky <span>● LIVE</span></h1><p class="sub">Play along with the 24/7 live sky. What you tap shows up on the stream in seconds.</p>
 
 <div class="card"><h2>⭐ Your YouTube name (optional)</h2><p>Use the name you have on YouTube. It shows on screen with your light, your sky reports, your trivia wins and the Sam Spotter leaderboard.</p><div class="nrow"><input id="nm" maxlength="24" placeholder="Your YouTube name" autocomplete="nickname" enterkeyhint="done"><button id="nmBtn" type="button">Save</button></div><div class="ok" id="nmOk"></div></div>
@@ -159,4 +162,5 @@ async function skLoad(){if(document.hidden)return;const r=await fetch(API+'/api/
 skLoad();setInterval(skLoad,12000);document.addEventListener('visibilitychange',skLoad);
 setInterval(async()=>{const now=Date.now()+skew;if(round){const left=Math.max(0,Math.round((round.close-now)/1000));$('gTim').textContent=round.k!=='board'&&left>0?'Closes in '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0'):''}
   if(!round||now>round.end||(round.k==='trivia'&&now>round.close&&round.a==null)){const r=await fetch(API+'/api/round').then(r=>r.json()).catch(()=>null);if(r){skew=r.now-Date.now();showRound(r)}}},1000);
-</script></body></html>
+</script><p class="nagoh-credit" style="text-align:center;font-size:12px;opacity:.7;margin:1rem 0">Designed by <a href="https://nagoh.us">Nagoh Creative</a></p>
+</body></html>
